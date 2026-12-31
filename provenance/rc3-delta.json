@@ -1,0 +1,1533 @@
+{
+  "rc2_archive_sha256": "9900d58f3b22cd1f4a6c45fe9681c96d891a5e99a92f894c95b922f27b10c12c",
+  "changed": [
+    {
+      "path": ".env.example",
+      "before_sha256": "af813ae5d1f8d426fb5b8e2a178f30faa0e585bf66eecf775662e09e48d08b9c",
+      "after_sha256": "aaa7f303a13a2fef91558ef727157b51e5014abb82ca41671cfcc064da1cf198"
+    },
+    {
+      "path": "README.md",
+      "before_sha256": "9ead0464d5341aea59953b614b15f6462e84a078372f71630a2476ffb5eb7dec",
+      "after_sha256": "183efb10504b69b2fd74bc4ebb04dc9c5c1164f9cda5b4777cc44d63139531b7"
+    },
+    {
+      "path": "RELEASE-STATUS.md",
+      "before_sha256": "320f28fb0661e4632bbc8b52fe036005831c06147d4af799bd46698261ab8857",
+      "after_sha256": "de87ace9f414455979490b60688891ddc47f1c73d8bff978084f98e040b75f85"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "before_sha256": null,
+      "after_sha256": "e4efd164bd277b866a37c9785db91638a3dfa36f730f99688d7c92d764c3981d"
+    },
+    {
+      "path": "index.html",
+      "before_sha256": "538dc51ef1300e1bbe42d8b13b450b28a2b33b9abc68a595b6cdeb76ece4f616",
+      "after_sha256": "6bf1e4cec1e438d918853065bcde4d9430393c55895bb95e6359cbb9e92c1d55"
+    },
+    {
+      "path": "package.json",
+      "before_sha256": "239f042c51e8ed266414229526a7b802188b0fee3c9a29a8da8c1a255c31048d",
+      "after_sha256": "dfad1dd27898e4e793215558195e2c13a1e475dbb00b72864c8464e16d598e1c"
+    },
+    {
+      "path": "provenance/dependency-notice-index.json",
+      "before_sha256": null,
+      "after_sha256": "af3864ea7270775af84c3d18273e68b2c7b964a4d466d8f211faa97d88a6c680"
+    },
+    {
+      "path": "provenance/dependency-notices/@emnapi__core@1.11.3/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "2088f55c6731498410b20c95ebd345ed4a4a800bf74c0fba4d282fd2a021daaa"
+    },
+    {
+      "path": "provenance/dependency-notices/@emnapi__runtime@1.11.3/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "2088f55c6731498410b20c95ebd345ed4a4a800bf74c0fba4d282fd2a021daaa"
+    },
+    {
+      "path": "provenance/dependency-notices/@emnapi__wasi-threads@1.2.3/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "2088f55c6731498410b20c95ebd345ed4a4a800bf74c0fba4d282fd2a021daaa"
+    },
+    {
+      "path": "provenance/dependency-notices/@google__genai@2.32.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "provenance/dependency-notices/@img__colour@1.1.0/LICENSE.md",
+      "before_sha256": null,
+      "after_sha256": "e2eaa4603c14cb26f301e88648c12a853fa3f0f5da6d4b0972958c666e7f2ab8"
+    },
+    {
+      "path": "provenance/dependency-notices/@img__sharp-libvips-linux-x64@1.3.5/README.md",
+      "before_sha256": null,
+      "after_sha256": "b4fb1a9f5909cfd58edb4177c2028ce3033cf8651aef740a554c1dc58b3c5ee3"
+    },
+    {
+      "path": "provenance/dependency-notices/@img__sharp-libvips-linux-x64@1.3.5/versions.json",
+      "before_sha256": null,
+      "after_sha256": "d0211cc39f91a017b11f9fca1a963265d4a9be514c24a2d14f68a6034e5a9222"
+    },
+    {
+      "path": "provenance/dependency-notices/@img__sharp-linux-x64@0.35.6/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
+    },
+    {
+      "path": "provenance/dependency-notices/@jridgewell__gen-mapping@0.3.13/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "769d154fbde32a915af110b1123650bc79f4cbe675acc66e005265bf069c6c6c"
+    },
+    {
+      "path": "provenance/dependency-notices/@jridgewell__remapping@2.3.5/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "769d154fbde32a915af110b1123650bc79f4cbe675acc66e005265bf069c6c6c"
+    },
+    {
+      "path": "provenance/dependency-notices/@jridgewell__resolve-uri@3.1.3/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "b8778b155bfde5a28b023a558753c0fa058a52bb9de35c343c250be1bbcdedab"
+    },
+    {
+      "path": "provenance/dependency-notices/@jridgewell__sourcemap-codec@1.6.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "769d154fbde32a915af110b1123650bc79f4cbe675acc66e005265bf069c6c6c"
+    },
+    {
+      "path": "provenance/dependency-notices/@jridgewell__trace-mapping@0.3.31/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "769d154fbde32a915af110b1123650bc79f4cbe675acc66e005265bf069c6c6c"
+    },
+    {
+      "path": "provenance/dependency-notices/@noble__hashes@2.5.1/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "4f221aee6e072336700c408c68ab3b96a3fc09f6aebe6f48f1bd99e5ef13faec"
+    },
+    {
+      "path": "provenance/dependency-notices/@oxc-project__types@0.164.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "95ced5ecf1133fbf41d409b5555c86c344f83f3b019926057ddbc07cfdcc27b3"
+    },
+    {
+      "path": "provenance/dependency-notices/@protobufjs__aspromise@1.1.2/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "a67b34a24a5daddcce46aea68c5004e4442bbfb63690329fa607bf4de4269794"
+    },
+    {
+      "path": "provenance/dependency-notices/@protobufjs__base64@1.1.2/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "a67b34a24a5daddcce46aea68c5004e4442bbfb63690329fa607bf4de4269794"
+    },
+    {
+      "path": "provenance/dependency-notices/@protobufjs__codegen@2.0.5/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "a67b34a24a5daddcce46aea68c5004e4442bbfb63690329fa607bf4de4269794"
+    },
+    {
+      "path": "provenance/dependency-notices/@protobufjs__eventemitter@1.1.1/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "a67b34a24a5daddcce46aea68c5004e4442bbfb63690329fa607bf4de4269794"
+    },
+    {
+      "path": "provenance/dependency-notices/@protobufjs__fetch@1.1.1/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "a67b34a24a5daddcce46aea68c5004e4442bbfb63690329fa607bf4de4269794"
+    },
+    {
+      "path": "provenance/dependency-notices/@protobufjs__float@1.0.2/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "a67b34a24a5daddcce46aea68c5004e4442bbfb63690329fa607bf4de4269794"
+    },
+    {
+      "path": "provenance/dependency-notices/@protobufjs__path@1.1.2/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "a67b34a24a5daddcce46aea68c5004e4442bbfb63690329fa607bf4de4269794"
+    },
+    {
+      "path": "provenance/dependency-notices/@protobufjs__pool@1.1.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "a67b34a24a5daddcce46aea68c5004e4442bbfb63690329fa607bf4de4269794"
+    },
+    {
+      "path": "provenance/dependency-notices/@protobufjs__utf8@1.1.2/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "a67b34a24a5daddcce46aea68c5004e4442bbfb63690329fa607bf4de4269794"
+    },
+    {
+      "path": "provenance/dependency-notices/@rolldown__binding-linux-x64-gnu@1.6.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "23ecfff35a5a2e80d92142f75228912c3b1abc4b5a8337a821ff4397e2f9f734"
+    },
+    {
+      "path": "provenance/dependency-notices/@rolldown__binding-linux-x64-gnu@1.6.0/THIRD-PARTY-LICENSE",
+      "before_sha256": null,
+      "after_sha256": "06ca95d152cebd84d9b67ca6db331a35918fc6a4958f7fb4c6f235a86f74f8e0"
+    },
+    {
+      "path": "provenance/dependency-notices/@rolldown__pluginutils@1.1.2/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "e1919b3b98b8bf6c1b99fcc60a0ed46027c97ac947432e1278446c9606f50161"
+    },
+    {
+      "path": "provenance/dependency-notices/@tailwindcss__node@4.3.5/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985"
+    },
+    {
+      "path": "provenance/dependency-notices/@tailwindcss__oxide-linux-x64-gnu@4.3.5/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985"
+    },
+    {
+      "path": "provenance/dependency-notices/@tailwindcss__oxide@4.3.5/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985"
+    },
+    {
+      "path": "provenance/dependency-notices/@tailwindcss__vite@4.3.5/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985"
+    },
+    {
+      "path": "provenance/dependency-notices/@types__body-parser@2.2.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "path": "provenance/dependency-notices/@types__connect@3.4.38/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "path": "provenance/dependency-notices/@types__debug@4.1.13/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "path": "provenance/dependency-notices/@types__estree-jsx@1.0.5/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "path": "provenance/dependency-notices/@types__estree@1.0.11/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "path": "provenance/dependency-notices/@types__express-serve-static-core@4.19.9/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "path": "provenance/dependency-notices/@types__express@4.17.25/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "path": "provenance/dependency-notices/@types__hast@3.0.5/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "path": "provenance/dependency-notices/@types__http-errors@2.0.5/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "path": "provenance/dependency-notices/@types__mdast@4.0.4/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "path": "provenance/dependency-notices/@types__mime@1.3.5/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "path": "provenance/dependency-notices/@types__ms@2.1.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "path": "provenance/dependency-notices/@types__node@22.20.8/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "path": "provenance/dependency-notices/@types__qs@6.15.1/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "path": "provenance/dependency-notices/@types__range-parser@1.2.7/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "path": "provenance/dependency-notices/@types__react-dom@19.3.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "path": "provenance/dependency-notices/@types__react@19.3.4/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "path": "provenance/dependency-notices/@types__retry@0.12.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "dea9265341829002e2c23a7372393eb2ed6e26085fb623f38a4ba0af833f30a6"
+    },
+    {
+      "path": "provenance/dependency-notices/@types__send@0.17.6/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "path": "provenance/dependency-notices/@types__serve-static@1.15.10/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "path": "provenance/dependency-notices/@types__unist@2.0.11/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "path": "provenance/dependency-notices/@types__unist@3.0.3/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "path": "provenance/dependency-notices/@types__ws@8.18.2/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "path": "provenance/dependency-notices/@typescript__typescript-linux-x64@7.1.2/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "a5e9f9b1575301c7a7a03508fdaa2e05a918cc17fd21c6e898096a96d6a34f61"
+    },
+    {
+      "path": "provenance/dependency-notices/@typescript__typescript-linux-x64@7.1.2/NOTICE.txt",
+      "before_sha256": null,
+      "after_sha256": "7550906c9fa208c0d6065cf510ef5d22f10ab3550184f60716c2b66b59e62966"
+    },
+    {
+      "path": "provenance/dependency-notices/@ungap__structured-clone@1.4.1/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "dc6d4961d8b6ee747231582ae9c53ce1d66bf76bc9f5a28f554c0e97210953bf"
+    },
+    {
+      "path": "provenance/dependency-notices/@vitejs__plugin-react@6.4.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "29b68325fe026047d13e187b44c33b2acacf7dc647dec4583702e59f235e13b5"
+    },
+    {
+      "path": "provenance/dependency-notices/accepts@1.3.9/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "71f83c4c0621102a56d9853812777b85751bce7e9726f686f5b056c1f8a4b0e6"
+    },
+    {
+      "path": "provenance/dependency-notices/agent-base@7.1.4/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "8d8c55319c7729d57be811c747452636688d54f19701ee0752b6b15ad3771d9a"
+    },
+    {
+      "path": "provenance/dependency-notices/array-flatten@1.1.1/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "4eeb3271453a891df609e5a9f4ee79a68307f730c13417a3bfeffa604ac8cf25"
+    },
+    {
+      "path": "provenance/dependency-notices/autoprefixer@10.7.1/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "5be1f3465bba68a626777f984878814aaf35e7ef8e9fd314d469bcf887050fb8"
+    },
+    {
+      "path": "provenance/dependency-notices/bail@2.0.2/license",
+      "before_sha256": null,
+      "after_sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf"
+    },
+    {
+      "path": "provenance/dependency-notices/base64-js@1.5.1/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "5b37224c080cdcc97c871ada971c224e9926370fe74f11b539aa1cf9f3b1aca1"
+    },
+    {
+      "path": "provenance/dependency-notices/baseline-browser-mapping@2.11.46/LICENSE.txt",
+      "before_sha256": null,
+      "after_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "provenance/dependency-notices/bignumber.js@9.3.1/LICENCE.md",
+      "before_sha256": null,
+      "after_sha256": "def75ba75d6426f1c3f02addf8e175fbe6e0d8a82e541cbdffc16d2bd8fd7d6a"
+    },
+    {
+      "path": "provenance/dependency-notices/body-parser@1.20.9/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "23d466b1b134b415b66fa50c6526b4cf3e7b9258554da88d3abb371721e7ce68"
+    },
+    {
+      "path": "provenance/dependency-notices/browserslist@4.30.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "21c2679a63d7699c0e644409e2f17d0adbc7a965003feb06b3ff4b833d21f722"
+    },
+    {
+      "path": "provenance/dependency-notices/buffer-equal-constant-time@1.0.1/LICENSE.txt",
+      "before_sha256": null,
+      "after_sha256": "751d0e80fb5c828f8c3de198cc760e1e05377e47c8263ab6ee2f10cdc19ba658"
+    },
+    {
+      "path": "provenance/dependency-notices/bytes@3.1.2/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "e3b44af066615de2ea48d18d852d0762f18c0b2efcea714fa48a6f729d405b85"
+    },
+    {
+      "path": "provenance/dependency-notices/call-bind-apply-helpers@1.0.2/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292"
+    },
+    {
+      "path": "provenance/dependency-notices/call-bound@1.0.4/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292"
+    },
+    {
+      "path": "provenance/dependency-notices/caniuse-lite@1.0.30001835/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "fd3a263fe19ed8faa9068b43abaebafc02c77897b0c6fc09abc04bb592e5f16e"
+    },
+    {
+      "path": "provenance/dependency-notices/ccount@2.0.1/license",
+      "before_sha256": null,
+      "after_sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf"
+    },
+    {
+      "path": "provenance/dependency-notices/character-entities-html4@2.1.0/license",
+      "before_sha256": null,
+      "after_sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf"
+    },
+    {
+      "path": "provenance/dependency-notices/character-entities-legacy@3.0.0/license",
+      "before_sha256": null,
+      "after_sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf"
+    },
+    {
+      "path": "provenance/dependency-notices/character-entities@2.0.2/license",
+      "before_sha256": null,
+      "after_sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf"
+    },
+    {
+      "path": "provenance/dependency-notices/character-reference-invalid@2.0.1/license",
+      "before_sha256": null,
+      "after_sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf"
+    },
+    {
+      "path": "provenance/dependency-notices/comma-separated-tokens@2.0.3/license",
+      "before_sha256": null,
+      "after_sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d"
+    },
+    {
+      "path": "provenance/dependency-notices/content-disposition@0.5.4/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "bd47ce7b88c7759630d1e2b9fcfa170a0f1fde522be09e13fb1581a79d090400"
+    },
+    {
+      "path": "provenance/dependency-notices/content-type@1.0.5/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "257aed98914108e91a337912727b6a802eef218248507f74b76faffaff517a38"
+    },
+    {
+      "path": "provenance/dependency-notices/cookie@0.7.2/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "c02110eedc16c7114f1a9bdc026c65626ce1d9c7e27fd51a8e0feee8a48a6858"
+    },
+    {
+      "path": "provenance/dependency-notices/csstype@3.2.4/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "11d55bd4541c75ee7879547ac49089c489163dae49551389713c3d026cab383e"
+    },
+    {
+      "path": "provenance/dependency-notices/debug@2.6.9/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "98c970de440dcfc77471610aec2377c9d9b0db2b3be6d1add524a586e1d7f422"
+    },
+    {
+      "path": "provenance/dependency-notices/debug@4.4.3/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "3a61c6c96caf5c1d9b623fb9b04c822b783dfcb78aa7e49c76a3f643e6ed7f95"
+    },
+    {
+      "path": "provenance/dependency-notices/decode-named-character-reference@1.3.0/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/depd@2.0.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "bd134b41da59e452fb5a1d366b660886f741c87c2bf9428e93764c419fbc40f5"
+    },
+    {
+      "path": "provenance/dependency-notices/dequal@2.0.3/license",
+      "before_sha256": null,
+      "after_sha256": "306fa513e39b23a6e8747520de761809d206b99800ef41907b530226574c59ae"
+    },
+    {
+      "path": "provenance/dependency-notices/destroy@1.2.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "ffe370c8785b0b688d954977ce8dc52e19e5f17962cc5f80009c85eba4925d56"
+    },
+    {
+      "path": "provenance/dependency-notices/detect-libc@2.1.2/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    {
+      "path": "provenance/dependency-notices/devlop@1.1.0/license",
+      "before_sha256": null,
+      "after_sha256": "6f296a5eccc1dc96714bb94ebaa9cac25b0a1467d74cc5263ac4d0646ab01f62"
+    },
+    {
+      "path": "provenance/dependency-notices/dotenv@17.4.2/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "74b629b24865e1e83c5277ee84590b7937644d6fd959d0c7bdce758676cd2ced"
+    },
+    {
+      "path": "provenance/dependency-notices/dunder-proto@1.0.1/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "2b770a704c15de238c3f622b01b0044ddd60b49ee30608ea6991ebf19db7a7a1"
+    },
+    {
+      "path": "provenance/dependency-notices/ecdsa-sig-formatter@1.0.11/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "50a6b24f8defc31a078aa9799a91d776f83948071574854f12473362aee74d0d"
+    },
+    {
+      "path": "provenance/dependency-notices/ee-first@1.1.1/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "965ef284f7f4c176842ec2e87fa13e79feed777d56d7a21a5a3b38f1bb6dc288"
+    },
+    {
+      "path": "provenance/dependency-notices/electron-to-chromium@1.5.515/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "25ba5c59dad3e0dd8f9540beaa0f0a86a10e3aec35af5fdc8e88c5f6a5c0d8c6"
+    },
+    {
+      "path": "provenance/dependency-notices/encodeurl@2.0.3/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "7585ea7bba616ccbbe43cb54ecb67956688c3c5641bb84f3099a652a73193afe"
+    },
+    {
+      "path": "provenance/dependency-notices/enhanced-resolve@5.27.3/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e"
+    },
+    {
+      "path": "provenance/dependency-notices/es-define-property@1.0.1/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292"
+    },
+    {
+      "path": "provenance/dependency-notices/es-errors@1.3.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292"
+    },
+    {
+      "path": "provenance/dependency-notices/es-object-atoms@1.1.2/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292"
+    },
+    {
+      "path": "provenance/dependency-notices/esbuild@0.25.12/LICENSE.md",
+      "before_sha256": null,
+      "after_sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681"
+    },
+    {
+      "path": "provenance/dependency-notices/esbuild@0.28.2/LICENSE.md",
+      "before_sha256": null,
+      "after_sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681"
+    },
+    {
+      "path": "provenance/dependency-notices/escalade@3.2.0/license",
+      "before_sha256": null,
+      "after_sha256": "9a9edad7baae52622bddf3c15b2ef8a33d2c89f2d25408ad13e8a7481c6b0c97"
+    },
+    {
+      "path": "provenance/dependency-notices/escape-html@1.0.3/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "255aa557a1f55224ce522f311629c0bf20854740a67955cefd798fbd1d3d1ded"
+    },
+    {
+      "path": "provenance/dependency-notices/escape-string-regexp@5.0.0/license",
+      "before_sha256": null,
+      "after_sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
+    },
+    {
+      "path": "provenance/dependency-notices/estree-util-is-identifier-name@3.0.0/license",
+      "before_sha256": null,
+      "after_sha256": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61"
+    },
+    {
+      "path": "provenance/dependency-notices/etag@1.8.1/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "a7996721249a136fbcfc1c201bcb5f414f38a701d4a24f28abe65e16cfcce813"
+    },
+    {
+      "path": "provenance/dependency-notices/express@4.22.3/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "95a5762890e5c1c9808921cef095661fc482c5e1f0bba31446ac85595df6237c"
+    },
+    {
+      "path": "provenance/dependency-notices/extend@3.0.2/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "97af7428f93afbab9bf79cd09254da1357161794f4255eb1b4599f04dd2d2e7c"
+    },
+    {
+      "path": "provenance/dependency-notices/fdir@6.5.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "9a39f2aadab11a3697edd668ff2d8ad885b649737b7ab4d3bf12b34e5ada0c86"
+    },
+    {
+      "path": "provenance/dependency-notices/fetch-blob@3.2.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "a5edccac92c3aa845694dcfaa72a0c098c1ae40d5ca6a37e4e59d778cf8e29bd"
+    },
+    {
+      "path": "provenance/dependency-notices/finalhandler@1.3.2/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "47dcccf62bf40469d23849b0b1dc8df9fc91bce219b880c638d4dc4596e6b5cf"
+    },
+    {
+      "path": "provenance/dependency-notices/formdata-polyfill@4.0.10/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "435a6437e47e5e479942255680e7fbe5f333d55234ada1c35f6115ca641d5bb4"
+    },
+    {
+      "path": "provenance/dependency-notices/forwarded@0.2.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "bd47ce7b88c7759630d1e2b9fcfa170a0f1fde522be09e13fb1581a79d090400"
+    },
+    {
+      "path": "provenance/dependency-notices/fraction.js@5.3.4/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "ea6916b674c353de0e9b84b9c91e3b3f8c620a1000d6a65662961b8a67840f19"
+    },
+    {
+      "path": "provenance/dependency-notices/fresh@0.5.2/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "a0ec0dab16b3666f24950f86d257930ac2ad475557b4bfe245620e0817d8a45d"
+    },
+    {
+      "path": "provenance/dependency-notices/function-bind@1.1.2/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "773e131a7684726005a7e4688a80b4620033bc08499bc1404dd1a1eb3bca725e"
+    },
+    {
+      "path": "provenance/dependency-notices/gaxios@7.3.1/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "provenance/dependency-notices/gcp-metadata@8.1.2/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "provenance/dependency-notices/get-intrinsic@1.3.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "39c5ec504cf6bd5cd782a7c695828e09189df79f5d94840e4f08feb97b9fd416"
+    },
+    {
+      "path": "provenance/dependency-notices/get-proto@1.0.1/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "be46ce1e3b0479af9ce82d22b465a6d7d2ff084fca0aaf3d54172da2b5eb5781"
+    },
+    {
+      "path": "provenance/dependency-notices/google-auth-library@10.9.1/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "provenance/dependency-notices/google-logging-utils@1.1.3/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "provenance/dependency-notices/gopd@1.2.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "d90bf0a089da4cf43d644ed240a0b3825dcdb705e64e38371d56995a4cc9e4c5"
+    },
+    {
+      "path": "provenance/dependency-notices/graceful-fs@4.2.12/LICENSE.md",
+      "before_sha256": null,
+      "after_sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004"
+    },
+    {
+      "path": "provenance/dependency-notices/has-symbols@1.1.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "206c1adcf206dc0031b11232f5b054ec5f1662407ab1ca415247921cab2068ab"
+    },
+    {
+      "path": "provenance/dependency-notices/hasown@2.0.4/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "bf9b0d665be2a689851eea667ca9f42066ea1d903b38349c51e6a44b2577680a"
+    },
+    {
+      "path": "provenance/dependency-notices/hast-util-to-jsx-runtime@2.3.7/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/hast-util-whitespace@3.0.0/license",
+      "before_sha256": null,
+      "after_sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d"
+    },
+    {
+      "path": "provenance/dependency-notices/html-url-attributes@3.0.1/license",
+      "before_sha256": null,
+      "after_sha256": "e18cf5173e928f808f0cd208097fee8fbec9d28fc0255213938e4c559e29ff58"
+    },
+    {
+      "path": "provenance/dependency-notices/http-errors@2.0.1/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "dcb94ff9b1e037a847bc20589dc81a1066d041fd4c16deb18b0fa968c66cf395"
+    },
+    {
+      "path": "provenance/dependency-notices/https-proxy-agent@7.0.6/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "8d8c55319c7729d57be811c747452636688d54f19701ee0752b6b15ad3771d9a"
+    },
+    {
+      "path": "provenance/dependency-notices/iconv-lite@0.4.24/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "ac779f7314c74f232ef847ea86e714abe25cf6eeb5cc97b69451b74e2af6492d"
+    },
+    {
+      "path": "provenance/dependency-notices/inherits@2.0.4/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "5ffe28e7ade7d8f10d85d5337a73fd793dac5c462fb9a28fbf8c5046c7fbca3b"
+    },
+    {
+      "path": "provenance/dependency-notices/inline-style-parser@0.2.11/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "395c95f20598da653ff1eb1cb9d74947c7fac689697147f1d192fd0242a0e635"
+    },
+    {
+      "path": "provenance/dependency-notices/ipaddr.js@1.9.1/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "62568a2d1337b77171ecca9db10579163446de1ba6151678e81f06cdc199971b"
+    },
+    {
+      "path": "provenance/dependency-notices/is-alphabetical@2.0.1/license",
+      "before_sha256": null,
+      "after_sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d"
+    },
+    {
+      "path": "provenance/dependency-notices/is-alphanumerical@2.0.1/license",
+      "before_sha256": null,
+      "after_sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d"
+    },
+    {
+      "path": "provenance/dependency-notices/is-decimal@2.0.1/license",
+      "before_sha256": null,
+      "after_sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d"
+    },
+    {
+      "path": "provenance/dependency-notices/is-hexadecimal@2.0.1/license",
+      "before_sha256": null,
+      "after_sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d"
+    },
+    {
+      "path": "provenance/dependency-notices/is-plain-obj@4.1.0/license",
+      "before_sha256": null,
+      "after_sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
+    },
+    {
+      "path": "provenance/dependency-notices/jiti@2.7.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "46231df5a7733c3f52f11b71f3df61813007745b62b09031acfb45fb42d75082"
+    },
+    {
+      "path": "provenance/dependency-notices/json-bigint@1.0.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "def82c085d05e795fe6a9cb5b70c48e022212355afc0e91d4de047cade28df06"
+    },
+    {
+      "path": "provenance/dependency-notices/jwa@2.0.2/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "3320319f8a5f42bc4254e65471eca7a5ea4dc8c883c4c24b4868e36b14890bcf"
+    },
+    {
+      "path": "provenance/dependency-notices/jws@4.0.1/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "3320319f8a5f42bc4254e65471eca7a5ea4dc8c883c4c24b4868e36b14890bcf"
+    },
+    {
+      "path": "provenance/dependency-notices/lightningcss-linux-x64-gnu@1.33.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "5eba353fe5076ac3432177f8ab1cf75e3afcd0584251e37c3bfead5f447d040e"
+    },
+    {
+      "path": "provenance/dependency-notices/lightningcss@1.33.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "5eba353fe5076ac3432177f8ab1cf75e3afcd0584251e37c3bfead5f447d040e"
+    },
+    {
+      "path": "provenance/dependency-notices/long@5.3.2/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "provenance/dependency-notices/longest-streak@3.1.0/license",
+      "before_sha256": null,
+      "after_sha256": "9f084fac69d8cf1e6ce983ba5a3499c7695ed74a26ec625c38f0fd19fddd5e10"
+    },
+    {
+      "path": "provenance/dependency-notices/lucide-react@0.546.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "3c57143f22dac950efebf84002e360bba5458c7b90fe583b0667aaaef1a7256e"
+    },
+    {
+      "path": "provenance/dependency-notices/magic-string@1.5.3/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "1cbe51b907662f6cb1492b16c359384a595180bf0e4d101603ed525e75c4e484"
+    },
+    {
+      "path": "provenance/dependency-notices/markdown-table@3.1.0/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/math-intrinsics@1.1.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "2b770a704c15de238c3f622b01b0044ddd60b49ee30608ea6991ebf19db7a7a1"
+    },
+    {
+      "path": "provenance/dependency-notices/mdast-util-find-and-replace@3.0.5/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/mdast-util-from-markdown@2.1.0/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/mdast-util-gfm-autolink-literal@2.1.2/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/mdast-util-gfm-footnote@2.1.0/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/mdast-util-gfm-strikethrough@2.0.1/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/mdast-util-gfm-table@2.0.1/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/mdast-util-gfm-task-list-item@2.0.1/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/mdast-util-gfm@3.1.0/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/mdast-util-mdx-expression@2.0.1/license",
+      "before_sha256": null,
+      "after_sha256": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61"
+    },
+    {
+      "path": "provenance/dependency-notices/mdast-util-mdx-jsx@3.2.2/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/mdast-util-mdxjs-esm@2.0.1/license",
+      "before_sha256": null,
+      "after_sha256": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61"
+    },
+    {
+      "path": "provenance/dependency-notices/mdast-util-phrasing@4.1.0/license",
+      "before_sha256": null,
+      "after_sha256": "b6d1a4e1831b177acc96f22a817d4f0f4c18419355badc3125754445fc69e3a7"
+    },
+    {
+      "path": "provenance/dependency-notices/mdast-util-to-hast@13.2.2/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/mdast-util-to-markdown@2.2.6/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/mdast-util-to-string@4.0.0/license",
+      "before_sha256": null,
+      "after_sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf"
+    },
+    {
+      "path": "provenance/dependency-notices/media-typer@0.3.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "74d8054d56d522bdaa340d3d71130cb204997d523a5292c85ac1264dd77c8d06"
+    },
+    {
+      "path": "provenance/dependency-notices/merge-descriptors@1.0.3/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "62fb7d7c1822fe783895866057247bbd50164b00631fce9e4981d3897bdee4d9"
+    },
+    {
+      "path": "provenance/dependency-notices/methods@1.1.2/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "1da7f0788d14d545b2b953f78a27b916d320dfa174c2fcfa124c5aaffa81056e"
+    },
+    {
+      "path": "provenance/dependency-notices/micromark-core-commonmark@2.0.4/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/micromark-extension-gfm-autolink-literal@2.1.0/license",
+      "before_sha256": null,
+      "after_sha256": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61"
+    },
+    {
+      "path": "provenance/dependency-notices/micromark-extension-gfm-footnote@2.1.0/license",
+      "before_sha256": null,
+      "after_sha256": "807a88522a850092aece49486207c17c313c4d5708ac276524840fe1caa0b0fa"
+    },
+    {
+      "path": "provenance/dependency-notices/micromark-extension-gfm-strikethrough@2.1.0/license",
+      "before_sha256": null,
+      "after_sha256": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61"
+    },
+    {
+      "path": "provenance/dependency-notices/micromark-extension-gfm-table@2.1.2/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/micromark-extension-gfm-tagfilter@2.0.0/license",
+      "before_sha256": null,
+      "after_sha256": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61"
+    },
+    {
+      "path": "provenance/dependency-notices/micromark-extension-gfm-task-list-item@2.1.0/license",
+      "before_sha256": null,
+      "after_sha256": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61"
+    },
+    {
+      "path": "provenance/dependency-notices/micromark-extension-gfm@3.0.0/license",
+      "before_sha256": null,
+      "after_sha256": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61"
+    },
+    {
+      "path": "provenance/dependency-notices/micromark-factory-destination@2.0.1/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/micromark-factory-label@2.0.1/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/micromark-factory-space@2.1.0/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/micromark-factory-title@2.0.1/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/micromark-factory-whitespace@2.0.1/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/micromark-util-character@2.1.1/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/micromark-util-chunked@2.0.1/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/micromark-util-classify-character@2.0.1/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/micromark-util-combine-extensions@2.0.1/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/micromark-util-decode-numeric-character-reference@2.0.2/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/micromark-util-decode-string@2.0.1/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/micromark-util-edit-map@1.0.0/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/micromark-util-encode@2.0.1/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/micromark-util-html-tag-name@2.0.1/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/micromark-util-normalize-identifier@2.0.1/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/micromark-util-resolve-all@2.0.1/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/micromark-util-sanitize-uri@2.0.1/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/micromark-util-subtokenize@2.1.0/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/micromark-util-symbol@2.0.1/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/micromark-util-types@2.0.3/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/micromark@4.0.3/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/mime-db@1.52.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "cc1dfd4dafa27271e8212cd3b274eeb3f262e40a6fdab36ddc3f9696f706f58b"
+    },
+    {
+      "path": "provenance/dependency-notices/mime-types@2.1.35/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "71f83c4c0621102a56d9853812777b85751bce7e9726f686f5b056c1f8a4b0e6"
+    },
+    {
+      "path": "provenance/dependency-notices/mime@1.6.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "8f2658c03422c408b2b2ce4d151decc3b1a6fd3d86e5ca9433777bccdcdf75a2"
+    },
+    {
+      "path": "provenance/dependency-notices/ms@2.0.0/license.md",
+      "before_sha256": null,
+      "after_sha256": "6652830c2607c722b66f1b57de15877ab8fc5dca406cc5b335afeb365d0f32c1"
+    },
+    {
+      "path": "provenance/dependency-notices/ms@2.1.3/license.md",
+      "before_sha256": null,
+      "after_sha256": "1662fae9b5314d11cf51284e2dcd1f006a354f7343f08712a730fcff9a359801"
+    },
+    {
+      "path": "provenance/dependency-notices/nanoid@3.3.20/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "da4db1480d9beea3483a2eda5c53b22238d0827d57da162b48f122e04d2d9987"
+    },
+    {
+      "path": "provenance/dependency-notices/negotiator@0.6.5/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "553d4d20029a24e315b428a1a54a9e109eaa340f2e958a4f50a92362c2c4070b"
+    },
+    {
+      "path": "provenance/dependency-notices/node-domexception@1.0.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "8ec1386f7f078b0c7cd25341cd80f332df902371cda9f40c10ec2b4007b420b7"
+    },
+    {
+      "path": "provenance/dependency-notices/node-fetch@3.3.2/LICENSE.md",
+      "before_sha256": null,
+      "after_sha256": "3e2c11dcf3f17ab585baab8faba54772d7872f1c6e026022acd4b4006665efb0"
+    },
+    {
+      "path": "provenance/dependency-notices/node-releases@2.0.71/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "3706296ed611888111ceccc1dff4712844dea4bde0b185c82d718c3b69895abe"
+    },
+    {
+      "path": "provenance/dependency-notices/object-inspect@1.14.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "bd40cc437e28a3ad7bef2ad34e6b72e757b182e67bda1acadbab4ef0476f8232"
+    },
+    {
+      "path": "provenance/dependency-notices/on-finished@2.4.2/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "8089bcc08845ec143e5761f4a101a65b8c792a0dedbfeeb90a15560c0b77f768"
+    },
+    {
+      "path": "provenance/dependency-notices/p-retry@4.6.2/license",
+      "before_sha256": null,
+      "after_sha256": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0"
+    },
+    {
+      "path": "provenance/dependency-notices/parse-entities@4.0.2/license",
+      "before_sha256": null,
+      "after_sha256": "5d0698266086f217bb11ea0499d33453e401fe479fb9126ad04e625e63d3557b"
+    },
+    {
+      "path": "provenance/dependency-notices/parseurl@1.3.3/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "11d017c3b9f1ee3f44caf7203035f0461d5b57e0db8ce1bc03a9af34fa7d3f6b"
+    },
+    {
+      "path": "provenance/dependency-notices/path-to-regexp@0.1.13/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "4eeb3271453a891df609e5a9f4ee79a68307f730c13417a3bfeffa604ac8cf25"
+    },
+    {
+      "path": "provenance/dependency-notices/picocolors@1.1.1/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "6582629e2979466878f6014313dcc2f3756c9616148682227ce3063dde310750"
+    },
+    {
+      "path": "provenance/dependency-notices/picomatch@4.0.7/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "d0cd141b0c322fded5dfad1d4645bb2fedfc05b7321fe1009469638190d59ef9"
+    },
+    {
+      "path": "provenance/dependency-notices/postcss-value-parser@4.2.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "3687447039151857a6ba378db062172c7f33d4aa70a615c87a43a9c50e990485"
+    },
+    {
+      "path": "provenance/dependency-notices/postcss@8.5.35/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "5be1f3465bba68a626777f984878814aaf35e7ef8e9fd314d469bcf887050fb8"
+    },
+    {
+      "path": "provenance/dependency-notices/property-information@7.2.0/license",
+      "before_sha256": null,
+      "after_sha256": "5d0698266086f217bb11ea0499d33453e401fe479fb9126ad04e625e63d3557b"
+    },
+    {
+      "path": "provenance/dependency-notices/protobufjs@7.6.6/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "49d6a1c9a623784c61c6cb70f773f3457faceb1914a13c8560a9823b7631950c"
+    },
+    {
+      "path": "provenance/dependency-notices/proxy-addr@2.0.8/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "a7996721249a136fbcfc1c201bcb5f414f38a701d4a24f28abe65e16cfcce813"
+    },
+    {
+      "path": "provenance/dependency-notices/qs@6.16.3/LICENSE.md",
+      "before_sha256": null,
+      "after_sha256": "e7dc37bf662d7f786efcb46c545615e70c1daf458a38385521c63cf6607cdfe1"
+    },
+    {
+      "path": "provenance/dependency-notices/range-parser@1.2.1/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "f655e6291356ec0de7a8f0e69f294961a2cea86678ec94588be1e6a492e278ab"
+    },
+    {
+      "path": "provenance/dependency-notices/raw-body@2.5.3/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "37876d7de8bdf5e5b9b58a697ebc34044624e493e6f49eff5c938e5226dcac6b"
+    },
+    {
+      "path": "provenance/dependency-notices/react-dom@19.3.1/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "provenance/dependency-notices/react-markdown@10.1.0/license",
+      "before_sha256": null,
+      "after_sha256": "f6196c64e144f9a6fa9154c3a80bc8b89615a9567934b83a8951879f06ba2aef"
+    },
+    {
+      "path": "provenance/dependency-notices/react@19.3.1/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "provenance/dependency-notices/remark-gfm@4.0.1/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/remark-parse@11.0.0/license",
+      "before_sha256": null,
+      "after_sha256": "413654b0a78b98661dce96d2aff2e4d075603d220b8483e28b1aa010ccc138b4"
+    },
+    {
+      "path": "provenance/dependency-notices/remark-rehype@11.1.2/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/remark-stringify@11.0.0/license",
+      "before_sha256": null,
+      "after_sha256": "413654b0a78b98661dce96d2aff2e4d075603d220b8483e28b1aa010ccc138b4"
+    },
+    {
+      "path": "provenance/dependency-notices/retry@0.13.1/License",
+      "before_sha256": null,
+      "after_sha256": "01ad164273e8e095abc9dbd1c21e194594a671af7d528cb43ee7b4c903ba7da3"
+    },
+    {
+      "path": "provenance/dependency-notices/rolldown@1.6.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "23ecfff35a5a2e80d92142f75228912c3b1abc4b5a8337a821ff4397e2f9f734"
+    },
+    {
+      "path": "provenance/dependency-notices/rolldown@1.6.0/THIRD-PARTY-LICENSE",
+      "before_sha256": null,
+      "after_sha256": "06ca95d152cebd84d9b67ca6db331a35918fc6a4958f7fb4c6f235a86f74f8e0"
+    },
+    {
+      "path": "provenance/dependency-notices/safe-buffer@5.2.1/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "c7cc929b57080f4b9d0c6cf57669f0463fc5b39906344dfc8d3bc43426b30eac"
+    },
+    {
+      "path": "provenance/dependency-notices/safer-buffer@2.1.2/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "4bc935e71be198c67ddf3c2b5fddb195f6edc182bfc155a96a6db61b44b494b9"
+    },
+    {
+      "path": "provenance/dependency-notices/scheduler@0.28.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "provenance/dependency-notices/semver@7.8.6/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
+    },
+    {
+      "path": "provenance/dependency-notices/send@0.19.2/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "25a328069fe771f8ed5b6f983ed4b0e6c84b3312ac0f69b28c3d52dc277962c9"
+    },
+    {
+      "path": "provenance/dependency-notices/serve-static@1.16.3/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "63b9a188d7d43e64b0558b7115255045b9fe20a5fc3ff483421cb899e7f52bcb"
+    },
+    {
+      "path": "provenance/dependency-notices/setprototypeof@1.2.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "76d6d1ea0c268da37dd3c961b4fcfb23dee8417fff9e8786d4d44c585b781b69"
+    },
+    {
+      "path": "provenance/dependency-notices/sharp@0.35.6/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
+    },
+    {
+      "path": "provenance/dependency-notices/side-channel-list@1.0.1/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292"
+    },
+    {
+      "path": "provenance/dependency-notices/side-channel-map@1.0.1/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292"
+    },
+    {
+      "path": "provenance/dependency-notices/side-channel-weakmap@1.0.2/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "cfc3f455254c0af0655cc3ff46a41ed644b67599f6043346169d285bf2b3cf3b"
+    },
+    {
+      "path": "provenance/dependency-notices/side-channel@1.1.1/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "cfc3f455254c0af0655cc3ff46a41ed644b67599f6043346169d285bf2b3cf3b"
+    },
+    {
+      "path": "provenance/dependency-notices/source-map-js@1.3.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "6cb0631f71c7749763fd3dd1d5bee52dd1070ec17f2edc1710079ad070bd2fbd"
+    },
+    {
+      "path": "provenance/dependency-notices/space-separated-tokens@2.0.2/license",
+      "before_sha256": null,
+      "after_sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d"
+    },
+    {
+      "path": "provenance/dependency-notices/statuses@2.0.2/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "512cfa4d5e7a7569c7ae4dd95241cb6ae2aaf648ef9ebd080c01bd24868d26e9"
+    },
+    {
+      "path": "provenance/dependency-notices/stringify-entities@4.0.5/license",
+      "before_sha256": null,
+      "after_sha256": "5d0698266086f217bb11ea0499d33453e401fe479fb9126ad04e625e63d3557b"
+    },
+    {
+      "path": "provenance/dependency-notices/style-to-object@2.0.4/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "896c9fd6b5fc48ac31800b9d29a6e3ffcb0c2d534ed077ebfa5c2fa388cc38b7"
+    },
+    {
+      "path": "provenance/dependency-notices/tailwindcss@4.3.5/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985"
+    },
+    {
+      "path": "provenance/dependency-notices/tapable@2.3.6/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "824ef6c33ae5ecbbab65d37f2b37da2bfc81d76cf7676ec0f59d00a0a38bdb75"
+    },
+    {
+      "path": "provenance/dependency-notices/tinyglobby@0.2.17/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "22c68811e174cbbfb3813d4135918df4f540959c14d872e601d9abe83d3cde8f"
+    },
+    {
+      "path": "provenance/dependency-notices/toidentifier@1.0.1/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "a832d679750e49ab433626ab196350b89964b60eb0d3edd3341887c7d5f4c128"
+    },
+    {
+      "path": "provenance/dependency-notices/trim-lines@3.0.1/license",
+      "before_sha256": null,
+      "after_sha256": "9f084fac69d8cf1e6ce983ba5a3499c7695ed74a26ec625c38f0fd19fddd5e10"
+    },
+    {
+      "path": "provenance/dependency-notices/trough@2.2.0/license",
+      "before_sha256": null,
+      "after_sha256": "6c03fd41cfd7c92d8aa8a2fa521b94b2683f059123281dcf921ddea9216b6254"
+    },
+    {
+      "path": "provenance/dependency-notices/tslib@2.8.1/CopyrightNotice.txt",
+      "before_sha256": null,
+      "after_sha256": "da16ddb65f8ca390998fb99223d0112498b56b45784d00afd77ff8ce1ac4de8b"
+    },
+    {
+      "path": "provenance/dependency-notices/tslib@2.8.1/LICENSE.txt",
+      "before_sha256": null,
+      "after_sha256": "210b19e543130388c68654b7497e967119ce17145f66ab7d85688fbd70f08751"
+    },
+    {
+      "path": "provenance/dependency-notices/tsx@4.23.16/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "8dded67841a9261a622c739fb61c81785e93765de852828ceeb9403d20a74581"
+    },
+    {
+      "path": "provenance/dependency-notices/type-is@1.6.18/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "23d466b1b134b415b66fa50c6526b4cf3e7b9258554da88d3abb371721e7ce68"
+    },
+    {
+      "path": "provenance/dependency-notices/typescript@7.1.2/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "a5e9f9b1575301c7a7a03508fdaa2e05a918cc17fd21c6e898096a96d6a34f61"
+    },
+    {
+      "path": "provenance/dependency-notices/typescript@7.1.2/NOTICE.txt",
+      "before_sha256": null,
+      "after_sha256": "7550906c9fa208c0d6065cf510ef5d22f10ab3550184f60716c2b66b59e62966"
+    },
+    {
+      "path": "provenance/dependency-notices/undici-types@6.21.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27"
+    },
+    {
+      "path": "provenance/dependency-notices/unified@11.0.5/license",
+      "before_sha256": null,
+      "after_sha256": "05811400116ed61f1a7693b78fe8ca6598c155a12f3978e609db4df648a4cb3d"
+    },
+    {
+      "path": "provenance/dependency-notices/unist-util-is@6.0.1/license",
+      "before_sha256": null,
+      "after_sha256": "82974dbf2639d13edab95c32ed9cb6c0867ede272cd2e07ce47ce8548fe55c05"
+    },
+    {
+      "path": "provenance/dependency-notices/unist-util-position@5.0.0/license",
+      "before_sha256": null,
+      "after_sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf"
+    },
+    {
+      "path": "provenance/dependency-notices/unist-util-stringify-position@4.0.0/license",
+      "before_sha256": null,
+      "after_sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d"
+    },
+    {
+      "path": "provenance/dependency-notices/unist-util-visit-parents@6.1.0/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/unist-util-visit@5.2.0/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/unpipe@1.0.0/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "1a526fbe8d8577f5a4b1c2821842b55b7c0e18862531c62ae4ce69c9b19b74b6"
+    },
+    {
+      "path": "provenance/dependency-notices/update-browserslist-db@1.4.1/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "9877e90da14aa8c931a1f9d07cc2a20ce119106e5dab1ebb41af865266d0cd2a"
+    },
+    {
+      "path": "provenance/dependency-notices/utils-merge@1.0.1/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "6e7d699cdd1e4fa837ba7718ea49841aa67201b449ea8b3f9cf274be15974a64"
+    },
+    {
+      "path": "provenance/dependency-notices/vary@1.1.2/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "bd47ce7b88c7759630d1e2b9fcfa170a0f1fde522be09e13fb1581a79d090400"
+    },
+    {
+      "path": "provenance/dependency-notices/vfile-message@4.0.4/license",
+      "before_sha256": null,
+      "after_sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "provenance/dependency-notices/vfile@6.0.3/license",
+      "before_sha256": null,
+      "after_sha256": "05811400116ed61f1a7693b78fe8ca6598c155a12f3978e609db4df648a4cb3d"
+    },
+    {
+      "path": "provenance/dependency-notices/vite@8.4.6/LICENSE.md",
+      "before_sha256": null,
+      "after_sha256": "32176de26c02f99a2f1b3e0a7f4c2bdc48b267ca54d08c3c4f95ab8a1376d56d"
+    },
+    {
+      "path": "provenance/dependency-notices/web-streams-polyfill@3.3.3/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "81008a3fb78f69f3c4a72a9e005c8582342ab62864371b3ab8e1b6af9041e080"
+    },
+    {
+      "path": "provenance/dependency-notices/ws@8.23.4/LICENSE",
+      "before_sha256": null,
+      "after_sha256": "2b29dcfe0d6471f7e8c92c5fb38c9f93edee10330937055440192f1832b1ecef"
+    },
+    {
+      "path": "provenance/dependency-notices/zwitch@2.0.4/license",
+      "before_sha256": null,
+      "after_sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d"
+    },
+    {
+      "path": "provenance/lulu-original-art.json",
+      "before_sha256": null,
+      "after_sha256": "0d79052c29be55df34a55bdbe15ebfe5f7a60f6841f728881f1d1ef62ff5f831"
+    },
+    {
+      "path": "public/lulu-original.jpg",
+      "before_sha256": null,
+      "after_sha256": "c22f2a5b675aacd9fc9c1da7c713e3d89a1953d50703869d77a486c768e50ebe"
+    },
+    {
+      "path": "public/manifest.webmanifest",
+      "before_sha256": "5ef23090e15034fc3538a63d1cdc03633b036bae6a67bb6d035957cb92eca159",
+      "after_sha256": "0104d579d3ce0a52a6f6bf32d081bcd2b4c8eb9816fa5ef963914e04055799b9"
+    },
+    {
+      "path": "scripts/edge-speech-api-tests.ts",
+      "before_sha256": "63f2ce17c4216bcd0fe9ffe3c484ba93ff4c0c645833f29b252d931009cb39ba",
+      "after_sha256": "010f28fc4aa3ed29a4efce0c6f72aa46c33a4deffd619fccf67a8b522a3238e0"
+    },
+    {
+      "path": "scripts/gemini-eligibility-tests.ts",
+      "before_sha256": null,
+      "after_sha256": "d4cdb123fc7de62371b200956cfba8e6484cf15a8ab109b5e772cda20c50ea48"
+    },
+    {
+      "path": "scripts/local-voice-api-tests.ts",
+      "before_sha256": "da7e402437096a28f70da6406c91f43ea019a67e64f974727f386581f0ec5505",
+      "after_sha256": "ed4a8de1814c5246d17d7dc105d9ab06588379aa4317af93a06e46702bd2cd4e"
+    },
+    {
+      "path": "scripts/public-release-access-tests.ts",
+      "before_sha256": "8a1f2fad5fcf1b0c4a450387ba5c0907c8883e012cd8f1e5e1926713e59c3de3",
+      "after_sha256": "b8521a41a0e6f8cbe0b16af0a311e071382d0567af7e2ca81146804b40213a5d"
+    },
+    {
+      "path": "scripts/terminal-session-route-tests.ts",
+      "before_sha256": "d14cd1b4429e2d35c65a827c795c293fe88e1e51b932b779c58d0c768efc3b33",
+      "after_sha256": "50727658d65ee637856504fd8e086f09b6fa73675dc247960fd303eaab48297c"
+    },
+    {
+      "path": "scripts/tool-persistence-integration-tests.ts",
+      "before_sha256": "ab9a87d73bc755ec5341cc9dbfcfb0582563f0e5272c2eb96b1f3b057e653511",
+      "after_sha256": "e4baf5291f0b21e4b194f57c2994e99857432ed0fc7b195c09d06b76fe842364"
+    },
+    {
+      "path": "server/chatStream.ts",
+      "before_sha256": "0e0a46bf27f9b42edbb1af0aac12991676c4c2206adf8800e0fce9fe78dbb269",
+      "after_sha256": "69e555b30ece7be7162801f3930270b7262f62556ed744992c971d7af2be3902"
+    },
+    {
+      "path": "server/liveProxy.ts",
+      "before_sha256": "141ea481692b5157754ca0ffd117c9a2158872c9502c2f622f94d5e944880332",
+      "after_sha256": "e16467a9f5098c7911cd087d5947eed59f818da7327a6748accd254dda211060"
+    },
+    {
+      "path": "server/providerEligibility.ts",
+      "before_sha256": null,
+      "after_sha256": "d8172657322ccda751560db880951866eccf6a104eb530d751bf59c5e3526e79"
+    },
+    {
+      "path": "server.ts",
+      "before_sha256": "475514e5ad1a33a26e9d30bff68e3c0369f04acd63cd99c5af61f81e4b213dd4",
+      "after_sha256": "b4f7d9144fa5f343a415e21e027bcdf9aacf6b3b0ce905884317f18375fe1e25"
+    },
+    {
+      "path": "src/App.tsx",
+      "before_sha256": "860f9579bdb95840b6043c5db979b533155c62ce9ebf1607d4ff2aa05799fa3c",
+      "after_sha256": "b090559efc833516114e4d15b1876b6d641808d2f89e60a62be4e257d3246638"
+    },
+    {
+      "path": "src/components/LuluEmblem.tsx",
+      "before_sha256": "afa8647df20b0d904f6b47b7a5e50d241b8843bae09e0bf4cf39450be22fb903",
+      "after_sha256": "fb72d5297e1a8007429f7b75b8e4ab236f9ed5d275c0b9a7199d8d0178ab5834"
+    }
+  ],
+  "excluded_prior_qa_asset": [
+    "public/lulu-emblem.svg"
+  ]
+}

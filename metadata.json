@@ -1,0 +1,6 @@
+{
+  "name": "Lulu Chat",
+  "description": "Minimalist dark multimodal AI client with real streaming, Gemini Live voice/screen proxy, configurable model profiles, Shield enforcement tiers, and live MCP tool execution.",
+  "requestFramePermissions": ["microphone", "display-capture"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

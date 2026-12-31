@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {mobileViewportMetrics,safeWorkspaceRect} from '../src/lib/mobileViewport.ts';
+
+const base={height:932,offsetTop:0,pageTop:0,scale:1,layoutHeight:932,editing:false};
+assert.deepEqual(mobileViewportMetrics(base),{height:932,offsetTop:0,pageTop:0,keyboard:false});
+assert.equal(mobileViewportMetrics({...base,height:844})?.keyboard,false,'browser chrome is not the keyboard');
+assert.deepEqual(mobileViewportMetrics({...base,height:480,offsetTop:12,pageTop:24,editing:true}),{height:480,offsetTop:12,pageTop:24,keyboard:true});
+assert.equal(mobileViewportMetrics({...base,height:480})?.keyboard,false,'non-editing shrink must not discard safe bottom');
+assert.equal(mobileViewportMetrics({...base,scale:1.5,height:600}),null,'respect pinch zoom');
+assert.equal(mobileViewportMetrics({...base,height:0}),null);
+assert.equal(mobileViewportMetrics({...base,pageTop:NaN}),null);
+assert.equal(mobileViewportMetrics({...base,height:410,layoutHeight:430,editing:true})?.keyboard,false,'landscape layout already fits keyboard/toolbar; keep inset');
+assert.equal(mobileViewportMetrics({...base,height:420,layoutHeight:430,offsetTop:-5,pageTop:-9})?.pageTop,0);
+
+let rect={left:0,top:0,right:430,bottom:932};
+let padding={paddingLeft:'0px',paddingRight:'0px',paddingTop:'62px',paddingBottom:'34px'};
+Object.assign(globalThis,{window:{innerWidth:430,innerHeight:932},document:{getElementById:()=>({getBoundingClientRect:()=>rect})},getComputedStyle:()=>padding});
+assert.deepEqual(safeWorkspaceRect(),{left:0,top:62,right:430,bottom:898,width:430,height:836});
+rect={left:0,top:0,right:932,bottom:430};padding={paddingLeft:'62px',paddingRight:'62px',paddingTop:'0px',paddingBottom:'21px'};
+assert.deepEqual(safeWorkspaceRect(),{left:62,top:0,right:870,bottom:409,width:808,height:409});
+rect={left:0,top:24,right:430,bottom:504};padding={paddingLeft:'0px',paddingRight:'0px',paddingTop:'62px',paddingBottom:'0px'};
+assert.equal(safeWorkspaceRect().height,418,'keyboard visible viewport no double bottom inset');
+rect={left:0,top:0,right:1440,bottom:900};padding={paddingLeft:'0px',paddingRight:'0px',paddingTop:'0px',paddingBottom:'0px'};
+assert.deepEqual(safeWorkspaceRect(),{left:0,top:0,right:1440,bottom:900,width:1440,height:900},'desktop unchanged');
+const read=(path:string)=>fs.readFileSync(new URL('../'+path,import.meta.url),'utf8');
+const html=read('index.html'),css=read('src/index.css'),app=read('src/App.tsx'),auth=read('src/components/AuthGate.tsx');
+assert.match(html,/viewport-fit=cover/);assert.doesNotMatch(html,/user-scalable=no|maximum-scale=/);
+for(const side of ['top','right','bottom','left'])assert.ok(css.includes('env(safe-area-inset-'+side+', 0px)'));
+assert.match(css,/height: var\(--lulu-measured-height, var\(--lulu-viewport-height\)\)/);
+assert.match(css,/data-lulu-keyboard="true"[^}]*--lulu-safe-bottom: 0px/);
+assert.doesNotMatch(app,/\bh-dvh\b|\bh-screen\b|\bw-screen\b/);assert.doesNotMatch(auth,/\bmin-h-screen\b|\bw-screen\b/);
+assert.match(css,/\.lulu-main-expanded-sidebar\s*\{[^}]*position:\s*absolute/);
+assert.match(read('src/components/Sidebar.tsx'),/lulu-main-expanded-sidebar/);
+assert.match(app,/aria-label="Dismiss sidebar"/);
+assert.match(read('src/components/ChatView.tsx'),/lulu-chat-composer-dock/);
+assert.match(read('src/main.tsx'),/bindMobileViewport\(\)/);
+console.log('PASS viewport math (portrait, landscape, browser bar, keyboard, zoom, desktop), CSS safe-area/layout and responsive native sidebar contracts. Synthetic measurements, not physical iPhone layout verification.');

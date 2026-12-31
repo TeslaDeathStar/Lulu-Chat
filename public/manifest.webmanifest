@@ -1,0 +1,17 @@
+{
+  "name": "Lulu Chat",
+  "short_name": "Lulu Chat",
+  "description": "Minimalist dark multimodal AI workspace with real streaming, Gemini Live voice/screen proxy, Shield tiers, and live MCP tool execution.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0B0E",
+  "theme_color": "#0B0B0E",
+  "icons": [
+    {
+      "src": "/lulu-original.jpg",
+      "sizes": "1024x1024",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

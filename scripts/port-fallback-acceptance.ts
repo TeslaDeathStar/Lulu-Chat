@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import {test,after} from 'node:test';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import http from 'node:http';
+import net from 'node:net';
+import crypto from 'node:crypto';
+import express from 'express';
+const temp=fs.mkdtempSync(path.join(os.tmpdir(),'lulu-port-fallback-'));
+fs.chmodSync(temp,0o700);process.env.LULU_DATA_DIR=temp;process.env.SANDBOX_ROOT=path.join(temp,'sandbox');fs.mkdirSync(process.env.SANDBOX_ROOT);
+process.env.NET_CHECK_ALLOWLIST='127.0.0.1';process.env.SSH_TARGET_ALLOWLIST='';process.env.GEMINI_API_KEY='';process.env.OPENAI_API_KEY='';
+const {authManager,requireAuthMiddleware,verifyCsrfMiddleware}=await import('../server/auth.ts');
+const {store}=await import('../server/store.ts');
+const {handleChatStream}=await import('../server/chatStream.ts');
+const {RECOVERY_FOLLOWUP}=await import('../server/toolRecovery.ts');
+const password=crypto.randomBytes(16).toString('hex')+'Aa!7';const setup=await authManager.setupOneTime({username:'port-fallback-qa',password,confirmPassword:password});assert.ok(setup.ok&&setup.token);
+const a=authManager.inspectCookie('lulu_session='+setup.token,false);const actor={userId:a.userId!,username:a.username!,role:a.role!,sessionHash:a.tokenHash!};
+const servers:http.Server[]=[];async function listen(s:http.Server){servers.push(s);await new Promise<void>((r,j)=>{s.once('error',j);s.listen(0,'127.0.0.1',r)});const addr=s.address();assert.ok(addr&&typeof addr==='object');return 'http://127.0.0.1:'+addr.port;}
+const app=express();app.use(express.json());app.post('/api/chat/stream',verifyCsrfMiddleware,requireAuthMiddleware,(q,r)=>{void handleChatStream(q,r)});const endpoint=await listen(http.createServer(app));
+test('an authorized HTTP connection refusal is not proof host is down; actual alternate HTTP port succeeds after model premature stop',async()=>{
+ // Use arbitrary local ephemeral ports, not physical hosts or privileged port 80.
+ const closed=net.createServer();await new Promise<void>((r,j)=>{closed.once('error',j);closed.listen(0,'127.0.0.1',r)});const a=closed.address();assert.ok(a&&typeof a==='object');const port=a.port;await new Promise<void>(r=>closed.close(()=>r()));
+ let requestsToTarget=0;const target=await listen(http.createServer((_q,r)=>{requestsToTarget++;r.statusCode=200;r.end('actual local alternate HTTP service')}));
+ const model=express();model.use(express.json());const received:Record<string,unknown>[]=[];
+ model.post('/api/chat',(q,r)=>{received.push(q.body);const n=received.length;let message:object;
+  if(n===1)message={role:'assistant',tool_calls:[{function:{name:'net_check',arguments:{mode:'http',url:'http://127.0.0.1:'+port,method:'HEAD'}}}]};
+  else if(n===2)message={role:'assistant',content:'Host is down. I give up.'};
+  else if(n===3)message={role:'assistant',tool_calls:[{function:{name:'net_check',arguments:{mode:'http',url:target,method:'HEAD'}}}]};
+  else message={role:'assistant',content:'The host is down.'};
+  r.type('application/x-ndjson').end(JSON.stringify({message,done:true})+'\n');
+ });
+ const provider=await listen(http.createServer(model));process.env.LULU_PROVIDER_ORIGINS=provider;const p=store.createProfile({name:'Port fallback fixture',providerType:'ollama',model:'fixture',localServiceUrl:provider,systemPrompt:'QA loopback only'},actor);assert.ok(p.profile);
+ const response=await fetch(endpoint+'/api/chat/stream',{method:'POST',headers:{'content-type':'application/json','x-requested-with':'LuluChat',cookie:'lulu_session='+setup.token},body:JSON.stringify({profileId:p.profile.id,messages:[{role:'user',content:'Check the service on the authorized local host; if the first HTTP port is closed, try configured alternative port '+target}],shieldTier:'full_access',webSearch:false})});assert.equal(response.status,200);
+ const result=(await response.text()).split('\n\n').filter(c=>c.startsWith('event: ')).map(c=>({event:c.split('\n')[0].slice(7),data:JSON.parse(c.split('\n')[1].slice(6))}));
+ const tools=result.filter(e=>e.event==='tool_call_end');assert.deepEqual(tools.map(e=>e.data.status),['failed','completed']);assert.equal(requestsToTarget,1);assert.equal(received.length,4);
+ assert.ok(JSON.stringify(received[2]).includes(RECOVERY_FOLLOWUP.slice(0,80)));assert.match(JSON.stringify(received[1]),/ECONNREFUSED/);assert.match(JSON.stringify(tools[1].data.output),/"status":200/);
+ const narration=result.filter(e=>e.event==='token').map(e=>String(e.data.text)).join(' ');assert.ok(!narration.includes('Host is down')&&!narration.includes('The host is down'));assert.match(narration,/HTTP 200/);
+ console.log('Actual loopback: refused HTTP port '+port+'; alternative '+new URL(target).port+' returned HTTP 200; false host-down narrative suppressed.');
+});
+after(async()=>{for(const s of servers){s.closeAllConnections();await new Promise<void>(r=>s.close(()=>r()))}fs.rmSync(temp,{recursive:true,force:true})});

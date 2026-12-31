@@ -1,0 +1,86 @@
+{
+  "base_archive_sha256": "5b81c5a1702e64b7531211447ae9801d41f866a97a5737e2c1b66ae93897fb5c",
+  "files": [
+    {
+      "path": "package.json",
+      "pre_sha256": "35c0d2c61dfbe15da6f857a934817ecca41187d48b615a9ed4d6cc5c967991b3",
+      "post_sha256": "4f4727ec1e11466c6c7a2882e32f4eba5805e3fed160ce02af4d45c7c59d08f1"
+    },
+    {
+      "path": "bun.lock",
+      "pre_sha256": "6da4998ff29fe5da725eda7287abf0bb86956de71faf8303229ed73886e0de98",
+      "post_sha256": "b83555da79594dbc8e70ce0144db0f8cd012e1ebc2917c00f6f48a39a8f6e665"
+    },
+    {
+      "path": "server.ts",
+      "pre_sha256": "440513ca891c1ef0d5ddccd9076bd2080fbad52c263488923714a39aae9b1540",
+      "post_sha256": "1455b18b0d3223cc9bbde5a77509664944f312c68d6fd01694dd8ac419da6329"
+    },
+    {
+      "path": "src/lib/api.ts",
+      "pre_sha256": "040afb99fb0a039d0cd3e293239d900b8aebff89ca097537846bcfa5a1642664",
+      "post_sha256": "e55be57394d70cde1e6f0430f8d7486a3eaabad7e6d11ca7ab31a084431b0a0b"
+    },
+    {
+      "path": "src/components/SettingsView.tsx",
+      "pre_sha256": "9a7948ecbde2a9cd908c60f292ef0786b8a95448cb61fad9287548fe9b2352a0",
+      "post_sha256": "19a7bec345a4feb7ab57933078b2313fea82c2df3e890731782c4543ab904c80"
+    },
+    {
+      "path": "src/components/ChatView.tsx",
+      "pre_sha256": "c7a952a07f6c8127bddf6e1d3c79c7d04cc8db2fb0612089d828c10a0c5c99ed",
+      "post_sha256": "9ec94cf413cd174748033e8cb94f4132fc67b5e9f0068927578aa364d2d26809"
+    },
+    {
+      "path": "server/companion.ts",
+      "pre_sha256": null,
+      "post_sha256": "05e4e9fa4bff13c69bd5e3e10ca611e21628d4878809a80f45eaa17263a6eb07"
+    },
+    {
+      "path": "src/shared/companion.ts",
+      "pre_sha256": null,
+      "post_sha256": "3876b7e2669e1258efe5759bd26ad58c70e1d10d2056d0b64b478e99ce8b843a"
+    },
+    {
+      "path": "src/components/CompanionArtwork.tsx",
+      "pre_sha256": null,
+      "post_sha256": "b06ca2a7a6b01a6cf606df441f3f128fee4843216705e91722137fac672b1e7b"
+    },
+    {
+      "path": "src/components/CompanionSettings.tsx",
+      "pre_sha256": null,
+      "post_sha256": "2c38988d3ba51aee6fb928b0115599b8b6660f4c8e33efd72d5da3e8bfaeb42a"
+    },
+    {
+      "path": "scripts/companion-entrypoint-tests.ts",
+      "pre_sha256": null,
+      "post_sha256": "0915a40e6ad6307607be08dcfbbd159f52ae72efbfe8226fce0c1144646e1e48"
+    },
+    {
+      "path": "scripts/companion-browser-tests.ts",
+      "pre_sha256": null,
+      "post_sha256": "0f50f40af7a6062c48aceb8b27ea8df465937b1ea256932ca78dae7b3b724300"
+    },
+    {
+      "path": "server/auth.ts",
+      "pre_sha256": "3b8c19aa9a4f5bc418183ff2eb050d57cd71c46efe6a5a9a9fc1337aa3cf7cf5",
+      "post_sha256": "a7ee7ff45339908ce6082742f255ce148869f90b14ad09789b52adf06029e5d0"
+    },
+    {
+      "path": "src/shared/types.ts",
+      "pre_sha256": "cc7b2d591574ed4360897adfa041450181a8425de9c0680ddb51a77ede31a66a",
+      "post_sha256": "abc974f319bd4e184c2c1d7d2a8c9f7662c697902471382a38d344863695e050"
+    },
+    {
+      "path": "src/App.tsx",
+      "pre_sha256": "44181d176746eb5e30386ed8d6f865c69cadba832544965898239e6dfa61466c",
+      "post_sha256": "6f5671f5508c28bad0ca2e87d947ddd364c8d3f6158556fdbb9153fa6e26746b"
+    }
+  ],
+  "qa": {
+    "typecheck": "pass",
+    "entrypoint_http": "pass, admin and two distinct members, all reads/writes exact immutable owner",
+    "vite_build": "pass final source",
+    "browser": "harness supplied, requires exact v4 browser run incl stale tab focus revalidation"
+  }
+}

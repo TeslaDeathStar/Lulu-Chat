@@ -1,0 +1,14 @@
+# Local settings, credentials and runtime data
+.env
+.env.*
+!.env.example
+.lulu-data/
+sandbox/
+node_modules/
+dist/
+server.js
+*.log
+*.pem
+*.key
+*.p12
+.DS_Store

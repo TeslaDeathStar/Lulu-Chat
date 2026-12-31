@@ -1,0 +1,91 @@
+process.env.LULU_PROVIDER_ORIGINS='http://127.0.0.1:11434';
+import assert from 'node:assert/strict';
+import {test,after} from 'node:test';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import type {Conversation} from '../src/shared/types.ts';
+import type {AuthenticatedSessionContext} from '../server/auth.ts';
+const root=fs.mkdtempSync(path.join(os.tmpdir(),'lulu-ownership-qa-'));fs.chmodSync(root,0o700);process.env.LULU_DATA_DIR=root;process.env.MCP_SERVERS_JSON='';process.env.GEMINI_API_KEY='';process.env.OPENAI_API_KEY='';
+const {authManager}=await import('../server/auth.ts');
+const {LuluStore}=await import('../server/store.ts');
+const password=crypto.randomBytes(18).toString('hex')+'Aa!7';
+const actor=(token:string):AuthenticatedSessionContext=>{const c=authManager.inspectCookie('lulu_session='+token,false);assert.ok(c.authenticated&&c.userId&&c.username&&c.role&&c.tokenHash);return {userId:c.userId,username:c.username,role:c.role,sessionHash:c.tokenHash};};
+const account=await authManager.setupOneTime({username:'owner-test',password,confirmPassword:password});assert.ok(account.ok&&account.token);const admin=actor(account.token);
+const created=await authManager.createUser({username:'member-test',password,confirmPassword:password,role:'member'},admin);assert.ok(created.ok&&created.user);
+const login=await authManager.login({username:'member-test',password},'isolated-test');assert.ok(login.ok&&login.token);let member=actor(login.token);
+const now=()=>new Date().toISOString();
+const baseConversation=(id:string,profileId='profile-gemini-helium',content='synthetic message'):Conversation=>({id,title:'Synthetic conversation',profileId,messages:[{id:'m-'+id,role:'user',content,status:'completed',createdAt:now()}],createdAt:now(),updatedAt:now()});
+const builtinConfig={sandboxRoot:'',netAllowlist:[],sshAllowlist:[]};
+const legacyPath=path.join(root,'legacy.json');
+const staleDate='2000-01-01T00:00:00.000Z';
+const forged={...baseConversation('legacy-owned'),ownerUsername:admin.username,ownerId:member.userId};
+const memberLegacy={...baseConversation('legacy-member'),ownerUsername:member.username};
+const oldMember={...baseConversation('legacy-reused'),ownerUsername:member.username,createdAt:staleDate,updatedAt:staleDate};
+const raw={profiles:[{id:'legacy-global-profile',name:'Synthetic private global profile'}],mcpServers:[],conversations:[forged,memberLegacy,oldMember,baseConversation('legacy-ownerless'),{...baseConversation('legacy-unknown'),ownerUsername:'nonexistent'},{...baseConversation('legacy-duplicate'),ownerUsername:admin.username},{...baseConversation('legacy-duplicate'),ownerUsername:member.username}],memories:[{id:'legacy-memory',text:'synthetic legacy memory'}],builtinConfig,legacyProviderMetadata:{note:'synthetic existing data preserved'}};
+fs.writeFileSync(legacyPath,JSON.stringify(raw),{mode:0o600});
+let store=new LuluStore(legacyPath);
+test('legacy identifies unique timestamp-valid owner; v1 forged ownerId ignored; ownerless/ambiguous data preserved but inaccessible',()=>{
+ assert.deepEqual(store.listConversations(admin).map(c=>c.id),['legacy-owned']);
+ assert.deepEqual(store.listConversations(member).map(c=>c.id),['legacy-member']);
+ for(const id of ['legacy-ownerless','legacy-unknown','legacy-duplicate','legacy-reused']){assert.equal(store.getConversation(id,admin),undefined);assert.equal(store.getConversation(id,member),undefined);assert.equal(store.upsertConversation(baseConversation(id),admin).status,404);}
+ assert.equal(store.getConversation('legacy-owned',member),undefined);
+ const disk=JSON.parse(fs.readFileSync(legacyPath,'utf8'));assert.equal(disk.schemaVersion,2);assert.equal(disk.conversations.find((c:any)=>c.id==='legacy-owned').ownerId,admin.userId);
+ assert.deepEqual(disk.conversations.find((c:any)=>c.id==='legacy-owned').messages,forged.messages);
+ assert.equal(disk.conversations.find((c:any)=>c.id==='legacy-owned').createdAt,forged.createdAt);
+ for(const id of ['legacy-ownerless','legacy-unknown','legacy-duplicate','legacy-reused','legacy-global-profile','legacy-memory'])assert.ok(disk.quarantine.some((q:any)=>q.record?.id===id));
+ assert.ok(disk.quarantine.some((q:any)=>q.kind==='unknown'&&q.record.legacyProviderMetadata));
+ assert.equal(store.getOwnershipMigrationSummary(admin).quarantined,8);assert.throws(()=>store.getOwnershipMigrationSummary(member),/Administrator/);
+ assert.throws(()=>store.listConversations(undefined as never),/Authenticated/);
+});
+test('profiles are per-user, generic IDs remain stable, member cannot configure admin model endpoints',()=>{
+ const adminProfiles=store.listProfiles(admin),memberProfiles=store.listProfiles(member);assert.deepEqual(adminProfiles.map(p=>p.id),memberProfiles.map(p=>p.id));assert.ok(adminProfiles.every(p=>!Object.hasOwn(p,'ownerId')));
+ const custom=store.createProfile({name:'Admin synthetic private profile',providerType:'ollama',model:'qa-admin',localServiceUrl:'http://127.0.0.1:11434',systemPrompt:'SYNTHETIC_ADMIN_ONLY'},admin);assert.ok(custom.profile);
+ const own=custom.profile!.id;assert.equal(store.getProfile(own,member),undefined);assert.ok(!JSON.stringify(store.listProfiles(member)).includes('SYNTHETIC_ADMIN_ONLY'));
+ assert.throws(()=>store.createProfile({name:'unsafe',providerType:'ollama',localServiceUrl:'http://127.0.0.1:9000'},member),/Administrator/);
+ assert.throws(()=>store.updateProfile('profile-gemini-helium',{systemPrompt:'member overwrite'},member),/Administrator/);
+ assert.throws(()=>store.deleteProfile('profile-gemini-helium',member),/Administrator/);
+ assert.ok(store.updateProfile('profile-gemini-helium',{systemPrompt:'SYNTHETIC NEW OWNER ONLY'},admin).profile);
+ assert.notEqual(store.getProfile('profile-gemini-helium',member)?.systemPrompt,'SYNTHETIC NEW OWNER ONLY');
+ assert.equal(store.upsertConversation(baseConversation('forbidden-profile',own),member).status,404);
+});
+test('two-owner create/get/update/delete/clear isolation; body ownership ignored and creation time preserved',()=>{
+ const one={...baseConversation('admin-new'),ownerUsername:member.username,ownerId:member.userId};
+ const saved=store.upsertConversation(one,admin).conversation;assert.ok(saved);assert.equal(saved.ownerUsername,admin.username);
+ assert.equal(store.getConversation('admin-new',member),undefined);assert.equal(store.upsertConversation(baseConversation('admin-new'),member).status,404);assert.equal(store.deleteConversation('admin-new',member).status,404);
+ const own=store.upsertConversation(baseConversation('member-new'),member).conversation;assert.ok(own);
+ const edited=store.upsertConversation({...own,title:'Edited',createdAt:staleDate,ownerUsername:admin.username},member).conversation;assert.ok(edited);assert.equal(edited.createdAt,own.createdAt);assert.equal(edited.ownerUsername,member.username);
+ assert.equal(store.getConversation('member-new',admin),undefined);assert.equal(store.deleteConversation('member-new',admin).status,404);
+ store.clearAllConversations(admin);assert.deepEqual(store.listConversations(admin),[]);assert.ok(store.getConversation('member-new',member));assert.ok(store.getConversation('legacy-member',member));
+ assert.ok(store.deleteConversation('legacy-member',member).ok);
+});
+test('memory CRUD, per-profile filtering, cross-owner denial and persistence across restart',()=>{
+ const a=store.createMemory({text:'Synthetic admin-only memory'},admin).memory;const b=store.createMemory({text:'Synthetic member-only memory',profileId:'profile-gemini-helium'},member).memory;assert.ok(a&&b);
+ assert.deepEqual(store.listMemories(admin).map(x=>x.id),[a.id]);assert.deepEqual(store.listMemories(member,'profile-gemini-live'),[]);assert.deepEqual(store.listMemories(member,'profile-gemini-helium').map(x=>x.id),[b.id]);
+ assert.equal(store.updateMemory(a.id,{text:'overwrite'},member).status,404);assert.equal(store.deleteMemory(a.id,member).status,404);
+ assert.equal(store.createMemory({text:'bad',profileId:'legacy-global-profile'},member).status,404);
+ assert.equal(store.updateMemory(b.id,{text:'Synthetic edited'},member).memory?.text,'Synthetic edited');
+ store=new LuluStore(legacyPath);assert.equal(store.listMemories(member)[0].text,'Synthetic edited');assert.equal(store.listMemories(admin)[0].text,'Synthetic admin-only memory');assert.ok(store.getConversation('member-new',member));assert.equal(store.getConversation('member-new',admin),undefined);
+ assert.ok(store.deleteMemory(b.id,member).ok);store=new LuluStore(legacyPath);assert.deepEqual(store.listMemories(member),[]);
+});
+test('revoked/recreated username never inherits immutable-ID chats or memory',async()=>{
+ const own=store.upsertConversation(baseConversation('member-old-id'),member).conversation;assert.ok(own);assert.ok(store.createMemory({text:'Synthetic old account memory'},member).memory);
+ assert.ok(authManager.deleteUser(member.username,admin).ok);assert.throws(()=>store.listConversations(member),/Authenticated/);
+ const newAccount=await authManager.createUser({username:'member-test',password,confirmPassword:password,role:'member'},admin);assert.ok(newAccount.ok&&newAccount.user);
+ const newLogin=await authManager.login({username:'member-test',password},'isolated-test-recreated');assert.ok(newLogin.ok&&newLogin.token);const newer=actor(newLogin.token);assert.notEqual(newer.userId,member.userId);member=newer;
+ assert.deepEqual(store.listConversations(member),[]);assert.deepEqual(store.listMemories(member),[]);assert.equal(store.upsertConversation(baseConversation('member-old-id'),member).status,404);
+});
+test('write failure does not report success or mutate in-memory state; competing writer rejected; restart preserves committed state',()=>{
+ const lock=legacyPath+'.lock';fs.writeFileSync(lock,'synthetic lock',{mode:0o600});
+ assert.throws(()=>store.upsertConversation(baseConversation('uncommitted'),admin),/writer lock/);assert.equal(store.getConversation('uncommitted',admin),undefined);fs.unlinkSync(lock);
+ const other=new LuluStore(legacyPath);assert.ok(store.upsertConversation(baseConversation('committed'),admin).conversation);
+ assert.throws(()=>other.upsertConversation(baseConversation('stale-writer'),admin),/another writer/);assert.equal(other.getConversation('stale-writer',admin),undefined);
+ store=new LuluStore(legacyPath);assert.ok(store.getConversation('committed',admin));assert.equal(store.getConversation('stale-writer',admin),undefined);
+ assert.equal(fs.statSync(legacyPath).mode&0o777,0o600);assert.ok(!fs.existsSync(lock));
+});
+test('corrupt store is never overwritten; unknown v2 fields preserved in quarantine',()=>{
+ const corrupt=path.join(root,'corrupt.json');const bytes='{broken synthetic document';fs.writeFileSync(corrupt,bytes,{mode:0o600});assert.throws(()=>new LuluStore(corrupt),/original file preserved/);assert.equal(fs.readFileSync(corrupt,'utf8'),bytes);
+ const invalid=path.join(root,'invalid-v2.json');fs.writeFileSync(invalid,JSON.stringify({schemaVersion:2,profiles:[],conversations:[],memories:[],quarantine:[],mcpServers:[],builtinConfig,futureField:{synthetic:'keep'}}),{mode:0o600});const recovered=new LuluStore(invalid);assert.equal(recovered.getOwnershipMigrationSummary(admin).quarantined,1);assert.equal(JSON.parse(fs.readFileSync(invalid,'utf8')).quarantine[0].record.futureField.synthetic,'keep');
+});
+after(()=>fs.rmSync(root,{recursive:true,force:true}));

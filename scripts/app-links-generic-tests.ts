@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {APP_LINKS_KEY,DEFAULT_APP_LINKS,normalizeAppUrl,validateCustomLinks,readCustomLinks,writeCustomLinks} from '../src/lib/appLinks.ts';
+assert.equal(DEFAULT_APP_LINKS.length,0);
+assert.equal(normalizeAppUrl('https://example.test/app'),'https://example.test/app');
+assert.equal(normalizeAppUrl('http://192.168.2.1:8080'),'http://192.168.2.1:8080/');
+for(const bad of ['http://example.test','javascript:alert(1)','data:text/html,x','file:///tmp/x','https://user:pass@example.test/','https://example.test/?token=x','https://example.test/%3Fsecret=x','https://example.test/token/abc123','https://example.test/#a'])assert.throws(()=>normalizeAppUrl(bad));
+const entry={id:'custom-a',label:'Example',url:'https://example.test/'};
+assert.throws(()=>validateCustomLinks([entry,{...entry,id:'custom-b'}]));
+assert.throws(()=>validateCustomLinks([{...entry,id:'lulu'}]));
+let data:string|null=null;
+const storage={getItem:(key:string)=>{assert.equal(key,APP_LINKS_KEY);return data;},setItem:(key:string,value:string)=>{assert.equal(key,APP_LINKS_KEY);data=value;}};
+assert.deepEqual(writeCustomLinks([entry],storage),[entry]);
+assert.deepEqual(readCustomLinks(storage),[entry]);
+data=JSON.stringify([entry,{...entry,id:'bad'}]);
+assert.deepEqual(readCustomLinks(storage),[]);
+console.log('PASS generic app-link validation, credential rejection, explicit local HTTP, duplicate/corrupt rejection, persisted real custom links; no owner defaults.');

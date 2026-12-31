@@ -1,0 +1,416 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ============================================================================
+   SURFACE TOKENS (Obsidian default, Paper light)
+   Neutral surfaces — never tinted by the active accent swatch.
+   ============================================================================ */
+
+:root,
+:root[data-surface="obsidian"] {
+  --bg-canvas: #0b0b0e;
+  --bg-sidebar: #101014;
+  --bg-sidebar-footer: #0e0e12;
+  --bg-surface: #131318;
+  --bg-surface-hover: rgba(255, 255, 255, 0.045);
+  --bg-surface-active: rgba(255, 255, 255, 0.085);
+  --bg-elevated: #15151c;
+  --bg-composer: rgba(20, 20, 27, 0.86);
+  --bg-input: #0b0b0e;
+  --bg-code: #0a0a0d;
+  --bg-card: #121216;
+  --bg-card-body: #0f0f13;
+  --bg-user-bubble: #1b1b22;
+  --bg-chip: rgba(255, 255, 255, 0.055);
+  --bg-chip-hover: rgba(255, 255, 255, 0.1);
+
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-default: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --text-primary: #f4f4f5;
+  --text-secondary: #d4d4d8;
+  --text-muted: #a1a1aa;
+  --text-subtle: #71717a;
+
+  --shadow-composer: 0 20px 56px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-popover: 0 20px 50px rgba(0, 0, 0, 0.7);
+  --shadow-card: 0 18px 48px rgba(0, 0, 0, 0.48);
+
+  --scrollbar-thumb: rgba(255, 255, 255, 0.14);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.24);
+}
+
+:root[data-surface="paper"] {
+  --bg-canvas: #f7f6f3;
+  --bg-sidebar: #efeee9;
+  --bg-sidebar-footer: #e9e8e2;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: rgba(24, 24, 27, 0.045);
+  --bg-surface-active: rgba(24, 24, 27, 0.08);
+  --bg-elevated: #ffffff;
+  --bg-composer: rgba(255, 255, 255, 0.93);
+  --bg-input: #fafaf8;
+  --bg-code: #f2f1ec;
+  --bg-card: #ffffff;
+  --bg-card-body: #faf9f6;
+  --bg-user-bubble: #ecebe6;
+  --bg-chip: rgba(24, 24, 27, 0.05);
+  --bg-chip-hover: rgba(24, 24, 27, 0.09);
+
+  --border-subtle: rgba(24, 24, 27, 0.085);
+  --border-default: rgba(24, 24, 27, 0.125);
+  --border-strong: rgba(24, 24, 27, 0.2);
+
+  --text-primary: #18181b;
+  --text-secondary: #3f3f46;
+  --text-muted: #52525b;
+  --text-subtle: #71717a;
+
+  --shadow-composer: 0 14px 36px rgba(24, 24, 27, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --shadow-popover: 0 16px 40px rgba(24, 24, 27, 0.13);
+  --shadow-card: 0 12px 32px rgba(24, 24, 27, 0.07);
+
+  --scrollbar-thumb: rgba(24, 24, 27, 0.16);
+  --scrollbar-thumb-hover: rgba(24, 24, 27, 0.28);
+}
+
+/* ============================================================================
+   ACCENT TOKENS (Violet default, Rose, Neutral)
+   Scoped strictly to buttons, active states, focus rings, send button & rims.
+   ============================================================================ */
+
+:root,
+:root[data-surface="obsidian"][data-accent="violet"],
+:root[data-accent="violet"] {
+  --accent: #7c3aed;
+  --accent-hover: #8b5cf6;
+  --accent-fg: #ffffff;
+  --accent-text: #c4b5fd;
+  --accent-soft: rgba(139, 92, 246, 0.14);
+  --accent-soft-hover: rgba(139, 92, 246, 0.22);
+  --accent-border: rgba(139, 92, 246, 0.36);
+  --accent-ring: rgba(139, 92, 246, 0.45);
+  --accent-glow: rgba(139, 92, 246, 0.38);
+  --accent-glow-soft: rgba(139, 92, 246, 0.22);
+  --accent-selection: rgba(139, 92, 246, 0.3);
+  --accent-code-fg: #e9d5ff;
+}
+
+:root[data-surface="paper"][data-accent="violet"] {
+  --accent: #6d28d9;
+  --accent-hover: #5b21b6;
+  --accent-fg: #ffffff;
+  --accent-text: #6d28d9;
+  --accent-soft: rgba(109, 40, 217, 0.1);
+  --accent-soft-hover: rgba(109, 40, 217, 0.16);
+  --accent-border: rgba(109, 40, 217, 0.32);
+  --accent-ring: rgba(109, 40, 217, 0.32);
+  --accent-glow: rgba(109, 40, 217, 0.24);
+  --accent-glow-soft: rgba(109, 40, 217, 0.14);
+  --accent-selection: rgba(109, 40, 217, 0.18);
+  --accent-code-fg: #5b21b6;
+}
+
+:root[data-surface="obsidian"][data-accent="rose"],
+:root[data-accent="rose"] {
+  --accent: #e11d48;
+  --accent-hover: #f43f5e;
+  --accent-fg: #ffffff;
+  --accent-text: #fda4af;
+  --accent-soft: rgba(244, 63, 94, 0.14);
+  --accent-soft-hover: rgba(244, 63, 94, 0.22);
+  --accent-border: rgba(244, 63, 94, 0.38);
+  --accent-ring: rgba(244, 63, 94, 0.44);
+  --accent-glow: rgba(244, 63, 94, 0.36);
+  --accent-glow-soft: rgba(244, 63, 94, 0.2);
+  --accent-selection: rgba(244, 63, 94, 0.28);
+  --accent-code-fg: #fecdd3;
+}
+
+:root[data-surface="paper"][data-accent="rose"] {
+  --accent: #be123c;
+  --accent-hover: #9f1239;
+  --accent-fg: #ffffff;
+  --accent-text: #be123c;
+  --accent-soft: rgba(190, 18, 60, 0.09);
+  --accent-soft-hover: rgba(190, 18, 60, 0.15);
+  --accent-border: rgba(190, 18, 60, 0.32);
+  --accent-ring: rgba(190, 18, 60, 0.3);
+  --accent-glow: rgba(190, 18, 60, 0.22);
+  --accent-glow-soft: rgba(190, 18, 60, 0.12);
+  --accent-selection: rgba(190, 18, 60, 0.16);
+  --accent-code-fg: #9f1239;
+}
+
+:root[data-surface="obsidian"][data-accent="neutral"],
+:root[data-accent="neutral"] {
+  --accent: #f4f4f5;
+  --accent-hover: #ffffff;
+  --accent-fg: #09090b;
+  --accent-text: #f4f4f5;
+  --accent-soft: rgba(244, 244, 245, 0.12);
+  --accent-soft-hover: rgba(244, 244, 245, 0.18);
+  --accent-border: rgba(244, 244, 245, 0.3);
+  --accent-ring: rgba(244, 244, 245, 0.36);
+  --accent-glow: rgba(244, 244, 245, 0.2);
+  --accent-glow-soft: rgba(244, 244, 245, 0.12);
+  --accent-selection: rgba(244, 244, 245, 0.22);
+  --accent-code-fg: #e4e4e7;
+}
+
+:root[data-surface="paper"][data-accent="neutral"] {
+  --accent: #18181b;
+  --accent-hover: #27272a;
+  --accent-fg: #fafafa;
+  --accent-text: #18181b;
+  --accent-soft: rgba(24, 24, 27, 0.08);
+  --accent-soft-hover: rgba(24, 24, 27, 0.14);
+  --accent-border: rgba(24, 24, 27, 0.26);
+  --accent-ring: rgba(24, 24, 27, 0.26);
+  --accent-glow: rgba(24, 24, 27, 0.14);
+  --accent-glow-soft: rgba(24, 24, 27, 0.08);
+  --accent-selection: rgba(24, 24, 27, 0.14);
+  --accent-code-fg: #27272a;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    letter-spacing: 0.005em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono);
+  }
+}
+
+/* One safe viewport for auth, chat, settings and navigation.
+   Device insets are supplied by WebKit, never by guessed notch sizes. */
+:root {
+  --lulu-viewport-height: 100vh;
+  --lulu-safe-top: env(safe-area-inset-top, 0px);
+  --lulu-safe-right: env(safe-area-inset-right, 0px);
+  --lulu-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --lulu-safe-left: env(safe-area-inset-left, 0px);
+}
+@supports (height: 100dvh) {
+  :root { --lulu-viewport-height: 100dvh; }
+}
+html, body { margin: 0; width: 100%; overflow: hidden; }
+#root {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--lulu-measured-height, var(--lulu-viewport-height));
+  padding: var(--lulu-safe-top) var(--lulu-safe-right) var(--lulu-safe-bottom) var(--lulu-safe-left);
+  overflow: hidden;
+}
+.lulu-auth-viewport { align-items: safe center; }
+@media (hover: none) and (pointer: coarse) {
+  html, body { overscroll-behavior: none; }
+  #root { position: absolute; inset-inline: 0; top: var(--lulu-measured-page-top, 0px); }
+  :root[data-lulu-keyboard="true"] { --lulu-safe-bottom: 0px; }
+  .lulu-chat-composer-dock { padding-bottom: 8px; }
+  :root[data-lulu-keyboard="true"] .lulu-auth-viewport { padding-block: 1rem; }
+  /* iOS otherwise auto-zooms small form fields, shifting the editor. */
+  #root :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), textarea, select) { font-size: 16px; }
+}
+
+
+@media (max-width: 767px) {
+  .lulu-main-expanded-sidebar { position: absolute; inset-block: 0; inset-inline-start: 0; z-index: 40; width: min(260px, 90%); }
+  .lulu-main-collapsed-sidebar { width: 48px; }
+}
+
+/* Subtle themed scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Markdown prose inside chat replies */
+.lulu-prose {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.lulu-prose p {
+  margin-bottom: 0.75rem;
+}
+
+.lulu-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.lulu-prose h1,
+.lulu-prose h2,
+.lulu-prose h3 {
+  color: var(--text-primary);
+  font-weight: 600;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.lulu-prose h1 {
+  font-size: 1.25rem;
+}
+
+.lulu-prose h2 {
+  font-size: 1.1rem;
+}
+
+.lulu-prose h3 {
+  font-size: 1rem;
+}
+
+.lulu-prose ul,
+.lulu-prose ol {
+  margin: 0.5rem 0 0.75rem 1.25rem;
+}
+
+.lulu-prose ul {
+  list-style-type: disc;
+}
+
+.lulu-prose ol {
+  list-style-type: decimal;
+}
+
+.lulu-prose li {
+  margin-bottom: 0.25rem;
+}
+
+.lulu-prose code:not(pre code) {
+  background: var(--bg-chip);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.375rem;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.84em;
+  color: var(--accent-code-fg);
+}
+
+.lulu-prose pre {
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  padding: 0.875rem 1rem;
+  overflow-x: auto;
+  margin: 0.75rem 0;
+  font-size: 0.825rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+
+.lulu-prose a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lulu-prose a:hover {
+  opacity: 0.85;
+}
+
+.lulu-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.lulu-prose th,
+.lulu-prose td {
+  border: 1px solid var(--border-default);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.lulu-prose th {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.lulu-prose blockquote {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-hover);
+  border-radius: 0.5rem;
+  padding: 0.625rem 0.875rem;
+  margin: 0.75rem 0;
+  color: var(--text-muted);
+}
+
+/* Responsive composer: measure the dock, not the screen (sidebar widths vary). */
+.lulu-composer {
+  container-type: inline-size;
+}
+
+/* A single-line dock for short text, even on phones. On exceptionally narrow
+   containers or while Live adds controls, keep full-size reachable actions
+   and let text take a full row instead of collapsing it to zero width. */
+.lulu-composer-text { min-width: 0; }
+.lulu-composer-input { overflow-wrap: anywhere; white-space: pre-wrap; }
+@container (max-width: 519px) {
+  .lulu-composer-controls { gap: 3px; padding-inline: 6px; }
+  .lulu-composer-tools { gap: 0; min-width: 0; }
+  .lulu-composer-send { gap: 2px; }
+  .lulu-composer-profile-button { max-width: 96px; padding-inline: 5px; gap: 3px; }
+  .lulu-composer-profile-button > svg:first-child { display: none; }
+  .lulu-composer-shield,.lulu-composer-profile { position: static; }
+  .lulu-composer-menu { inset-inline: 8px; bottom: calc(100% + 4px); width: auto; max-height: min(50dvh,320px); overflow-y: auto; }
+  .lulu-composer-input { font-size: 16px; }
+  .lulu-composer-controls[data-live-active="true"] { display: grid; grid-template-columns: minmax(0,1fr) auto; }
+  .lulu-composer-controls[data-live-active="true"] .lulu-composer-text { grid-column: 1 / -1; grid-row: 1; }
+  .lulu-composer-controls[data-live-active="true"] .lulu-composer-tools { flex-wrap: wrap; grid-column: 1; grid-row: 2; }
+  .lulu-composer-controls[data-live-active="true"] .lulu-composer-send { grid-column: 2; grid-row: 2; align-self: end; }
+}
+@container (max-width: 309px) {
+  .lulu-composer-controls { display: grid; grid-template-columns: minmax(0,1fr) auto; }
+  .lulu-composer-text { grid-column: 1 / -1; grid-row: 1; }
+  .lulu-composer-tools { grid-column: 1; grid-row: 2; flex-wrap: wrap; }
+  .lulu-composer-send { grid-column: 2; grid-row: 2; align-self: end; }
+}
+@media (max-width: 639px) {
+  .lulu-chat-empty {
+    overflow-y: auto;
+    justify-content: safe center;
+  }
+}
+

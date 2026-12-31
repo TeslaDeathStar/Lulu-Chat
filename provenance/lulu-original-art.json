@@ -1,0 +1,12 @@
+{
+  "original_commit": "f61548fa31cd71866a71d0432367f8b000427701",
+  "original_path": "src/assets/images/lulu_chat_emblem_1798447397210.jpg",
+  "release_path": "public/lulu-original.jpg",
+  "git_blob_sha1": "0b1fbcd4da84f217f24dc6902253c7f1b34c6aff",
+  "sha256": "c22f2a5b675aacd9fc9c1da7c713e3d89a1953d50703869d77a486c768e50ebe",
+  "bytes": 389648,
+  "size": "1024x1024",
+  "provenance": "Exact initial canonical JPEG retrieved read-only from original source commit. Embedded strings identify Google Generative AI creation, trainedAlgorithmicMedia, Google C2PA and SynthID. Not independent cryptographic validation; owner confirms intention to use original generated Lulu branding, not third-party artwork. Owner believes Gemini generated originally and ChatGPT reused. No independent third-party-rights clearance implied.",
+  "official_terms": "https://ai.google.dev/gemini-api/terms",
+  "excluded": "Later canonical image not selected or included. No other bundled artwork or imported assets."
+}

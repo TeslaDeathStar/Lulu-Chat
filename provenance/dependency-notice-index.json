@@ -1,0 +1,4242 @@
+{
+  "scope": "Exact frozen Linux x86_64 installed package manifests, source-only notice documents copied byte-for-byte. No node_modules/binaries shipped. Missing notices and non-installed optional platforms are unresolved for binary distribution; no legal clearance asserted.",
+  "package_count": 284,
+  "packaged_document_count": 283,
+  "missing_packaged_notice": [
+    {
+      "name": "cookie-signature",
+      "version": "1.0.7",
+      "license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/visionmedia/node-cookie-signature.git"
+      }
+    },
+    {
+      "name": "data-uri-to-buffer",
+      "version": "4.0.1",
+      "license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git://github.com/TooTallNate/node-data-uri-to-buffer.git"
+      }
+    },
+    {
+      "name": "@esbuild/linux-x64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/evanw/esbuild.git"
+      }
+    },
+    {
+      "name": "@esbuild/linux-x64",
+      "version": "0.25.12",
+      "license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/evanw/esbuild.git"
+      }
+    },
+    {
+      "name": "@tailwindcss/oxide-wasm32-wasi",
+      "version": "4.3.5",
+      "license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/tailwindlabs/tailwindcss.git",
+        "directory": "crates/node"
+      }
+    },
+    {
+      "name": "@napi-rs/wasm-runtime",
+      "version": "1.2.2",
+      "license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/napi-rs/napi-rs.git",
+        "directory": "wasm-runtime"
+      }
+    },
+    {
+      "name": "@tybys/wasm-util",
+      "version": "0.10.3",
+      "license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/toyobayashi/wasm-util.git"
+      }
+    }
+  ],
+  "packages": [
+    {
+      "name": "@emnapi/core",
+      "version": "1.11.3",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/toyobayashi/emnapi.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@emnapi__core@1.11.3/LICENSE",
+          "sha256": "2088f55c6731498410b20c95ebd345ed4a4a800bf74c0fba4d282fd2a021daaa",
+          "bytes": 1076
+        }
+      ]
+    },
+    {
+      "name": "@emnapi/runtime",
+      "version": "1.11.3",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/toyobayashi/emnapi.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@emnapi__runtime@1.11.3/LICENSE",
+          "sha256": "2088f55c6731498410b20c95ebd345ed4a4a800bf74c0fba4d282fd2a021daaa",
+          "bytes": 1076
+        }
+      ]
+    },
+    {
+      "name": "@emnapi/wasi-threads",
+      "version": "1.2.3",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/toyobayashi/emnapi.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@emnapi__wasi-threads@1.2.3/LICENSE",
+          "sha256": "2088f55c6731498410b20c95ebd345ed4a4a800bf74c0fba4d282fd2a021daaa",
+          "bytes": 1076
+        }
+      ]
+    },
+    {
+      "name": "@esbuild/linux-x64",
+      "version": "0.25.12",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/evanw/esbuild.git"
+      },
+      "packaged_notice_documents": [],
+      "related_same_version_parent_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/esbuild@0.25.12/LICENSE.md",
+          "sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681",
+          "bytes": 1069
+        }
+      ]
+    },
+    {
+      "name": "@esbuild/linux-x64",
+      "version": "0.28.2",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/evanw/esbuild.git"
+      },
+      "packaged_notice_documents": [],
+      "related_same_version_parent_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/esbuild@0.28.2/LICENSE.md",
+          "sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681",
+          "bytes": 1069
+        }
+      ]
+    },
+    {
+      "name": "@google/genai",
+      "version": "2.32.0",
+      "declared_license": "Apache-2.0",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/googleapis/js-genai.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@google__genai@2.32.0/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "bytes": 11358
+        }
+      ]
+    },
+    {
+      "name": "@img/colour",
+      "version": "1.1.0",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/lovell/colour.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@img__colour@1.1.0/LICENSE.md",
+          "sha256": "e2eaa4603c14cb26f301e88648c12a853fa3f0f5da6d4b0972958c666e7f2ab8",
+          "bytes": 4433
+        }
+      ]
+    },
+    {
+      "name": "@img/sharp-libvips-linux-x64",
+      "version": "1.3.5",
+      "declared_license": "LGPL-3.0-or-later",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/lovell/sharp-libvips.git",
+        "directory": "npm/linux-x64"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@img__sharp-libvips-linux-x64@1.3.5/README.md",
+          "sha256": "b4fb1a9f5909cfd58edb4177c2028ce3033cf8651aef740a554c1dc58b3c5ee3",
+          "bytes": 4331
+        },
+        {
+          "path": "provenance/dependency-notices/@img__sharp-libvips-linux-x64@1.3.5/versions.json",
+          "sha256": "d0211cc39f91a017b11f9fca1a963265d4a9be514c24a2d14f68a6034e5a9222",
+          "bytes": 596
+        }
+      ]
+    },
+    {
+      "name": "@img/sharp-linux-x64",
+      "version": "0.35.6",
+      "declared_license": "Apache-2.0",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/lovell/sharp.git",
+        "directory": "npm/linux-x64"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@img__sharp-linux-x64@0.35.6/LICENSE",
+          "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68",
+          "bytes": 10273
+        }
+      ]
+    },
+    {
+      "name": "@jridgewell/gen-mapping",
+      "version": "0.3.13",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/jridgewell/sourcemaps.git",
+        "directory": "packages/gen-mapping"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@jridgewell__gen-mapping@0.3.13/LICENSE",
+          "sha256": "769d154fbde32a915af110b1123650bc79f4cbe675acc66e005265bf069c6c6c",
+          "bytes": 1080
+        }
+      ]
+    },
+    {
+      "name": "@jridgewell/remapping",
+      "version": "2.3.5",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/jridgewell/sourcemaps.git",
+        "directory": "packages/remapping"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@jridgewell__remapping@2.3.5/LICENSE",
+          "sha256": "769d154fbde32a915af110b1123650bc79f4cbe675acc66e005265bf069c6c6c",
+          "bytes": 1080
+        }
+      ]
+    },
+    {
+      "name": "@jridgewell/resolve-uri",
+      "version": "3.1.3",
+      "declared_license": "MIT",
+      "repository": "https://github.com/jridgewell/resolve-uri",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@jridgewell__resolve-uri@3.1.3/LICENSE",
+          "sha256": "b8778b155bfde5a28b023a558753c0fa058a52bb9de35c343c250be1bbcdedab",
+          "bytes": 1079
+        }
+      ]
+    },
+    {
+      "name": "@jridgewell/sourcemap-codec",
+      "version": "1.6.0",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/jridgewell/sourcemaps.git",
+        "directory": "packages/sourcemap-codec"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@jridgewell__sourcemap-codec@1.6.0/LICENSE",
+          "sha256": "769d154fbde32a915af110b1123650bc79f4cbe675acc66e005265bf069c6c6c",
+          "bytes": 1080
+        }
+      ]
+    },
+    {
+      "name": "@jridgewell/trace-mapping",
+      "version": "0.3.31",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/jridgewell/sourcemaps.git",
+        "directory": "packages/trace-mapping"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@jridgewell__trace-mapping@0.3.31/LICENSE",
+          "sha256": "769d154fbde32a915af110b1123650bc79f4cbe675acc66e005265bf069c6c6c",
+          "bytes": 1080
+        }
+      ]
+    },
+    {
+      "name": "@napi-rs/wasm-runtime",
+      "version": "1.2.2",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/napi-rs/napi-rs.git",
+        "directory": "wasm-runtime"
+      },
+      "packaged_notice_documents": []
+    },
+    {
+      "name": "@noble/hashes",
+      "version": "2.5.1",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/paulmillr/noble-hashes.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@noble__hashes@2.5.1/LICENSE",
+          "sha256": "4f221aee6e072336700c408c68ab3b96a3fc09f6aebe6f48f1bd99e5ef13faec",
+          "bytes": 1109
+        }
+      ]
+    },
+    {
+      "name": "@oxc-project/types",
+      "version": "0.164.0",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/oxc-project/oxc.git",
+        "directory": "npm/oxc-types"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@oxc-project__types@0.164.0/LICENSE",
+          "sha256": "95ced5ecf1133fbf41d409b5555c86c344f83f3b019926057ddbc07cfdcc27b3",
+          "bytes": 1119
+        }
+      ]
+    },
+    {
+      "name": "@protobufjs/aspromise",
+      "version": "1.1.2",
+      "declared_license": "BSD-3-Clause",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dcodeIO/protobuf.js.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@protobufjs__aspromise@1.1.2/LICENSE",
+          "sha256": "a67b34a24a5daddcce46aea68c5004e4442bbfb63690329fa607bf4de4269794",
+          "bytes": 1505
+        }
+      ]
+    },
+    {
+      "name": "@protobufjs/base64",
+      "version": "1.1.2",
+      "declared_license": "BSD-3-Clause",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dcodeIO/protobuf.js.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@protobufjs__base64@1.1.2/LICENSE",
+          "sha256": "a67b34a24a5daddcce46aea68c5004e4442bbfb63690329fa607bf4de4269794",
+          "bytes": 1505
+        }
+      ]
+    },
+    {
+      "name": "@protobufjs/codegen",
+      "version": "2.0.5",
+      "declared_license": "BSD-3-Clause",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dcodeIO/protobuf.js.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@protobufjs__codegen@2.0.5/LICENSE",
+          "sha256": "a67b34a24a5daddcce46aea68c5004e4442bbfb63690329fa607bf4de4269794",
+          "bytes": 1505
+        }
+      ]
+    },
+    {
+      "name": "@protobufjs/eventemitter",
+      "version": "1.1.1",
+      "declared_license": "BSD-3-Clause",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dcodeIO/protobuf.js.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@protobufjs__eventemitter@1.1.1/LICENSE",
+          "sha256": "a67b34a24a5daddcce46aea68c5004e4442bbfb63690329fa607bf4de4269794",
+          "bytes": 1505
+        }
+      ]
+    },
+    {
+      "name": "@protobufjs/fetch",
+      "version": "1.1.1",
+      "declared_license": "BSD-3-Clause",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dcodeIO/protobuf.js.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@protobufjs__fetch@1.1.1/LICENSE",
+          "sha256": "a67b34a24a5daddcce46aea68c5004e4442bbfb63690329fa607bf4de4269794",
+          "bytes": 1505
+        }
+      ]
+    },
+    {
+      "name": "@protobufjs/float",
+      "version": "1.0.2",
+      "declared_license": "BSD-3-Clause",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dcodeIO/protobuf.js.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@protobufjs__float@1.0.2/LICENSE",
+          "sha256": "a67b34a24a5daddcce46aea68c5004e4442bbfb63690329fa607bf4de4269794",
+          "bytes": 1505
+        }
+      ]
+    },
+    {
+      "name": "@protobufjs/path",
+      "version": "1.1.2",
+      "declared_license": "BSD-3-Clause",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dcodeIO/protobuf.js.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@protobufjs__path@1.1.2/LICENSE",
+          "sha256": "a67b34a24a5daddcce46aea68c5004e4442bbfb63690329fa607bf4de4269794",
+          "bytes": 1505
+        }
+      ]
+    },
+    {
+      "name": "@protobufjs/pool",
+      "version": "1.1.0",
+      "declared_license": "BSD-3-Clause",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dcodeIO/protobuf.js.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@protobufjs__pool@1.1.0/LICENSE",
+          "sha256": "a67b34a24a5daddcce46aea68c5004e4442bbfb63690329fa607bf4de4269794",
+          "bytes": 1505
+        }
+      ]
+    },
+    {
+      "name": "@protobufjs/utf8",
+      "version": "1.1.2",
+      "declared_license": "BSD-3-Clause",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/protobufjs/protobuf.js.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@protobufjs__utf8@1.1.2/LICENSE",
+          "sha256": "a67b34a24a5daddcce46aea68c5004e4442bbfb63690329fa607bf4de4269794",
+          "bytes": 1505
+        }
+      ]
+    },
+    {
+      "name": "@rolldown/binding-linux-x64-gnu",
+      "version": "1.6.0",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/rolldown/rolldown.git",
+        "directory": "packages/rolldown"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@rolldown__binding-linux-x64-gnu@1.6.0/LICENSE",
+          "sha256": "23ecfff35a5a2e80d92142f75228912c3b1abc4b5a8337a821ff4397e2f9f734",
+          "bytes": 1302
+        },
+        {
+          "path": "provenance/dependency-notices/@rolldown__binding-linux-x64-gnu@1.6.0/THIRD-PARTY-LICENSE",
+          "sha256": "06ca95d152cebd84d9b67ca6db331a35918fc6a4958f7fb4c6f235a86f74f8e0",
+          "bytes": 28720
+        }
+      ]
+    },
+    {
+      "name": "@rolldown/pluginutils",
+      "version": "1.1.2",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/rolldown/plugins.git",
+        "directory": "packages/pluginutils"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@rolldown__pluginutils@1.1.2/LICENSE",
+          "sha256": "e1919b3b98b8bf6c1b99fcc60a0ed46027c97ac947432e1278446c9606f50161",
+          "bytes": 1106
+        }
+      ]
+    },
+    {
+      "name": "@tailwindcss/node",
+      "version": "4.3.5",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/tailwindlabs/tailwindcss.git",
+        "directory": "packages/@tailwindcss-node"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@tailwindcss__node@4.3.5/LICENSE",
+          "sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985",
+          "bytes": 1071
+        }
+      ]
+    },
+    {
+      "name": "@tailwindcss/oxide",
+      "version": "4.3.5",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/tailwindlabs/tailwindcss.git",
+        "directory": "crates/node"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@tailwindcss__oxide@4.3.5/LICENSE",
+          "sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985",
+          "bytes": 1071
+        }
+      ]
+    },
+    {
+      "name": "@tailwindcss/oxide-linux-x64-gnu",
+      "version": "4.3.5",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/tailwindlabs/tailwindcss.git",
+        "directory": "crates/node/npm/linux-x64-gnu"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@tailwindcss__oxide-linux-x64-gnu@4.3.5/LICENSE",
+          "sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985",
+          "bytes": 1071
+        }
+      ]
+    },
+    {
+      "name": "@tailwindcss/oxide-wasm32-wasi",
+      "version": "4.3.5",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/tailwindlabs/tailwindcss.git",
+        "directory": "crates/node"
+      },
+      "packaged_notice_documents": []
+    },
+    {
+      "name": "@tailwindcss/vite",
+      "version": "4.3.5",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/tailwindlabs/tailwindcss.git",
+        "directory": "packages/@tailwindcss-vite"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@tailwindcss__vite@4.3.5/LICENSE",
+          "sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985",
+          "bytes": 1071
+        }
+      ]
+    },
+    {
+      "name": "@tybys/wasm-util",
+      "version": "0.10.3",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/toyobayashi/wasm-util.git"
+      },
+      "packaged_notice_documents": []
+    },
+    {
+      "name": "@types/body-parser",
+      "version": "2.2.0",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/body-parser"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@types__body-parser@2.2.0/LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "bytes": 1141
+        }
+      ]
+    },
+    {
+      "name": "@types/connect",
+      "version": "3.4.38",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/connect"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@types__connect@3.4.38/LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "bytes": 1141
+        }
+      ]
+    },
+    {
+      "name": "@types/debug",
+      "version": "4.1.13",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/debug"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@types__debug@4.1.13/LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "bytes": 1141
+        }
+      ]
+    },
+    {
+      "name": "@types/estree",
+      "version": "1.0.11",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/estree"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@types__estree@1.0.11/LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "bytes": 1141
+        }
+      ]
+    },
+    {
+      "name": "@types/estree-jsx",
+      "version": "1.0.5",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/estree-jsx"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@types__estree-jsx@1.0.5/LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "bytes": 1141
+        }
+      ]
+    },
+    {
+      "name": "@types/express",
+      "version": "4.17.25",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/express"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@types__express@4.17.25/LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "bytes": 1141
+        }
+      ]
+    },
+    {
+      "name": "@types/express-serve-static-core",
+      "version": "4.19.9",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/express-serve-static-core"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@types__express-serve-static-core@4.19.9/LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "bytes": 1141
+        }
+      ]
+    },
+    {
+      "name": "@types/hast",
+      "version": "3.0.5",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/hast"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@types__hast@3.0.5/LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "bytes": 1141
+        }
+      ]
+    },
+    {
+      "name": "@types/http-errors",
+      "version": "2.0.5",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/http-errors"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@types__http-errors@2.0.5/LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "bytes": 1141
+        }
+      ]
+    },
+    {
+      "name": "@types/mdast",
+      "version": "4.0.4",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/mdast"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@types__mdast@4.0.4/LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "bytes": 1141
+        }
+      ]
+    },
+    {
+      "name": "@types/mime",
+      "version": "1.3.5",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/mime"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@types__mime@1.3.5/LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "bytes": 1141
+        }
+      ]
+    },
+    {
+      "name": "@types/ms",
+      "version": "2.1.0",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/ms"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@types__ms@2.1.0/LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "bytes": 1141
+        }
+      ]
+    },
+    {
+      "name": "@types/node",
+      "version": "22.20.8",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/node"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@types__node@22.20.8/LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "bytes": 1141
+        }
+      ]
+    },
+    {
+      "name": "@types/qs",
+      "version": "6.15.1",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/qs"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@types__qs@6.15.1/LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "bytes": 1141
+        }
+      ]
+    },
+    {
+      "name": "@types/range-parser",
+      "version": "1.2.7",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/range-parser"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@types__range-parser@1.2.7/LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "bytes": 1141
+        }
+      ]
+    },
+    {
+      "name": "@types/react",
+      "version": "19.3.4",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/react"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@types__react@19.3.4/LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "bytes": 1141
+        }
+      ]
+    },
+    {
+      "name": "@types/react-dom",
+      "version": "19.3.0",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/react-dom"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@types__react-dom@19.3.0/LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "bytes": 1141
+        }
+      ]
+    },
+    {
+      "name": "@types/retry",
+      "version": "0.12.0",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@types__retry@0.12.0/LICENSE",
+          "sha256": "dea9265341829002e2c23a7372393eb2ed6e26085fb623f38a4ba0af833f30a6",
+          "bytes": 1183
+        }
+      ]
+    },
+    {
+      "name": "@types/send",
+      "version": "0.17.6",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/send"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@types__send@0.17.6/LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "bytes": 1141
+        }
+      ]
+    },
+    {
+      "name": "@types/serve-static",
+      "version": "1.15.10",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/serve-static"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@types__serve-static@1.15.10/LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "bytes": 1141
+        }
+      ]
+    },
+    {
+      "name": "@types/unist",
+      "version": "2.0.11",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/unist"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@types__unist@2.0.11/LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "bytes": 1141
+        }
+      ]
+    },
+    {
+      "name": "@types/unist",
+      "version": "3.0.3",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/unist"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@types__unist@3.0.3/LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "bytes": 1141
+        }
+      ]
+    },
+    {
+      "name": "@types/ws",
+      "version": "8.18.2",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/ws"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@types__ws@8.18.2/LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "bytes": 1141
+        }
+      ]
+    },
+    {
+      "name": "@typescript/typescript-linux-x64",
+      "version": "7.1.2",
+      "declared_license": "Apache-2.0",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/microsoft/TypeScript.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@typescript__typescript-linux-x64@7.1.2/LICENSE",
+          "sha256": "a5e9f9b1575301c7a7a03508fdaa2e05a918cc17fd21c6e898096a96d6a34f61",
+          "bytes": 9142
+        },
+        {
+          "path": "provenance/dependency-notices/@typescript__typescript-linux-x64@7.1.2/NOTICE.txt",
+          "sha256": "7550906c9fa208c0d6065cf510ef5d22f10ab3550184f60716c2b66b59e62966",
+          "bytes": 46422
+        }
+      ]
+    },
+    {
+      "name": "@ungap/structured-clone",
+      "version": "1.4.1",
+      "declared_license": "ISC",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ungap/structured-clone.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@ungap__structured-clone@1.4.1/LICENSE",
+          "sha256": "dc6d4961d8b6ee747231582ae9c53ce1d66bf76bc9f5a28f554c0e97210953bf",
+          "bytes": 765
+        }
+      ]
+    },
+    {
+      "name": "@vitejs/plugin-react",
+      "version": "6.4.0",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/vitejs/vite-plugin-react.git",
+        "directory": "packages/plugin-react"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/@vitejs__plugin-react@6.4.0/LICENSE",
+          "sha256": "29b68325fe026047d13e187b44c33b2acacf7dc647dec4583702e59f235e13b5",
+          "bytes": 1103
+        }
+      ]
+    },
+    {
+      "name": "accepts",
+      "version": "1.3.9",
+      "declared_license": "MIT",
+      "repository": "jshttp/accepts",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/accepts@1.3.9/LICENSE",
+          "sha256": "71f83c4c0621102a56d9853812777b85751bce7e9726f686f5b056c1f8a4b0e6",
+          "bytes": 1167
+        }
+      ]
+    },
+    {
+      "name": "agent-base",
+      "version": "7.1.4",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/TooTallNate/proxy-agents.git",
+        "directory": "packages/agent-base"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/agent-base@7.1.4/LICENSE",
+          "sha256": "8d8c55319c7729d57be811c747452636688d54f19701ee0752b6b15ad3771d9a",
+          "bytes": 1101
+        }
+      ]
+    },
+    {
+      "name": "array-flatten",
+      "version": "1.1.1",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git://github.com/blakeembrey/array-flatten.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/array-flatten@1.1.1/LICENSE",
+          "sha256": "4eeb3271453a891df609e5a9f4ee79a68307f730c13417a3bfeffa604ac8cf25",
+          "bytes": 1103
+        }
+      ]
+    },
+    {
+      "name": "autoprefixer",
+      "version": "10.7.1",
+      "declared_license": "MIT",
+      "repository": "postcss/autoprefixer",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/autoprefixer@10.7.1/LICENSE",
+          "sha256": "5be1f3465bba68a626777f984878814aaf35e7ef8e9fd314d469bcf887050fb8",
+          "bytes": 1095
+        }
+      ]
+    },
+    {
+      "name": "bail",
+      "version": "2.0.2",
+      "declared_license": "MIT",
+      "repository": "wooorm/bail",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/bail@2.0.2/license",
+          "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "base64-js",
+      "version": "1.5.1",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git://github.com/beatgammit/base64-js.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/base64-js@1.5.1/LICENSE",
+          "sha256": "5b37224c080cdcc97c871ada971c224e9926370fe74f11b539aa1cf9f3b1aca1",
+          "bytes": 1081
+        }
+      ]
+    },
+    {
+      "name": "baseline-browser-mapping",
+      "version": "2.11.46",
+      "declared_license": "Apache-2.0",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/web-platform-dx/baseline-browser-mapping.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/baseline-browser-mapping@2.11.46/LICENSE.txt",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "bytes": 11357
+        }
+      ]
+    },
+    {
+      "name": "bignumber.js",
+      "version": "9.3.1",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/MikeMcl/bignumber.js.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/bignumber.js@9.3.1/LICENCE.md",
+          "sha256": "def75ba75d6426f1c3f02addf8e175fbe6e0d8a82e541cbdffc16d2bd8fd7d6a",
+          "bytes": 1147
+        }
+      ]
+    },
+    {
+      "name": "body-parser",
+      "version": "1.20.9",
+      "declared_license": "MIT",
+      "repository": "expressjs/body-parser",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/body-parser@1.20.9/LICENSE",
+          "sha256": "23d466b1b134b415b66fa50c6526b4cf3e7b9258554da88d3abb371721e7ce68",
+          "bytes": 1172
+        }
+      ]
+    },
+    {
+      "name": "browserslist",
+      "version": "4.30.0",
+      "declared_license": "MIT",
+      "repository": "browserslist/browserslist",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/browserslist@4.30.0/LICENSE",
+          "sha256": "21c2679a63d7699c0e644409e2f17d0adbc7a965003feb06b3ff4b833d21f722",
+          "bytes": 1118
+        }
+      ]
+    },
+    {
+      "name": "buffer-equal-constant-time",
+      "version": "1.0.1",
+      "declared_license": "BSD-3-Clause",
+      "repository": "git@github.com:goinstant/buffer-equal-constant-time.git",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/buffer-equal-constant-time@1.0.1/LICENSE.txt",
+          "sha256": "751d0e80fb5c828f8c3de198cc760e1e05377e47c8263ab6ee2f10cdc19ba658",
+          "bytes": 1518
+        }
+      ]
+    },
+    {
+      "name": "bytes",
+      "version": "3.1.2",
+      "declared_license": "MIT",
+      "repository": "visionmedia/bytes.js",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/bytes@3.1.2/LICENSE",
+          "sha256": "e3b44af066615de2ea48d18d852d0762f18c0b2efcea714fa48a6f729d405b85",
+          "bytes": 1153
+        }
+      ]
+    },
+    {
+      "name": "call-bind-apply-helpers",
+      "version": "1.0.2",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ljharb/call-bind-apply-helpers.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/call-bind-apply-helpers@1.0.2/LICENSE",
+          "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
+          "bytes": 1071
+        }
+      ]
+    },
+    {
+      "name": "call-bound",
+      "version": "1.0.4",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ljharb/call-bound.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/call-bound@1.0.4/LICENSE",
+          "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
+          "bytes": 1071
+        }
+      ]
+    },
+    {
+      "name": "caniuse-lite",
+      "version": "1.0.30001835",
+      "declared_license": "CC-BY-4.0",
+      "repository": "browserslist/caniuse-lite",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/caniuse-lite@1.0.30001835/LICENSE",
+          "sha256": "fd3a263fe19ed8faa9068b43abaebafc02c77897b0c6fc09abc04bb592e5f16e",
+          "bytes": 18651
+        }
+      ]
+    },
+    {
+      "name": "ccount",
+      "version": "2.0.1",
+      "declared_license": "MIT",
+      "repository": "wooorm/ccount",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/ccount@2.0.1/license",
+          "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "character-entities",
+      "version": "2.0.2",
+      "declared_license": "MIT",
+      "repository": "wooorm/character-entities",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/character-entities@2.0.2/license",
+          "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "character-entities-html4",
+      "version": "2.1.0",
+      "declared_license": "MIT",
+      "repository": "wooorm/character-entities-html4",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/character-entities-html4@2.1.0/license",
+          "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "character-entities-legacy",
+      "version": "3.0.0",
+      "declared_license": "MIT",
+      "repository": "wooorm/character-entities-legacy",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/character-entities-legacy@3.0.0/license",
+          "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "character-reference-invalid",
+      "version": "2.0.1",
+      "declared_license": "MIT",
+      "repository": "wooorm/character-reference-invalid",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/character-reference-invalid@2.0.1/license",
+          "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "comma-separated-tokens",
+      "version": "2.0.3",
+      "declared_license": "MIT",
+      "repository": "wooorm/comma-separated-tokens",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/comma-separated-tokens@2.0.3/license",
+          "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "content-disposition",
+      "version": "0.5.4",
+      "declared_license": "MIT",
+      "repository": "jshttp/content-disposition",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/content-disposition@0.5.4/LICENSE",
+          "sha256": "bd47ce7b88c7759630d1e2b9fcfa170a0f1fde522be09e13fb1581a79d090400",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "content-type",
+      "version": "1.0.5",
+      "declared_license": "MIT",
+      "repository": "jshttp/content-type",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/content-type@1.0.5/LICENSE",
+          "sha256": "257aed98914108e91a337912727b6a802eef218248507f74b76faffaff517a38",
+          "bytes": 1089
+        }
+      ]
+    },
+    {
+      "name": "cookie",
+      "version": "0.7.2",
+      "declared_license": "MIT",
+      "repository": "jshttp/cookie",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/cookie@0.7.2/LICENSE",
+          "sha256": "c02110eedc16c7114f1a9bdc026c65626ce1d9c7e27fd51a8e0feee8a48a6858",
+          "bytes": 1175
+        }
+      ]
+    },
+    {
+      "name": "cookie-signature",
+      "version": "1.0.7",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/visionmedia/node-cookie-signature.git"
+      },
+      "packaged_notice_documents": []
+    },
+    {
+      "name": "csstype",
+      "version": "3.2.4",
+      "declared_license": "MIT",
+      "repository": "https://github.com/frenic/csstype",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/csstype@3.2.4/LICENSE",
+          "sha256": "11d55bd4541c75ee7879547ac49089c489163dae49551389713c3d026cab383e",
+          "bytes": 1062
+        }
+      ]
+    },
+    {
+      "name": "data-uri-to-buffer",
+      "version": "4.0.1",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git://github.com/TooTallNate/node-data-uri-to-buffer.git"
+      },
+      "packaged_notice_documents": []
+    },
+    {
+      "name": "debug",
+      "version": "2.6.9",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git://github.com/visionmedia/debug.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/debug@2.6.9/LICENSE",
+          "sha256": "98c970de440dcfc77471610aec2377c9d9b0db2b3be6d1add524a586e1d7f422",
+          "bytes": 1107
+        }
+      ]
+    },
+    {
+      "name": "debug",
+      "version": "4.4.3",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git://github.com/debug-js/debug.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/debug@4.4.3/LICENSE",
+          "sha256": "3a61c6c96caf5c1d9b623fb9b04c822b783dfcb78aa7e49c76a3f643e6ed7f95",
+          "bytes": 1139
+        }
+      ]
+    },
+    {
+      "name": "decode-named-character-reference",
+      "version": "1.3.0",
+      "declared_license": "MIT",
+      "repository": "wooorm/decode-named-character-reference",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/decode-named-character-reference@1.3.0/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "depd",
+      "version": "2.0.0",
+      "declared_license": "MIT",
+      "repository": "dougwilson/nodejs-depd",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/depd@2.0.0/LICENSE",
+          "sha256": "bd134b41da59e452fb5a1d366b660886f741c87c2bf9428e93764c419fbc40f5",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "dequal",
+      "version": "2.0.3",
+      "declared_license": "MIT",
+      "repository": "lukeed/dequal",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/dequal@2.0.3/license",
+          "sha256": "306fa513e39b23a6e8747520de761809d206b99800ef41907b530226574c59ae",
+          "bytes": 1114
+        }
+      ]
+    },
+    {
+      "name": "destroy",
+      "version": "1.2.0",
+      "declared_license": "MIT",
+      "repository": "stream-utils/destroy",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/destroy@1.2.0/LICENSE",
+          "sha256": "ffe370c8785b0b688d954977ce8dc52e19e5f17962cc5f80009c85eba4925d56",
+          "bytes": 1173
+        }
+      ]
+    },
+    {
+      "name": "detect-libc",
+      "version": "2.1.2",
+      "declared_license": "Apache-2.0",
+      "repository": {
+        "type": "git",
+        "url": "git://github.com/lovell/detect-libc.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/detect-libc@2.1.2/LICENSE",
+          "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+          "bytes": 11357
+        }
+      ]
+    },
+    {
+      "name": "devlop",
+      "version": "1.1.0",
+      "declared_license": "MIT",
+      "repository": "wooorm/devlop",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/devlop@1.1.0/license",
+          "sha256": "6f296a5eccc1dc96714bb94ebaa9cac25b0a1467d74cc5263ac4d0646ab01f62",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "dotenv",
+      "version": "17.4.2",
+      "declared_license": "BSD-2-Clause",
+      "repository": {
+        "type": "git",
+        "url": "git://github.com/motdotla/dotenv.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/dotenv@17.4.2/LICENSE",
+          "sha256": "74b629b24865e1e83c5277ee84590b7937644d6fd959d0c7bdce758676cd2ced",
+          "bytes": 1294
+        }
+      ]
+    },
+    {
+      "name": "dunder-proto",
+      "version": "1.0.1",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/es-shims/dunder-proto.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/dunder-proto@1.0.1/LICENSE",
+          "sha256": "2b770a704c15de238c3f622b01b0044ddd60b49ee30608ea6991ebf19db7a7a1",
+          "bytes": 1073
+        }
+      ]
+    },
+    {
+      "name": "ecdsa-sig-formatter",
+      "version": "1.0.11",
+      "declared_license": "Apache-2.0",
+      "repository": {
+        "type": "git",
+        "url": "git+ssh://git@github.com/Brightspace/node-ecdsa-sig-formatter.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/ecdsa-sig-formatter@1.0.11/LICENSE",
+          "sha256": "50a6b24f8defc31a078aa9799a91d776f83948071574854f12473362aee74d0d",
+          "bytes": 11312
+        }
+      ]
+    },
+    {
+      "name": "ee-first",
+      "version": "1.1.1",
+      "declared_license": "MIT",
+      "repository": "jonathanong/ee-first",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/ee-first@1.1.1/LICENSE",
+          "sha256": "965ef284f7f4c176842ec2e87fa13e79feed777d56d7a21a5a3b38f1bb6dc288",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "electron-to-chromium",
+      "version": "1.5.515",
+      "declared_license": "ISC",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Kilian/electron-to-chromium.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/electron-to-chromium@1.5.515/LICENSE",
+          "sha256": "25ba5c59dad3e0dd8f9540beaa0f0a86a10e3aec35af5fdc8e88c5f6a5c0d8c6",
+          "bytes": 728
+        }
+      ]
+    },
+    {
+      "name": "encodeurl",
+      "version": "2.0.3",
+      "declared_license": "MIT",
+      "repository": "pillarjs/encodeurl",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/encodeurl@2.0.3/LICENSE",
+          "sha256": "7585ea7bba616ccbbe43cb54ecb67956688c3c5641bb84f3099a652a73193afe",
+          "bytes": 1089
+        }
+      ]
+    },
+    {
+      "name": "enhanced-resolve",
+      "version": "5.27.3",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/webpack/enhanced-resolve.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/enhanced-resolve@5.27.3/LICENSE",
+          "sha256": "9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e",
+          "bytes": 1071
+        }
+      ]
+    },
+    {
+      "name": "es-define-property",
+      "version": "1.0.1",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ljharb/es-define-property.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/es-define-property@1.0.1/LICENSE",
+          "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
+          "bytes": 1071
+        }
+      ]
+    },
+    {
+      "name": "es-errors",
+      "version": "1.3.0",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ljharb/es-errors.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/es-errors@1.3.0/LICENSE",
+          "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
+          "bytes": 1071
+        }
+      ]
+    },
+    {
+      "name": "es-object-atoms",
+      "version": "1.1.2",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ljharb/es-object-atoms.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/es-object-atoms@1.1.2/LICENSE",
+          "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
+          "bytes": 1071
+        }
+      ]
+    },
+    {
+      "name": "esbuild",
+      "version": "0.25.12",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/evanw/esbuild.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/esbuild@0.25.12/LICENSE.md",
+          "sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681",
+          "bytes": 1069
+        }
+      ]
+    },
+    {
+      "name": "esbuild",
+      "version": "0.28.2",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/evanw/esbuild.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/esbuild@0.28.2/LICENSE.md",
+          "sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681",
+          "bytes": 1069
+        }
+      ]
+    },
+    {
+      "name": "escalade",
+      "version": "3.2.0",
+      "declared_license": "MIT",
+      "repository": "lukeed/escalade",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/escalade@3.2.0/license",
+          "sha256": "9a9edad7baae52622bddf3c15b2ef8a33d2c89f2d25408ad13e8a7481c6b0c97",
+          "bytes": 1104
+        }
+      ]
+    },
+    {
+      "name": "escape-html",
+      "version": "1.0.3",
+      "declared_license": "MIT",
+      "repository": "component/escape-html",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/escape-html@1.0.3/LICENSE",
+          "sha256": "255aa557a1f55224ce522f311629c0bf20854740a67955cefd798fbd1d3d1ded",
+          "bytes": 1157
+        }
+      ]
+    },
+    {
+      "name": "escape-string-regexp",
+      "version": "5.0.0",
+      "declared_license": "MIT",
+      "repository": "sindresorhus/escape-string-regexp",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/escape-string-regexp@5.0.0/license",
+          "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+          "bytes": 1117
+        }
+      ]
+    },
+    {
+      "name": "estree-util-is-identifier-name",
+      "version": "3.0.0",
+      "declared_license": "MIT",
+      "repository": "syntax-tree/estree-util-is-identifier-name",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/estree-util-is-identifier-name@3.0.0/license",
+          "sha256": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "etag",
+      "version": "1.8.1",
+      "declared_license": "MIT",
+      "repository": "jshttp/etag",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/etag@1.8.1/LICENSE",
+          "sha256": "a7996721249a136fbcfc1c201bcb5f414f38a701d4a24f28abe65e16cfcce813",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "express",
+      "version": "4.22.3",
+      "declared_license": "MIT",
+      "repository": "expressjs/express",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/express@4.22.3/LICENSE",
+          "sha256": "95a5762890e5c1c9808921cef095661fc482c5e1f0bba31446ac85595df6237c",
+          "bytes": 1249
+        }
+      ]
+    },
+    {
+      "name": "extend",
+      "version": "3.0.2",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/justmoon/node-extend.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/extend@3.0.2/LICENSE",
+          "sha256": "97af7428f93afbab9bf79cd09254da1357161794f4255eb1b4599f04dd2d2e7c",
+          "bytes": 1081
+        }
+      ]
+    },
+    {
+      "name": "fdir",
+      "version": "6.5.0",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/thecodrr/fdir.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/fdir@6.5.0/LICENSE",
+          "sha256": "9a39f2aadab11a3697edd668ff2d8ad885b649737b7ab4d3bf12b34e5ada0c86",
+          "bytes": 1053
+        }
+      ]
+    },
+    {
+      "name": "fetch-blob",
+      "version": "3.2.0",
+      "declared_license": "MIT",
+      "repository": "https://github.com/node-fetch/fetch-blob.git",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/fetch-blob@3.2.0/LICENSE",
+          "sha256": "a5edccac92c3aa845694dcfaa72a0c098c1ae40d5ca6a37e4e59d778cf8e29bd",
+          "bytes": 1068
+        }
+      ]
+    },
+    {
+      "name": "finalhandler",
+      "version": "1.3.2",
+      "declared_license": "MIT",
+      "repository": "pillarjs/finalhandler",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/finalhandler@1.3.2/LICENSE",
+          "sha256": "47dcccf62bf40469d23849b0b1dc8df9fc91bce219b880c638d4dc4596e6b5cf",
+          "bytes": 1119
+        }
+      ]
+    },
+    {
+      "name": "formdata-polyfill",
+      "version": "4.0.10",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://jimmywarting@github.com/jimmywarting/FormData.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/formdata-polyfill@4.0.10/LICENSE",
+          "sha256": "435a6437e47e5e479942255680e7fbe5f333d55234ada1c35f6115ca641d5bb4",
+          "bytes": 1083
+        }
+      ]
+    },
+    {
+      "name": "forwarded",
+      "version": "0.2.0",
+      "declared_license": "MIT",
+      "repository": "jshttp/forwarded",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/forwarded@0.2.0/LICENSE",
+          "sha256": "bd47ce7b88c7759630d1e2b9fcfa170a0f1fde522be09e13fb1581a79d090400",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "fraction.js",
+      "version": "5.3.4",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+ssh://git@github.com/rawify/Fraction.js.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/fraction.js@5.3.4/LICENSE",
+          "sha256": "ea6916b674c353de0e9b84b9c91e3b3f8c620a1000d6a65662961b8a67840f19",
+          "bytes": 1070
+        }
+      ]
+    },
+    {
+      "name": "fresh",
+      "version": "0.5.2",
+      "declared_license": "MIT",
+      "repository": "jshttp/fresh",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/fresh@0.5.2/LICENSE",
+          "sha256": "a0ec0dab16b3666f24950f86d257930ac2ad475557b4bfe245620e0817d8a45d",
+          "bytes": 1174
+        }
+      ]
+    },
+    {
+      "name": "function-bind",
+      "version": "1.1.2",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/Raynos/function-bind.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/function-bind@1.1.2/LICENSE",
+          "sha256": "773e131a7684726005a7e4688a80b4620033bc08499bc1404dd1a1eb3bca725e",
+          "bytes": 1052
+        }
+      ]
+    },
+    {
+      "name": "gaxios",
+      "version": "7.3.1",
+      "declared_license": "Apache-2.0",
+      "repository": {
+        "type": "git",
+        "directory": "core/packages/gaxios",
+        "url": "https://github.com/googleapis/google-cloud-node.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/gaxios@7.3.1/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "bytes": 11358
+        }
+      ]
+    },
+    {
+      "name": "gcp-metadata",
+      "version": "8.1.2",
+      "declared_license": "Apache-2.0",
+      "repository": {
+        "type": "git",
+        "directory": "packages/gcp-metadata",
+        "url": "https://github.com/googleapis/google-cloud-node-core.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/gcp-metadata@8.1.2/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "bytes": 11358
+        }
+      ]
+    },
+    {
+      "name": "get-intrinsic",
+      "version": "1.3.0",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ljharb/get-intrinsic.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/get-intrinsic@1.3.0/LICENSE",
+          "sha256": "39c5ec504cf6bd5cd782a7c695828e09189df79f5d94840e4f08feb97b9fd416",
+          "bytes": 1071
+        }
+      ]
+    },
+    {
+      "name": "get-proto",
+      "version": "1.0.1",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ljharb/get-proto.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/get-proto@1.0.1/LICENSE",
+          "sha256": "be46ce1e3b0479af9ce82d22b465a6d7d2ff084fca0aaf3d54172da2b5eb5781",
+          "bytes": 1071
+        }
+      ]
+    },
+    {
+      "name": "google-auth-library",
+      "version": "10.9.1",
+      "declared_license": "Apache-2.0",
+      "repository": {
+        "type": "git",
+        "directory": "core/packages/google-auth-library-nodejs",
+        "url": "https://github.com/googleapis/google-cloud-node.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/google-auth-library@10.9.1/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "bytes": 11358
+        }
+      ]
+    },
+    {
+      "name": "google-logging-utils",
+      "version": "1.1.3",
+      "declared_license": "Apache-2.0",
+      "repository": {
+        "type": "git",
+        "directory": "dev-packages/logging-utils",
+        "url": "https://github.com/googleapis/google-cloud-node-core.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/google-logging-utils@1.1.3/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "bytes": 11358
+        }
+      ]
+    },
+    {
+      "name": "gopd",
+      "version": "1.2.0",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ljharb/gopd.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/gopd@1.2.0/LICENSE",
+          "sha256": "d90bf0a089da4cf43d644ed240a0b3825dcdb705e64e38371d56995a4cc9e4c5",
+          "bytes": 1071
+        }
+      ]
+    },
+    {
+      "name": "graceful-fs",
+      "version": "4.2.12",
+      "declared_license": "BlueOak-1.0.0",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/isaacs/node-graceful-fs"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/graceful-fs@4.2.12/LICENSE.md",
+          "sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004",
+          "bytes": 1552
+        }
+      ]
+    },
+    {
+      "name": "has-symbols",
+      "version": "1.1.0",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git://github.com/inspect-js/has-symbols.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/has-symbols@1.1.0/LICENSE",
+          "sha256": "206c1adcf206dc0031b11232f5b054ec5f1662407ab1ca415247921cab2068ab",
+          "bytes": 1071
+        }
+      ]
+    },
+    {
+      "name": "hasown",
+      "version": "2.0.4",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/inspect-js/hasOwn.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/hasown@2.0.4/LICENSE",
+          "sha256": "bf9b0d665be2a689851eea667ca9f42066ea1d903b38349c51e6a44b2577680a",
+          "bytes": 1083
+        }
+      ]
+    },
+    {
+      "name": "hast-util-to-jsx-runtime",
+      "version": "2.3.7",
+      "declared_license": "MIT",
+      "repository": "syntax-tree/hast-util-to-jsx-runtime",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/hast-util-to-jsx-runtime@2.3.7/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "hast-util-whitespace",
+      "version": "3.0.0",
+      "declared_license": "MIT",
+      "repository": "syntax-tree/hast-util-whitespace",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/hast-util-whitespace@3.0.0/license",
+          "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "html-url-attributes",
+      "version": "3.0.1",
+      "declared_license": "MIT",
+      "repository": "https://github.com/rehypejs/rehype-minify/tree/main/packages/html-url-attributes",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/html-url-attributes@3.0.1/license",
+          "sha256": "e18cf5173e928f808f0cd208097fee8fbec9d28fc0255213938e4c559e29ff58",
+          "bytes": 1070
+        }
+      ]
+    },
+    {
+      "name": "http-errors",
+      "version": "2.0.1",
+      "declared_license": "MIT",
+      "repository": "jshttp/http-errors",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/http-errors@2.0.1/LICENSE",
+          "sha256": "dcb94ff9b1e037a847bc20589dc81a1066d041fd4c16deb18b0fa968c66cf395",
+          "bytes": 1168
+        }
+      ]
+    },
+    {
+      "name": "https-proxy-agent",
+      "version": "7.0.6",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/TooTallNate/proxy-agents.git",
+        "directory": "packages/https-proxy-agent"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/https-proxy-agent@7.0.6/LICENSE",
+          "sha256": "8d8c55319c7729d57be811c747452636688d54f19701ee0752b6b15ad3771d9a",
+          "bytes": 1101
+        }
+      ]
+    },
+    {
+      "name": "iconv-lite",
+      "version": "0.4.24",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git://github.com/ashtuchkin/iconv-lite.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/iconv-lite@0.4.24/LICENSE",
+          "sha256": "ac779f7314c74f232ef847ea86e714abe25cf6eeb5cc97b69451b74e2af6492d",
+          "bytes": 1064
+        }
+      ]
+    },
+    {
+      "name": "inherits",
+      "version": "2.0.4",
+      "declared_license": "ISC",
+      "repository": "git://github.com/isaacs/inherits",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/inherits@2.0.4/LICENSE",
+          "sha256": "5ffe28e7ade7d8f10d85d5337a73fd793dac5c462fb9a28fbf8c5046c7fbca3b",
+          "bytes": 749
+        }
+      ]
+    },
+    {
+      "name": "inline-style-parser",
+      "version": "0.2.11",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/remarkablemark/inline-style-parser.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/inline-style-parser@0.2.11/LICENSE",
+          "sha256": "395c95f20598da653ff1eb1cb9d74947c7fac689697147f1d192fd0242a0e635",
+          "bytes": 1098
+        }
+      ]
+    },
+    {
+      "name": "ipaddr.js",
+      "version": "1.9.1",
+      "declared_license": "MIT",
+      "repository": "git://github.com/whitequark/ipaddr.js",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/ipaddr.js@1.9.1/LICENSE",
+          "sha256": "62568a2d1337b77171ecca9db10579163446de1ba6151678e81f06cdc199971b",
+          "bytes": 1087
+        }
+      ]
+    },
+    {
+      "name": "is-alphabetical",
+      "version": "2.0.1",
+      "declared_license": "MIT",
+      "repository": "wooorm/is-alphabetical",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/is-alphabetical@2.0.1/license",
+          "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "is-alphanumerical",
+      "version": "2.0.1",
+      "declared_license": "MIT",
+      "repository": "wooorm/is-alphanumerical",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/is-alphanumerical@2.0.1/license",
+          "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "is-decimal",
+      "version": "2.0.1",
+      "declared_license": "MIT",
+      "repository": "wooorm/is-decimal",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/is-decimal@2.0.1/license",
+          "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "is-hexadecimal",
+      "version": "2.0.1",
+      "declared_license": "MIT",
+      "repository": "wooorm/is-hexadecimal",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/is-hexadecimal@2.0.1/license",
+          "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "is-plain-obj",
+      "version": "4.1.0",
+      "declared_license": "MIT",
+      "repository": "sindresorhus/is-plain-obj",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/is-plain-obj@4.1.0/license",
+          "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+          "bytes": 1117
+        }
+      ]
+    },
+    {
+      "name": "jiti",
+      "version": "2.7.0",
+      "declared_license": "MIT",
+      "repository": "unjs/jiti",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/jiti@2.7.0/LICENSE",
+          "sha256": "46231df5a7733c3f52f11b71f3df61813007745b62b09031acfb45fb42d75082",
+          "bytes": 1078
+        }
+      ]
+    },
+    {
+      "name": "json-bigint",
+      "version": "1.0.0",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git@github.com:sidorares/json-bigint.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/json-bigint@1.0.0/LICENSE",
+          "sha256": "def82c085d05e795fe6a9cb5b70c48e022212355afc0e91d4de047cade28df06",
+          "bytes": 1081
+        }
+      ]
+    },
+    {
+      "name": "jwa",
+      "version": "2.0.2",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/auth0/node-jwa.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/jwa@2.0.2/LICENSE",
+          "sha256": "3320319f8a5f42bc4254e65471eca7a5ea4dc8c883c4c24b4868e36b14890bcf",
+          "bytes": 1068
+        }
+      ]
+    },
+    {
+      "name": "jws",
+      "version": "4.0.1",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git://github.com/brianloveswords/node-jws.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/jws@4.0.1/LICENSE",
+          "sha256": "3320319f8a5f42bc4254e65471eca7a5ea4dc8c883c4c24b4868e36b14890bcf",
+          "bytes": 1068
+        }
+      ]
+    },
+    {
+      "name": "lightningcss",
+      "version": "1.33.0",
+      "declared_license": "MPL-2.0",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/parcel-bundler/lightningcss.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/lightningcss@1.33.0/LICENSE",
+          "sha256": "5eba353fe5076ac3432177f8ab1cf75e3afcd0584251e37c3bfead5f447d040e",
+          "bytes": 15648
+        }
+      ]
+    },
+    {
+      "name": "lightningcss-linux-x64-gnu",
+      "version": "1.33.0",
+      "declared_license": "MPL-2.0",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/parcel-bundler/lightningcss.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/lightningcss-linux-x64-gnu@1.33.0/LICENSE",
+          "sha256": "5eba353fe5076ac3432177f8ab1cf75e3afcd0584251e37c3bfead5f447d040e",
+          "bytes": 15648
+        }
+      ]
+    },
+    {
+      "name": "long",
+      "version": "5.3.2",
+      "declared_license": "Apache-2.0",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dcodeIO/long.js.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/long@5.3.2/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "bytes": 11358
+        }
+      ]
+    },
+    {
+      "name": "longest-streak",
+      "version": "3.1.0",
+      "declared_license": "MIT",
+      "repository": "wooorm/longest-streak",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/longest-streak@3.1.0/license",
+          "sha256": "9f084fac69d8cf1e6ce983ba5a3499c7695ed74a26ec625c38f0fd19fddd5e10",
+          "bytes": 1106
+        }
+      ]
+    },
+    {
+      "name": "lucide-react",
+      "version": "0.546.0",
+      "declared_license": "ISC",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/lucide-icons/lucide.git",
+        "directory": "packages/lucide-react"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/lucide-react@0.546.0/LICENSE",
+          "sha256": "3c57143f22dac950efebf84002e360bba5458c7b90fe583b0667aaaef1a7256e",
+          "bytes": 2004
+        }
+      ]
+    },
+    {
+      "name": "magic-string",
+      "version": "1.5.3",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/made-in-common/magic-string.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/magic-string@1.5.3/LICENSE",
+          "sha256": "1cbe51b907662f6cb1492b16c359384a595180bf0e4d101603ed525e75c4e484",
+          "bytes": 1051
+        }
+      ]
+    },
+    {
+      "name": "markdown-table",
+      "version": "3.1.0",
+      "declared_license": "MIT",
+      "repository": "wooorm/markdown-table",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/markdown-table@3.1.0/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "math-intrinsics",
+      "version": "1.1.0",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/es-shims/math-intrinsics.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/math-intrinsics@1.1.0/LICENSE",
+          "sha256": "2b770a704c15de238c3f622b01b0044ddd60b49ee30608ea6991ebf19db7a7a1",
+          "bytes": 1073
+        }
+      ]
+    },
+    {
+      "name": "mdast-util-find-and-replace",
+      "version": "3.0.5",
+      "declared_license": "MIT",
+      "repository": "syntax-tree/mdast-util-find-and-replace",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/mdast-util-find-and-replace@3.0.5/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "mdast-util-from-markdown",
+      "version": "2.1.0",
+      "declared_license": "MIT",
+      "repository": "syntax-tree/mdast-util-from-markdown",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/mdast-util-from-markdown@2.1.0/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "mdast-util-gfm",
+      "version": "3.1.0",
+      "declared_license": "MIT",
+      "repository": "syntax-tree/mdast-util-gfm",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/mdast-util-gfm@3.1.0/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "mdast-util-gfm-autolink-literal",
+      "version": "2.1.2",
+      "declared_license": "MIT",
+      "repository": "syntax-tree/mdast-util-gfm-autolink-literal",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/mdast-util-gfm-autolink-literal@2.1.2/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "mdast-util-gfm-footnote",
+      "version": "2.1.0",
+      "declared_license": "MIT",
+      "repository": "syntax-tree/mdast-util-gfm-footnote",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/mdast-util-gfm-footnote@2.1.0/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "mdast-util-gfm-strikethrough",
+      "version": "2.0.1",
+      "declared_license": "MIT",
+      "repository": "syntax-tree/mdast-util-gfm-strikethrough",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/mdast-util-gfm-strikethrough@2.0.1/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "mdast-util-gfm-table",
+      "version": "2.0.1",
+      "declared_license": "MIT",
+      "repository": "syntax-tree/mdast-util-gfm-table",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/mdast-util-gfm-table@2.0.1/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "mdast-util-gfm-task-list-item",
+      "version": "2.0.1",
+      "declared_license": "MIT",
+      "repository": "syntax-tree/mdast-util-gfm-task-list-item",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/mdast-util-gfm-task-list-item@2.0.1/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "mdast-util-mdx-expression",
+      "version": "2.0.1",
+      "declared_license": "MIT",
+      "repository": "syntax-tree/mdast-util-mdx-expression",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/mdast-util-mdx-expression@2.0.1/license",
+          "sha256": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "mdast-util-mdx-jsx",
+      "version": "3.2.2",
+      "declared_license": "MIT",
+      "repository": "syntax-tree/mdast-util-mdx-jsx",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/mdast-util-mdx-jsx@3.2.2/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "mdast-util-mdxjs-esm",
+      "version": "2.0.1",
+      "declared_license": "MIT",
+      "repository": "syntax-tree/mdast-util-mdxjs-esm",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/mdast-util-mdxjs-esm@2.0.1/license",
+          "sha256": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "mdast-util-phrasing",
+      "version": "4.1.0",
+      "declared_license": "MIT",
+      "repository": "syntax-tree/mdast-util-phrasing",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/mdast-util-phrasing@4.1.0/license",
+          "sha256": "b6d1a4e1831b177acc96f22a817d4f0f4c18419355badc3125754445fc69e3a7",
+          "bytes": 1150
+        }
+      ]
+    },
+    {
+      "name": "mdast-util-to-hast",
+      "version": "13.2.2",
+      "declared_license": "MIT",
+      "repository": "syntax-tree/mdast-util-to-hast",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/mdast-util-to-hast@13.2.2/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "mdast-util-to-markdown",
+      "version": "2.2.6",
+      "declared_license": "MIT",
+      "repository": "syntax-tree/mdast-util-to-markdown",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/mdast-util-to-markdown@2.2.6/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "mdast-util-to-string",
+      "version": "4.0.0",
+      "declared_license": "MIT",
+      "repository": "syntax-tree/mdast-util-to-string",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/mdast-util-to-string@4.0.0/license",
+          "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "media-typer",
+      "version": "0.3.0",
+      "declared_license": "MIT",
+      "repository": "jshttp/media-typer",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/media-typer@0.3.0/LICENSE",
+          "sha256": "74d8054d56d522bdaa340d3d71130cb204997d523a5292c85ac1264dd77c8d06",
+          "bytes": 1089
+        }
+      ]
+    },
+    {
+      "name": "merge-descriptors",
+      "version": "1.0.3",
+      "declared_license": "MIT",
+      "repository": "sindresorhus/merge-descriptors",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/merge-descriptors@1.0.3/LICENSE",
+          "sha256": "62fb7d7c1822fe783895866057247bbd50164b00631fce9e4981d3897bdee4d9",
+          "bytes": 1167
+        }
+      ]
+    },
+    {
+      "name": "methods",
+      "version": "1.1.2",
+      "declared_license": "MIT",
+      "repository": "jshttp/methods",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/methods@1.1.2/LICENSE",
+          "sha256": "1da7f0788d14d545b2b953f78a27b916d320dfa174c2fcfa124c5aaffa81056e",
+          "bytes": 1180
+        }
+      ]
+    },
+    {
+      "name": "micromark",
+      "version": "4.0.3",
+      "declared_license": "MIT",
+      "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/micromark@4.0.3/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "micromark-core-commonmark",
+      "version": "2.0.4",
+      "declared_license": "MIT",
+      "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-core-commonmark",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/micromark-core-commonmark@2.0.4/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "micromark-extension-gfm",
+      "version": "3.0.0",
+      "declared_license": "MIT",
+      "repository": "micromark/micromark-extension-gfm",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/micromark-extension-gfm@3.0.0/license",
+          "sha256": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "micromark-extension-gfm-autolink-literal",
+      "version": "2.1.0",
+      "declared_license": "MIT",
+      "repository": "micromark/micromark-extension-gfm-autolink-literal",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/micromark-extension-gfm-autolink-literal@2.1.0/license",
+          "sha256": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "micromark-extension-gfm-footnote",
+      "version": "2.1.0",
+      "declared_license": "MIT",
+      "repository": "micromark/micromark-extension-gfm-footnote",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/micromark-extension-gfm-footnote@2.1.0/license",
+          "sha256": "807a88522a850092aece49486207c17c313c4d5708ac276524840fe1caa0b0fa",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "micromark-extension-gfm-strikethrough",
+      "version": "2.1.0",
+      "declared_license": "MIT",
+      "repository": "micromark/micromark-extension-gfm-strikethrough",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/micromark-extension-gfm-strikethrough@2.1.0/license",
+          "sha256": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "micromark-extension-gfm-table",
+      "version": "2.1.2",
+      "declared_license": "MIT",
+      "repository": "micromark/micromark-extension-gfm-table",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/micromark-extension-gfm-table@2.1.2/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "micromark-extension-gfm-tagfilter",
+      "version": "2.0.0",
+      "declared_license": "MIT",
+      "repository": "micromark/micromark-extension-gfm-tagfilter",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/micromark-extension-gfm-tagfilter@2.0.0/license",
+          "sha256": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "micromark-extension-gfm-task-list-item",
+      "version": "2.1.0",
+      "declared_license": "MIT",
+      "repository": "micromark/micromark-extension-gfm-task-list-item",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/micromark-extension-gfm-task-list-item@2.1.0/license",
+          "sha256": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "micromark-factory-destination",
+      "version": "2.0.1",
+      "declared_license": "MIT",
+      "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-factory-destination",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/micromark-factory-destination@2.0.1/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "micromark-factory-label",
+      "version": "2.0.1",
+      "declared_license": "MIT",
+      "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-factory-label",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/micromark-factory-label@2.0.1/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "micromark-factory-space",
+      "version": "2.1.0",
+      "declared_license": "MIT",
+      "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-factory-space",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/micromark-factory-space@2.1.0/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "micromark-factory-title",
+      "version": "2.0.1",
+      "declared_license": "MIT",
+      "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-factory-title",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/micromark-factory-title@2.0.1/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "micromark-factory-whitespace",
+      "version": "2.0.1",
+      "declared_license": "MIT",
+      "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-factory-whitespace",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/micromark-factory-whitespace@2.0.1/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "micromark-util-character",
+      "version": "2.1.1",
+      "declared_license": "MIT",
+      "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-character",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/micromark-util-character@2.1.1/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "micromark-util-chunked",
+      "version": "2.0.1",
+      "declared_license": "MIT",
+      "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-chunked",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/micromark-util-chunked@2.0.1/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "micromark-util-classify-character",
+      "version": "2.0.1",
+      "declared_license": "MIT",
+      "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-classify-character",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/micromark-util-classify-character@2.0.1/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "micromark-util-combine-extensions",
+      "version": "2.0.1",
+      "declared_license": "MIT",
+      "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-combine-extensions",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/micromark-util-combine-extensions@2.0.1/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "micromark-util-decode-numeric-character-reference",
+      "version": "2.0.2",
+      "declared_license": "MIT",
+      "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-decode-numeric-character-reference",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/micromark-util-decode-numeric-character-reference@2.0.2/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "micromark-util-decode-string",
+      "version": "2.0.1",
+      "declared_license": "MIT",
+      "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-decode-string",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/micromark-util-decode-string@2.0.1/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "micromark-util-edit-map",
+      "version": "1.0.0",
+      "declared_license": "MIT",
+      "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-edit-map",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/micromark-util-edit-map@1.0.0/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "micromark-util-encode",
+      "version": "2.0.1",
+      "declared_license": "MIT",
+      "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-encode",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/micromark-util-encode@2.0.1/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "micromark-util-html-tag-name",
+      "version": "2.0.1",
+      "declared_license": "MIT",
+      "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-html-tag-name",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/micromark-util-html-tag-name@2.0.1/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "micromark-util-normalize-identifier",
+      "version": "2.0.1",
+      "declared_license": "MIT",
+      "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-normalize-identifier",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/micromark-util-normalize-identifier@2.0.1/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "micromark-util-resolve-all",
+      "version": "2.0.1",
+      "declared_license": "MIT",
+      "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-resolve-all",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/micromark-util-resolve-all@2.0.1/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "micromark-util-sanitize-uri",
+      "version": "2.0.1",
+      "declared_license": "MIT",
+      "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-sanitize-uri",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/micromark-util-sanitize-uri@2.0.1/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "micromark-util-subtokenize",
+      "version": "2.1.0",
+      "declared_license": "MIT",
+      "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-subtokenize",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/micromark-util-subtokenize@2.1.0/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "micromark-util-symbol",
+      "version": "2.0.1",
+      "declared_license": "MIT",
+      "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-symbol",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/micromark-util-symbol@2.0.1/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "micromark-util-types",
+      "version": "2.0.3",
+      "declared_license": "MIT",
+      "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-types",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/micromark-util-types@2.0.3/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "mime",
+      "version": "1.6.0",
+      "declared_license": "MIT",
+      "repository": {
+        "url": "https://github.com/broofa/node-mime",
+        "type": "git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/mime@1.6.0/LICENSE",
+          "sha256": "8f2658c03422c408b2b2ce4d151decc3b1a6fd3d86e5ca9433777bccdcdf75a2",
+          "bytes": 1098
+        }
+      ]
+    },
+    {
+      "name": "mime-db",
+      "version": "1.52.0",
+      "declared_license": "MIT",
+      "repository": "jshttp/mime-db",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/mime-db@1.52.0/LICENSE",
+          "sha256": "cc1dfd4dafa27271e8212cd3b274eeb3f262e40a6fdab36ddc3f9696f706f58b",
+          "bytes": 1172
+        }
+      ]
+    },
+    {
+      "name": "mime-types",
+      "version": "2.1.35",
+      "declared_license": "MIT",
+      "repository": "jshttp/mime-types",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/mime-types@2.1.35/LICENSE",
+          "sha256": "71f83c4c0621102a56d9853812777b85751bce7e9726f686f5b056c1f8a4b0e6",
+          "bytes": 1167
+        }
+      ]
+    },
+    {
+      "name": "ms",
+      "version": "2.0.0",
+      "declared_license": "MIT",
+      "repository": "zeit/ms",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/ms@2.0.0/license.md",
+          "sha256": "6652830c2607c722b66f1b57de15877ab8fc5dca406cc5b335afeb365d0f32c1",
+          "bytes": 1077
+        }
+      ]
+    },
+    {
+      "name": "ms",
+      "version": "2.1.3",
+      "declared_license": "MIT",
+      "repository": "vercel/ms",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/ms@2.1.3/license.md",
+          "sha256": "1662fae9b5314d11cf51284e2dcd1f006a354f7343f08712a730fcff9a359801",
+          "bytes": 1079
+        }
+      ]
+    },
+    {
+      "name": "nanoid",
+      "version": "3.3.20",
+      "declared_license": "MIT",
+      "repository": "ai/nanoid",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/nanoid@3.3.20/LICENSE",
+          "sha256": "da4db1480d9beea3483a2eda5c53b22238d0827d57da162b48f122e04d2d9987",
+          "bytes": 1095
+        }
+      ]
+    },
+    {
+      "name": "negotiator",
+      "version": "0.6.5",
+      "declared_license": "MIT",
+      "repository": "jshttp/negotiator",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/negotiator@0.6.5/LICENSE",
+          "sha256": "553d4d20029a24e315b428a1a54a9e109eaa340f2e958a4f50a92362c2c4070b",
+          "bytes": 1177
+        }
+      ]
+    },
+    {
+      "name": "node-domexception",
+      "version": "1.0.0",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/jimmywarting/node-domexception.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/node-domexception@1.0.0/LICENSE",
+          "sha256": "8ec1386f7f078b0c7cd25341cd80f332df902371cda9f40c10ec2b4007b420b7",
+          "bytes": 1071
+        }
+      ]
+    },
+    {
+      "name": "node-fetch",
+      "version": "3.3.2",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/node-fetch/node-fetch.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/node-fetch@3.3.2/LICENSE.md",
+          "sha256": "3e2c11dcf3f17ab585baab8faba54772d7872f1c6e026022acd4b4006665efb0",
+          "bytes": 1090
+        }
+      ]
+    },
+    {
+      "name": "node-releases",
+      "version": "2.0.71",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/chicoxyzzy/node-releases.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/node-releases@2.0.71/LICENSE",
+          "sha256": "3706296ed611888111ceccc1dff4712844dea4bde0b185c82d718c3b69895abe",
+          "bytes": 1107
+        }
+      ]
+    },
+    {
+      "name": "object-inspect",
+      "version": "1.14.0",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "ssh://github.com/inspect-js/object-inspect.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/object-inspect@1.14.0/LICENSE",
+          "sha256": "bd40cc437e28a3ad7bef2ad34e6b72e757b182e67bda1acadbab4ef0476f8232",
+          "bytes": 1071
+        }
+      ]
+    },
+    {
+      "name": "on-finished",
+      "version": "2.4.2",
+      "declared_license": "MIT",
+      "repository": "jshttp/on-finished",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/on-finished@2.4.2/LICENSE",
+          "sha256": "8089bcc08845ec143e5761f4a101a65b8c792a0dedbfeeb90a15560c0b77f768",
+          "bytes": 1167
+        }
+      ]
+    },
+    {
+      "name": "p-retry",
+      "version": "4.6.2",
+      "declared_license": "MIT",
+      "repository": "sindresorhus/p-retry",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/p-retry@4.6.2/license",
+          "sha256": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0",
+          "bytes": 1109
+        }
+      ]
+    },
+    {
+      "name": "parse-entities",
+      "version": "4.0.2",
+      "declared_license": "MIT",
+      "repository": "wooorm/parse-entities",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/parse-entities@4.0.2/license",
+          "sha256": "5d0698266086f217bb11ea0499d33453e401fe479fb9126ad04e625e63d3557b",
+          "bytes": 1101
+        }
+      ]
+    },
+    {
+      "name": "parseurl",
+      "version": "1.3.3",
+      "declared_license": "MIT",
+      "repository": "pillarjs/parseurl",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/parseurl@1.3.3/LICENSE",
+          "sha256": "11d017c3b9f1ee3f44caf7203035f0461d5b57e0db8ce1bc03a9af34fa7d3f6b",
+          "bytes": 1173
+        }
+      ]
+    },
+    {
+      "name": "path-to-regexp",
+      "version": "0.1.13",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pillarjs/path-to-regexp.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/path-to-regexp@0.1.13/LICENSE",
+          "sha256": "4eeb3271453a891df609e5a9f4ee79a68307f730c13417a3bfeffa604ac8cf25",
+          "bytes": 1103
+        }
+      ]
+    },
+    {
+      "name": "picocolors",
+      "version": "1.1.1",
+      "declared_license": "ISC",
+      "repository": "alexeyraspopov/picocolors",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/picocolors@1.1.1/LICENSE",
+          "sha256": "6582629e2979466878f6014313dcc2f3756c9616148682227ce3063dde310750",
+          "bytes": 787
+        }
+      ]
+    },
+    {
+      "name": "picomatch",
+      "version": "4.0.7",
+      "declared_license": "MIT",
+      "repository": "micromatch/picomatch",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/picomatch@4.0.7/LICENSE",
+          "sha256": "d0cd141b0c322fded5dfad1d4645bb2fedfc05b7321fe1009469638190d59ef9",
+          "bytes": 1091
+        }
+      ]
+    },
+    {
+      "name": "postcss",
+      "version": "8.5.35",
+      "declared_license": "MIT",
+      "repository": "postcss/postcss",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/postcss@8.5.35/LICENSE",
+          "sha256": "5be1f3465bba68a626777f984878814aaf35e7ef8e9fd314d469bcf887050fb8",
+          "bytes": 1095
+        }
+      ]
+    },
+    {
+      "name": "postcss-value-parser",
+      "version": "4.2.0",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/TrySound/postcss-value-parser.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/postcss-value-parser@4.2.0/LICENSE",
+          "sha256": "3687447039151857a6ba378db062172c7f33d4aa70a615c87a43a9c50e990485",
+          "bytes": 1074
+        }
+      ]
+    },
+    {
+      "name": "property-information",
+      "version": "7.2.0",
+      "declared_license": "MIT",
+      "repository": "wooorm/property-information",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/property-information@7.2.0/license",
+          "sha256": "5d0698266086f217bb11ea0499d33453e401fe479fb9126ad04e625e63d3557b",
+          "bytes": 1101
+        }
+      ]
+    },
+    {
+      "name": "protobufjs",
+      "version": "7.6.6",
+      "declared_license": "BSD-3-Clause",
+      "repository": "protobufjs/protobuf.js",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/protobufjs@7.6.6/LICENSE",
+          "sha256": "49d6a1c9a623784c61c6cb70f773f3457faceb1914a13c8560a9823b7631950c",
+          "bytes": 1937
+        }
+      ]
+    },
+    {
+      "name": "proxy-addr",
+      "version": "2.0.8",
+      "declared_license": "MIT",
+      "repository": "jshttp/proxy-addr",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/proxy-addr@2.0.8/LICENSE",
+          "sha256": "a7996721249a136fbcfc1c201bcb5f414f38a701d4a24f28abe65e16cfcce813",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "qs",
+      "version": "6.16.3",
+      "declared_license": "BSD-3-Clause",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/ljharb/qs.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/qs@6.16.3/LICENSE.md",
+          "sha256": "e7dc37bf662d7f786efcb46c545615e70c1daf458a38385521c63cf6607cdfe1",
+          "bytes": 1600
+        }
+      ]
+    },
+    {
+      "name": "range-parser",
+      "version": "1.2.1",
+      "declared_license": "MIT",
+      "repository": "jshttp/range-parser",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/range-parser@1.2.1/LICENSE",
+          "sha256": "f655e6291356ec0de7a8f0e69f294961a2cea86678ec94588be1e6a492e278ab",
+          "bytes": 1178
+        }
+      ]
+    },
+    {
+      "name": "raw-body",
+      "version": "2.5.3",
+      "declared_license": "MIT",
+      "repository": "stream-utils/raw-body",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/raw-body@2.5.3/LICENSE",
+          "sha256": "37876d7de8bdf5e5b9b58a697ebc34044624e493e6f49eff5c938e5226dcac6b",
+          "bytes": 1181
+        }
+      ]
+    },
+    {
+      "name": "react",
+      "version": "19.3.1",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/react/react.git",
+        "directory": "packages/react"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/react@19.3.1/LICENSE",
+          "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+          "bytes": 1088
+        }
+      ]
+    },
+    {
+      "name": "react-dom",
+      "version": "19.3.1",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/react/react.git",
+        "directory": "packages/react-dom"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/react-dom@19.3.1/LICENSE",
+          "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+          "bytes": 1088
+        }
+      ]
+    },
+    {
+      "name": "react-markdown",
+      "version": "10.1.0",
+      "declared_license": "MIT",
+      "repository": "remarkjs/react-markdown",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/react-markdown@10.1.0/license",
+          "sha256": "f6196c64e144f9a6fa9154c3a80bc8b89615a9567934b83a8951879f06ba2aef",
+          "bytes": 1079
+        }
+      ]
+    },
+    {
+      "name": "remark-gfm",
+      "version": "4.0.1",
+      "declared_license": "MIT",
+      "repository": "remarkjs/remark-gfm",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/remark-gfm@4.0.1/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "remark-parse",
+      "version": "11.0.0",
+      "declared_license": "MIT",
+      "repository": "https://github.com/remarkjs/remark/tree/main/packages/remark-parse",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/remark-parse@11.0.0/license",
+          "sha256": "413654b0a78b98661dce96d2aff2e4d075603d220b8483e28b1aa010ccc138b4",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "remark-rehype",
+      "version": "11.1.2",
+      "declared_license": "MIT",
+      "repository": "remarkjs/remark-rehype",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/remark-rehype@11.1.2/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "remark-stringify",
+      "version": "11.0.0",
+      "declared_license": "MIT",
+      "repository": "https://github.com/remarkjs/remark/tree/main/packages/remark-stringify",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/remark-stringify@11.0.0/license",
+          "sha256": "413654b0a78b98661dce96d2aff2e4d075603d220b8483e28b1aa010ccc138b4",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "retry",
+      "version": "0.13.1",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git://github.com/tim-kos/node-retry.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/retry@0.13.1/License",
+          "sha256": "01ad164273e8e095abc9dbd1c21e194594a671af7d528cb43ee7b4c903ba7da3",
+          "bytes": 1139
+        }
+      ]
+    },
+    {
+      "name": "rolldown",
+      "version": "1.6.0",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/rolldown/rolldown.git",
+        "directory": "packages/rolldown"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/rolldown@1.6.0/LICENSE",
+          "sha256": "23ecfff35a5a2e80d92142f75228912c3b1abc4b5a8337a821ff4397e2f9f734",
+          "bytes": 1302
+        },
+        {
+          "path": "provenance/dependency-notices/rolldown@1.6.0/THIRD-PARTY-LICENSE",
+          "sha256": "06ca95d152cebd84d9b67ca6db331a35918fc6a4958f7fb4c6f235a86f74f8e0",
+          "bytes": 28720
+        }
+      ]
+    },
+    {
+      "name": "safe-buffer",
+      "version": "5.2.1",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git://github.com/feross/safe-buffer.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/safe-buffer@5.2.1/LICENSE",
+          "sha256": "c7cc929b57080f4b9d0c6cf57669f0463fc5b39906344dfc8d3bc43426b30eac",
+          "bytes": 1081
+        }
+      ]
+    },
+    {
+      "name": "safer-buffer",
+      "version": "2.1.2",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ChALkeR/safer-buffer.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/safer-buffer@2.1.2/LICENSE",
+          "sha256": "4bc935e71be198c67ddf3c2b5fddb195f6edc182bfc155a96a6db61b44b494b9",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "scheduler",
+      "version": "0.28.0",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/react/react.git",
+        "directory": "packages/scheduler"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/scheduler@0.28.0/LICENSE",
+          "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+          "bytes": 1088
+        }
+      ]
+    },
+    {
+      "name": "semver",
+      "version": "7.8.6",
+      "declared_license": "ISC",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/npm/node-semver.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/semver@7.8.6/LICENSE",
+          "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b",
+          "bytes": 765
+        }
+      ]
+    },
+    {
+      "name": "send",
+      "version": "0.19.2",
+      "declared_license": "MIT",
+      "repository": "pillarjs/send",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/send@0.19.2/LICENSE",
+          "sha256": "25a328069fe771f8ed5b6f983ed4b0e6c84b3312ac0f69b28c3d52dc277962c9",
+          "bytes": 1128
+        }
+      ]
+    },
+    {
+      "name": "serve-static",
+      "version": "1.16.3",
+      "declared_license": "MIT",
+      "repository": "expressjs/serve-static",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/serve-static@1.16.3/LICENSE",
+          "sha256": "63b9a188d7d43e64b0558b7115255045b9fe20a5fc3ff483421cb899e7f52bcb",
+          "bytes": 1189
+        }
+      ]
+    },
+    {
+      "name": "setprototypeof",
+      "version": "1.2.0",
+      "declared_license": "ISC",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/wesleytodd/setprototypeof.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/setprototypeof@1.2.0/LICENSE",
+          "sha256": "76d6d1ea0c268da37dd3c961b4fcfb23dee8417fff9e8786d4d44c585b781b69",
+          "bytes": 727
+        }
+      ]
+    },
+    {
+      "name": "sharp",
+      "version": "0.35.6",
+      "declared_license": "Apache-2.0",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/lovell/sharp.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/sharp@0.35.6/LICENSE",
+          "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68",
+          "bytes": 10273
+        }
+      ]
+    },
+    {
+      "name": "side-channel",
+      "version": "1.1.1",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ljharb/side-channel.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/side-channel@1.1.1/LICENSE",
+          "sha256": "cfc3f455254c0af0655cc3ff46a41ed644b67599f6043346169d285bf2b3cf3b",
+          "bytes": 1071
+        }
+      ]
+    },
+    {
+      "name": "side-channel-list",
+      "version": "1.0.1",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ljharb/side-channel-list.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/side-channel-list@1.0.1/LICENSE",
+          "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
+          "bytes": 1071
+        }
+      ]
+    },
+    {
+      "name": "side-channel-map",
+      "version": "1.0.1",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ljharb/side-channel-map.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/side-channel-map@1.0.1/LICENSE",
+          "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
+          "bytes": 1071
+        }
+      ]
+    },
+    {
+      "name": "side-channel-weakmap",
+      "version": "1.0.2",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ljharb/side-channel-weakmap.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/side-channel-weakmap@1.0.2/LICENSE",
+          "sha256": "cfc3f455254c0af0655cc3ff46a41ed644b67599f6043346169d285bf2b3cf3b",
+          "bytes": 1071
+        }
+      ]
+    },
+    {
+      "name": "source-map-js",
+      "version": "1.3.0",
+      "declared_license": "BSD-3-Clause",
+      "repository": "7rulnik/source-map-js",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/source-map-js@1.3.0/LICENSE",
+          "sha256": "6cb0631f71c7749763fd3dd1d5bee52dd1070ec17f2edc1710079ad070bd2fbd",
+          "bytes": 1526
+        }
+      ]
+    },
+    {
+      "name": "space-separated-tokens",
+      "version": "2.0.2",
+      "declared_license": "MIT",
+      "repository": "wooorm/space-separated-tokens",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/space-separated-tokens@2.0.2/license",
+          "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "statuses",
+      "version": "2.0.2",
+      "declared_license": "MIT",
+      "repository": "jshttp/statuses",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/statuses@2.0.2/LICENSE",
+          "sha256": "512cfa4d5e7a7569c7ae4dd95241cb6ae2aaf648ef9ebd080c01bd24868d26e9",
+          "bytes": 1172
+        }
+      ]
+    },
+    {
+      "name": "stringify-entities",
+      "version": "4.0.5",
+      "declared_license": "MIT",
+      "repository": "wooorm/stringify-entities",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/stringify-entities@4.0.5/license",
+          "sha256": "5d0698266086f217bb11ea0499d33453e401fe479fb9126ad04e625e63d3557b",
+          "bytes": 1101
+        }
+      ]
+    },
+    {
+      "name": "style-to-object",
+      "version": "2.0.4",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/remarkablemark/style-to-object.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/style-to-object@2.0.4/LICENSE",
+          "sha256": "896c9fd6b5fc48ac31800b9d29a6e3ffcb0c2d534ed077ebfa5c2fa388cc38b7",
+          "bytes": 1110
+        }
+      ]
+    },
+    {
+      "name": "tailwindcss",
+      "version": "4.3.5",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/tailwindlabs/tailwindcss.git",
+        "directory": "packages/tailwindcss"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/tailwindcss@4.3.5/LICENSE",
+          "sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985",
+          "bytes": 1071
+        }
+      ]
+    },
+    {
+      "name": "tapable",
+      "version": "2.3.6",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/webpack/tapable.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/tapable@2.3.6/LICENSE",
+          "sha256": "824ef6c33ae5ecbbab65d37f2b37da2bfc81d76cf7676ec0f59d00a0a38bdb75",
+          "bytes": 1088
+        }
+      ]
+    },
+    {
+      "name": "tinyglobby",
+      "version": "0.2.17",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/SuperchupuDev/tinyglobby.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/tinyglobby@0.2.17/LICENSE",
+          "sha256": "22c68811e174cbbfb3813d4135918df4f540959c14d872e601d9abe83d3cde8f",
+          "bytes": 1076
+        }
+      ]
+    },
+    {
+      "name": "toidentifier",
+      "version": "1.0.1",
+      "declared_license": "MIT",
+      "repository": "component/toidentifier",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/toidentifier@1.0.1/LICENSE",
+          "sha256": "a832d679750e49ab433626ab196350b89964b60eb0d3edd3341887c7d5f4c128",
+          "bytes": 1108
+        }
+      ]
+    },
+    {
+      "name": "trim-lines",
+      "version": "3.0.1",
+      "declared_license": "MIT",
+      "repository": "wooorm/trim-lines",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/trim-lines@3.0.1/license",
+          "sha256": "9f084fac69d8cf1e6ce983ba5a3499c7695ed74a26ec625c38f0fd19fddd5e10",
+          "bytes": 1106
+        }
+      ]
+    },
+    {
+      "name": "trough",
+      "version": "2.2.0",
+      "declared_license": "MIT",
+      "repository": "wooorm/trough",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/trough@2.2.0/license",
+          "sha256": "6c03fd41cfd7c92d8aa8a2fa521b94b2683f059123281dcf921ddea9216b6254",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "tslib",
+      "version": "2.8.1",
+      "declared_license": "0BSD",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/Microsoft/tslib.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/tslib@2.8.1/CopyrightNotice.txt",
+          "sha256": "da16ddb65f8ca390998fb99223d0112498b56b45784d00afd77ff8ce1ac4de8b",
+          "bytes": 822
+        },
+        {
+          "path": "provenance/dependency-notices/tslib@2.8.1/LICENSE.txt",
+          "sha256": "210b19e543130388c68654b7497e967119ce17145f66ab7d85688fbd70f08751",
+          "bytes": 655
+        }
+      ]
+    },
+    {
+      "name": "tsx",
+      "version": "4.23.16",
+      "declared_license": "MIT",
+      "repository": "privatenumber/tsx",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/tsx@4.23.16/LICENSE",
+          "sha256": "8dded67841a9261a622c739fb61c81785e93765de852828ceeb9403d20a74581",
+          "bytes": 1088
+        }
+      ]
+    },
+    {
+      "name": "type-is",
+      "version": "1.6.18",
+      "declared_license": "MIT",
+      "repository": "jshttp/type-is",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/type-is@1.6.18/LICENSE",
+          "sha256": "23d466b1b134b415b66fa50c6526b4cf3e7b9258554da88d3abb371721e7ce68",
+          "bytes": 1172
+        }
+      ]
+    },
+    {
+      "name": "typescript",
+      "version": "7.1.2",
+      "declared_license": "Apache-2.0",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/microsoft/TypeScript.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/typescript@7.1.2/LICENSE",
+          "sha256": "a5e9f9b1575301c7a7a03508fdaa2e05a918cc17fd21c6e898096a96d6a34f61",
+          "bytes": 9142
+        },
+        {
+          "path": "provenance/dependency-notices/typescript@7.1.2/NOTICE.txt",
+          "sha256": "7550906c9fa208c0d6065cf510ef5d22f10ab3550184f60716c2b66b59e62966",
+          "bytes": 46422
+        }
+      ]
+    },
+    {
+      "name": "undici-types",
+      "version": "6.21.0",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/nodejs/undici.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/undici-types@6.21.0/LICENSE",
+          "sha256": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27",
+          "bytes": 1090
+        }
+      ]
+    },
+    {
+      "name": "unified",
+      "version": "11.0.5",
+      "declared_license": "MIT",
+      "repository": "unifiedjs/unified",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/unified@11.0.5/license",
+          "sha256": "05811400116ed61f1a7693b78fe8ca6598c155a12f3978e609db4df648a4cb3d",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "unist-util-is",
+      "version": "6.0.1",
+      "declared_license": "MIT",
+      "repository": "syntax-tree/unist-util-is",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/unist-util-is@6.0.1/license",
+          "sha256": "82974dbf2639d13edab95c32ed9cb6c0867ede272cd2e07ce47ce8548fe55c05",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "unist-util-position",
+      "version": "5.0.0",
+      "declared_license": "MIT",
+      "repository": "syntax-tree/unist-util-position",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/unist-util-position@5.0.0/license",
+          "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "unist-util-stringify-position",
+      "version": "4.0.0",
+      "declared_license": "MIT",
+      "repository": "syntax-tree/unist-util-stringify-position",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/unist-util-stringify-position@4.0.0/license",
+          "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "unist-util-visit",
+      "version": "5.2.0",
+      "declared_license": "MIT",
+      "repository": "syntax-tree/unist-util-visit",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/unist-util-visit@5.2.0/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "unist-util-visit-parents",
+      "version": "6.1.0",
+      "declared_license": "MIT",
+      "repository": "syntax-tree/unist-util-visit-parents",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/unist-util-visit-parents@6.1.0/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "unpipe",
+      "version": "1.0.0",
+      "declared_license": "MIT",
+      "repository": "stream-utils/unpipe",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/unpipe@1.0.0/LICENSE",
+          "sha256": "1a526fbe8d8577f5a4b1c2821842b55b7c0e18862531c62ae4ce69c9b19b74b6",
+          "bytes": 1114
+        }
+      ]
+    },
+    {
+      "name": "update-browserslist-db",
+      "version": "1.4.1",
+      "declared_license": "MIT",
+      "repository": "browserslist/update-db",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/update-browserslist-db@1.4.1/LICENSE",
+          "sha256": "9877e90da14aa8c931a1f9d07cc2a20ce119106e5dab1ebb41af865266d0cd2a",
+          "bytes": 1118
+        }
+      ]
+    },
+    {
+      "name": "utils-merge",
+      "version": "1.0.1",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git://github.com/jaredhanson/utils-merge.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/utils-merge@1.0.1/LICENSE",
+          "sha256": "6e7d699cdd1e4fa837ba7718ea49841aa67201b449ea8b3f9cf274be15974a64",
+          "bytes": 1084
+        }
+      ]
+    },
+    {
+      "name": "vary",
+      "version": "1.1.2",
+      "declared_license": "MIT",
+      "repository": "jshttp/vary",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/vary@1.1.2/LICENSE",
+          "sha256": "bd47ce7b88c7759630d1e2b9fcfa170a0f1fde522be09e13fb1581a79d090400",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "vfile",
+      "version": "6.0.3",
+      "declared_license": "MIT",
+      "repository": "vfile/vfile",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/vfile@6.0.3/license",
+          "sha256": "05811400116ed61f1a7693b78fe8ca6598c155a12f3978e609db4df648a4cb3d",
+          "bytes": 1099
+        }
+      ]
+    },
+    {
+      "name": "vfile-message",
+      "version": "4.0.4",
+      "declared_license": "MIT",
+      "repository": "vfile/vfile-message",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/vfile-message@4.0.4/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "bytes": 1094
+        }
+      ]
+    },
+    {
+      "name": "vite",
+      "version": "8.4.6",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/vitejs/vite.git",
+        "directory": "packages/vite"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/vite@8.4.6/LICENSE.md",
+          "sha256": "32176de26c02f99a2f1b3e0a7f4c2bdc48b267ca54d08c3c4f95ab8a1376d56d",
+          "bytes": 110070
+        }
+      ]
+    },
+    {
+      "name": "web-streams-polyfill",
+      "version": "3.3.3",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/MattiasBuelens/web-streams-polyfill.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/web-streams-polyfill@3.3.3/LICENSE",
+          "sha256": "81008a3fb78f69f3c4a72a9e005c8582342ab62864371b3ab8e1b6af9041e080",
+          "bytes": 1120
+        }
+      ]
+    },
+    {
+      "name": "ws",
+      "version": "8.23.4",
+      "declared_license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/websockets/ws.git"
+      },
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/ws@8.23.4/LICENSE",
+          "sha256": "2b29dcfe0d6471f7e8c92c5fb38c9f93edee10330937055440192f1832b1ecef",
+          "bytes": 1183
+        }
+      ]
+    },
+    {
+      "name": "zwitch",
+      "version": "2.0.4",
+      "declared_license": "MIT",
+      "repository": "wooorm/zwitch",
+      "packaged_notice_documents": [
+        {
+          "path": "provenance/dependency-notices/zwitch@2.0.4/license",
+          "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+          "bytes": 1099
+        }
+      ]
+    }
+  ]
+}
