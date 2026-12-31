@@ -1,8 +1,41 @@
-# Lulu Chat — 0.1.0-beta.1
+<p align="center">
+  <img src="public/lulu-original.jpg" alt="Original Lulu Chat portrait" width="112">
+</p>
+
+<h1 align="center">Lulu Chat</h1>
+
+<p align="center"><strong>Your self-hosted AI chat workspace.</strong></p>
+<p align="center">
+  <a href="LICENSE">MIT-licensed source</a> ·
+  <a href="https://github.com/TeslaDeathStar/Lulu-Chat/releases/tag/v0.1.0-beta.1">v0.1.0-beta.1</a> ·
+  <a href="#isolated-local-installation">Installation</a>
+</p>
 
 Free, open-source self-hosted AI chat workspace by Frank Lee. This is the first source-only beta. Original software is MIT-licensed; separately licensed dependencies and original Lulu artwork have separate terms. The application connects to administrator-configured model providers. It does not include a model subscription, compute service, OAuth credentials, or a public relay.
 
-## What this candidate contains
+## Screenshots
+
+These are actual captures from the released **v0.1.0-beta.1** build in an isolated demo account. No personal photos or account data are included.
+
+### Chat workspace
+
+![Lulu Chat home screen with compact composer, profile selector, sidebar and real tool count](docs/screenshots/lulu-home.png)
+
+A clean workspace with profile selection, history, and a compact composer. The displayed count of nine tools is the actual isolated demo inventory; available tools depend on the configured runtime and permissions.
+
+### Tool execution and conversation history
+
+![Lulu Chat normal conversation showing a completed file-read tool call](docs/screenshots/lulu-tool-chat.png)
+
+A genuine file read in a disposable test workspace, using a deterministic local test-model transport. The completed receipt appears in the ordinary saved conversation; no live external model was called for the screenshot.
+
+### Appearance and administrator settings
+
+![Lulu Chat settings featuring surface mode, accent swatches and semantic status preview](docs/screenshots/lulu-appearance.png)
+
+Choose the app's appearance and access administrator settings for profiles, MCP, and Shield. The semantic statuses in the Appearance panel are its built-in visual preview, not live execution events.
+
+## What this beta contains
 
 - Browser chat with persistent, per-account history, profile selection, and settings that restore on refresh.
 - Password enrollment, administrator/member roles, owner-scoped records, and separate administrator settings.
