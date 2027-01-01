@@ -1,6 +1,13 @@
-# Lulu Chat 0.1.0-beta.4 — verified source beta
+# Lulu Chat 0.1.0-beta.5 — verified logo-only source beta
 
 This is a source-only beta. Original application code and software documentation are licensed under MIT, copyright Frank Lee. Artwork and third-party material have separate terms (ARTWORK.md and THIRD_PARTY_NOTICES.md). No binary installer, hosted service, or external-provider certification is included.
+
+## Beta.5 official logo correction
+
+- Exact owner-approved professional Lulu portrait PNG is the official app logo: `public/lulu-logo.png`, 2048×2048, 4,681,028 bytes, SHA256 `f554368111b84dbac4678e217717ec8c59d4964075f0ce8bd11eb5d6e5fd61b6`. New welcome, application branding, icon/manifest and README use this original unchanged. The existing Classic Live face crop, optional standing welcome and Support Desk art remain byte-identical to beta.4. No private alternate portrait, backend, dependency, provider, feature or animation change.
+- Fresh Bun 1.5.0 frozen dependency installation (278 packages), exact Sharp 0.35.6/libvips 8.18.8, TypeScript lint and Vite production build passed. Compact composer/React SSR test verified exact logo hash, dimensions, manifest/favicon and existing Classic Live markup; Live presentation preference regression passed. Existing real HTTP public release access regression passed admin/member, one-time bootstrap, forged origin/WebSocket denial, encrypted-header redaction/restart, missing-key fail-closed and logout.
+- Actual isolated Chromium 158 browser using the built application: real enrollment, authenticated desktop 1440×900 and mobile 390×844 welcome, original PNG loaded 2048×2048, correct favicon/manifest, no horizontal overflow, and HTTP verified SHA256 of all four art assets. New home desktop/mobile screenshots are authentic captures from that exact build. No remote provider or physical microphone was used.
+- Exact build JS SHA256 `6d62e74ecc3d53d2c646af27ee2eecf0ac5069d4c82b2b55c4942f74409c8727`, CSS SHA256 `b50ac32755fa97a6e0d05662e75376592b59f03e45dddfd1de84f92bf408c096`. Frozen Bun lock remains unchanged.
 
 ## Beta.4 source and independent actual browser qualification
 
