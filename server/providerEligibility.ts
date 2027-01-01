@@ -24,5 +24,5 @@ export function profileEligible(profile:Partial<ProfileDestination>,actor:Authen
  return !!actor?.userId&&(!requiresGeminiEligibility(profile)||isGeminiEligible(actor));
 }
 export function eligibleProfiles(profiles:ModelProfile[],actor:AuthenticatedSessionContext|undefined):ModelProfile[]{
- return profiles.filter(profile=>profileEligible(profile,actor));
+ return profiles.filter(profile=>profileEligible(profile,actor)&&(actor?.role!=='member'||profile.availableToMembers===true));
 }

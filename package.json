@@ -1,7 +1,7 @@
 {
   "name": "lulu-chat",
   "private": true,
-  "version": "0.1.0-beta.6",
+  "version": "0.1.0-beta.7",
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
@@ -13,7 +13,8 @@
     "test:security": "tsx scripts/security-negative-tests.ts",
     "test:tool-outcomes": "node --import tsx --test scripts/tool-outcome-integration-tests.ts",
     "test:tool-persistence": "node --import tsx --test scripts/tool-persistence-integration-tests.ts",
-    "test:companion": "node --import tsx scripts/companion-entrypoint-tests.ts"
+    "test:companion": "node --import tsx scripts/companion-entrypoint-tests.ts",
+    "test:providers": "node --import tsx scripts/provider-connection-integration-tests.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

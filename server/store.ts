@@ -12,6 +12,7 @@ import {validateEdgeVoice} from './edgeSpeech.ts';
 import { isCloudMetadataTarget } from './egress.ts';
 import { sanitizeEnvAllowlist } from './osWorker.ts';
 import { sanitizeFilename } from './sanitize.ts';
+import {bindSharedProfileAuthorization,validateProfileProviderConnection,profileEndpoint} from './providerConnectionRegistry.ts';
 import {isApprovedProviderOrigin} from './providerDestinations.ts';
 import {authManager} from './auth.ts';
 import {openMcpHeaders,sealMcpHeaders,validateMcpHeaders,type PersistedMcpConfig} from './mcpSecretVault.ts';
@@ -234,13 +235,15 @@ export class LuluStore {
 
   // Profiles
   listProfiles(owner:StoreOwner): ModelProfile[] {
-    this.ensureProfiles(owner);return this.data.profiles.filter(p=>p.ownerId===owner.userId).map(stripOwner);
+    this.ensureProfiles(owner);return this.data.profiles.filter(p=>p.ownerId===owner.userId||owner.role==='member'&&this.sharedProfile(p)).map(stripOwner);
   }
 
   getProfile(id:string,owner:StoreOwner):ModelProfile|undefined {
-    this.ensureProfiles(owner);const p=this.data.profiles.find(p=>p.id===id&&p.ownerId===owner.userId);return p?stripOwner(p):undefined;
+    this.ensureProfiles(owner);const p=this.data.profiles.find(p=>p.id===id&&(p.ownerId===owner.userId||owner.role==='member'&&this.sharedProfile(p)));return p?stripOwner(p):undefined;
   }
 
+  private sharedProfile(p:OwnedProfile):boolean{return !!p.availableToMembers&&!!p.providerConnectionId&&authManager.listUsers().some(u=>u.id===p.ownerId&&u.role==='admin'&&u.active);}
+  isSharedProviderProfile(p:Pick<ModelProfile,'providerType'|'localServiceUrl'|'providerConnectionId'>&Partial<Pick<ModelProfile,'id'>>,owner:StoreOwner,adminId:string):boolean{if(owner.role!=='member'||!p.id||!p.providerConnectionId)return false;const actual=this.data.profiles.find(r=>r.id===p.id&&r.ownerId===adminId&&this.sharedProfile(r));return !!actual&&actual.providerConnectionId===p.providerConnectionId&&actual.providerType===p.providerType&&profileEndpoint(actual)===profileEndpoint(p);}
   createProfile(input: Partial<ModelProfile>,owner:StoreOwner): { profile?: ModelProfile; error?: string } {
     this.admin(owner);this.ensureProfiles(owner);
     const name = typeof input.name === 'string' ? input.name.trim() : '';
@@ -250,7 +253,9 @@ export class LuluStore {
     }
     const urlCheck = validateServiceUrl(input.localServiceUrl ?? '');
     if (!urlCheck.valid) return { error: urlCheck.error };
-    if(urlCheck.normalized&&!isApprovedProviderOrigin(urlCheck.normalized))return {error:'Provider destination is not approved by the server operator.'};
+    try{validateProfileProviderConnection({providerType:input.providerType,localServiceUrl:urlCheck.normalized,providerConnectionId:input.providerConnectionId},owner);}catch(e){return {error:(e as Error).message};}
+    if(!input.providerConnectionId&&urlCheck.normalized&&!isApprovedProviderOrigin(urlCheck.normalized))return {error:'Provider destination is not approved by the server operator.'};
+    if(input.availableToMembers!==undefined&&typeof input.availableToMembers!=='boolean'||input.availableToMembers&&!input.providerConnectionId)return {error:'Only a named, managed connection can be shared.'};
 
     let edgeTtsVoice:string|undefined;
     try{edgeTtsVoice=validateEdgeVoice(input.edgeTtsVoice);}catch(e){return {error:(e as Error).message};}
@@ -267,6 +272,8 @@ export class LuluStore {
       model: typeof input.model === 'string' ? input.model.trim() : '',
       voiceName: typeof input.voiceName === 'string' ? input.voiceName.trim() : '',
       localServiceUrl: urlCheck.normalized,
+      providerConnectionId:input.providerConnectionId??null,
+      availableToMembers:input.availableToMembers??false,
       createdAt: now,
       updatedAt: now,
     };
@@ -293,7 +300,11 @@ export class LuluStore {
       input.localServiceUrl !== undefined ? String(input.localServiceUrl) : existing.localServiceUrl;
     const urlCheck = validateServiceUrl(rawUrl);
     if (!urlCheck.valid) return { error: urlCheck.error };
-    if(urlCheck.normalized&&!isApprovedProviderOrigin(urlCheck.normalized))return {error:'Provider destination is not approved by the server operator.'};
+    const providerConnectionId=input.providerConnectionId!==undefined?input.providerConnectionId:existing.providerConnectionId;
+    const availableToMembers=input.availableToMembers!==undefined?input.availableToMembers:existing.availableToMembers;
+    try{validateProfileProviderConnection({providerType,localServiceUrl:urlCheck.normalized,providerConnectionId},owner);}catch(e){return {error:(e as Error).message};}
+    if(!providerConnectionId&&urlCheck.normalized&&!isApprovedProviderOrigin(urlCheck.normalized))return {error:'Provider destination is not approved by the server operator.'};
+    if(availableToMembers!==undefined&&typeof availableToMembers!=='boolean'||availableToMembers&&!providerConnectionId)return {error:'Only a named, managed connection can be shared.'};
 
     let edgeTtsVoice:string|undefined;
     try{edgeTtsVoice=validateEdgeVoice(input.edgeTtsVoice);}catch(e){return {error:(e as Error).message};}
@@ -309,6 +320,8 @@ export class LuluStore {
       model: input.model !== undefined ? String(input.model).trim() : existing.model,
       voiceName: input.voiceName !== undefined ? String(input.voiceName).trim() : existing.voiceName,
       localServiceUrl: urlCheck.normalized,
+      providerConnectionId:providerConnectionId??null,
+      availableToMembers:availableToMembers??false,
       updatedAt: new Date().toISOString(),
     };
     this.commit({...this.data,profiles:this.data.profiles.map((p,i)=>i===idx?updated:p)});
@@ -561,3 +574,5 @@ export class LuluStore {
 }
 
 export const store = new LuluStore();
+
+bindSharedProfileAuthorization((p,a,id)=>store.isSharedProviderProfile(p,a,id));

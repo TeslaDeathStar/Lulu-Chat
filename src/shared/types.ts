@@ -20,6 +20,8 @@ export interface ModelProfile {
   edgeTtsVoice?: string;
   whisperSttEnabled?: boolean;
   localServiceUrl: string;
+  providerConnectionId?: string | null;
+  availableToMembers?: boolean;
   createdAt: string;
   updatedAt: string;
 }

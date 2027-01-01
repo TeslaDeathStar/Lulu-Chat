@@ -1,3 +1,4 @@
+import {ModelProvidersPanel,ProviderConnectionPicker} from './ModelProvidersPanel';
 import {CompanionSettings} from './CompanionSettings';
 import {LivePresentationSettings} from './LivePresentationSettings';
 import {CapabilityLabel} from './CapabilityLabel';
@@ -254,6 +255,9 @@ function AdminSettingsView({
 
   const [name, setName] = useState('');
   const [providerType, setProviderType] = useState<ProviderType>('gemini_api');
+  const [providerConnectionId,setProviderConnectionId]=useState<string|null>(null);
+  const [providerRevision,setProviderRevision]=useState(0);
+  const [availableToMembers,setAvailableToMembers]=useState(false);
   const [model, setModel] = useState('');
   const [voiceName, setVoiceName] = useState('');
   const [edgeTtsVoice,setEdgeTtsVoice]=useState('');
@@ -323,6 +327,8 @@ function AdminSettingsView({
       setSelectedId(selectedProfile.id);
       setName(selectedProfile.name);
       setProviderType(selectedProfile.providerType);
+      setProviderConnectionId(selectedProfile.providerConnectionId??null);
+      setAvailableToMembers(selectedProfile.availableToMembers===true);
       setModel(selectedProfile.model);
       setVoiceName(selectedProfile.voiceName);
       setEdgeTtsVoice(selectedProfile.edgeTtsVoice??'');
@@ -404,6 +410,8 @@ function AdminSettingsView({
     setCreating(true);
     setName('');
     setProviderType('ollama');
+    setProviderConnectionId(null);
+    setAvailableToMembers(false);
     setModel('');
     setVoiceName('');
     setEdgeTtsVoice('');
@@ -426,6 +434,8 @@ function AdminSettingsView({
       const payload = {
         name: name.trim(),
         providerType,
+        providerConnectionId,
+        availableToMembers,
         model: model.trim(),
         voiceName: voiceName.trim(),
         edgeTtsVoice,
@@ -470,8 +480,8 @@ function AdminSettingsView({
   };
 
   const handleFetchModels = async () => {
-    if (!selectedProfile || creating) {
-      setModelsError('Save the profile first before fetching live upstream models.');
+    if (!selectedProfile || creating || selectedProfile.providerType!==providerType || selectedProfile.localServiceUrl!==localServiceUrl.trim() || (selectedProfile.providerConnectionId??null)!==providerConnectionId) {
+      setModelsError('Save the selected provider connection on this profile before fetching live models.');
       return;
     }
     setFetchingModels(true);
@@ -479,18 +489,6 @@ function AdminSettingsView({
     setUpstreamModels([]);
     setModelsSource(null);
     try {
-      const updated = await updateProfile(selectedProfile.id, {
-        name: name.trim() || selectedProfile.name,
-        providerType,
-        model: model.trim(),
-        voiceName: voiceName.trim(),
-        edgeTtsVoice,
-        whisperSttEnabled:providerType!=='gemini_live'&&whisperSttEnabled,
-        localServiceUrl: localServiceUrl.trim(),
-        systemPrompt,
-      });
-      onProfilesChanged(profiles.map((p) => (p.id === updated.id ? updated : p)));
-
       const res = await fetchUpstreamModels(selectedProfile.id);
       setUpstreamModels(res.models);
       setModelsSource(res.endpoint || res.source);
@@ -502,10 +500,11 @@ function AdminSettingsView({
   };
 
   const handleFetchVoices = async () => {
+    if(providerConnectionId&&(!selectedProfile||creating||selectedProfile.providerConnectionId!==providerConnectionId||selectedProfile.providerType!==providerType)){setVoicesError('Save this profile before fetching its connection voices.');return;}
     setFetchingVoices(true);
     setVoicesError(null);
     try {
-      const list = await fetchVoices();
+      const list = await fetchVoices(providerConnectionId?selectedProfile?.id:undefined);
       setVoices(list);
     } catch (err) {
       setVoicesError(err instanceof Error ? err.message : String(err));
@@ -666,6 +665,7 @@ function AdminSettingsView({
           </div>
         </div>
 
+        {isAdmin&&activeTab==='profiles'&&<div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5"><ModelProvidersPanel onConnectionsChanged={()=>setProviderRevision(v=>v+1)}/></div>}
         {/* TAB 1: MODEL PROFILES */}
         {isAdmin&&activeTab === 'profiles' && (
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -705,6 +705,7 @@ function AdminSettingsView({
                         <span className="truncate text-sm font-medium text-[var(--text-primary)]">
                           {p.name}
                         </span>
+                        <span className="text-[10px] text-[var(--text-muted)] shrink-0">{p.availableToMembers?'Shared':'Private'}</span>
                         {isActiveInChat && (
                           <span className="text-[11px] font-medium text-[var(--accent-text)] shrink-0">
                             Active
@@ -731,7 +732,7 @@ function AdminSettingsView({
                     {creating ? 'Create Model Profile' : selectedProfile?.name || 'Edit Profile'}
                   </h3>
                   <p className="text-xs text-[var(--text-subtle)] mt-0.5">
-                    Provider API keys stay strictly on the server via environment secrets.
+                    Use a named connection above, or keep an existing server route. Credentials stay on the server.
                   </p>
                 </div>
                 {!creating && selectedProfile && (
@@ -762,6 +763,7 @@ function AdminSettingsView({
                 </div>
               )}
 
+              <ProviderConnectionPicker revision={providerRevision} providerType={providerType} endpoint={localServiceUrl} connectionId={providerConnectionId} disabled={saving} onSelect={(type,url,id,modelIds)=>{const changed=type!==providerType||url!==localServiceUrl||id!==providerConnectionId;setProviderType(type);setLocalServiceUrl(url);setProviderConnectionId(id);if(changed)setAvailableToMembers(false);if(changed){setModel('');setVoiceName('');setVoices([]);setVoicesError(null);}setUpstreamModels((modelIds??[]).map(id=>({id,name:id})));setModelsSource(modelIds?.length?'last connection test':null);setModelsError(null);}}/>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-medium text-[var(--text-muted)] mb-1.5">
@@ -782,7 +784,7 @@ function AdminSettingsView({
                   </label>
                   <select
                     value={providerType}
-                    onChange={(e) => setProviderType(e.target.value as ProviderType)}
+                    onChange={(e) => {setProviderType(e.target.value as ProviderType);setProviderConnectionId(null);setAvailableToMembers(false);setUpstreamModels([]);setModelsSource(null);setModel('');setVoices([]);setVoiceName('');}}
                     className={inputClass}
                   >
                     {PROVIDER_TYPES.map((pt) => (
@@ -810,7 +812,7 @@ function AdminSettingsView({
                 </label>
                 <input
                   value={localServiceUrl}
-                  onChange={(e) => setLocalServiceUrl(e.target.value)}
+                  onChange={(e) => {setLocalServiceUrl(e.target.value);setProviderConnectionId(null);setAvailableToMembers(false);setUpstreamModels([]);setModelsSource(null);setModel('');setVoices([]);setVoiceName('');}}
                   placeholder={
                     providerType === 'ollama'
                       ? 'http://127.0.0.1:11434'
@@ -955,6 +957,10 @@ function AdminSettingsView({
                 <p className="text-xs text-[var(--text-muted)]">Read aloud sends only the selected reply text to the configured online Edge provider. Starting a voice session sends your microphone turn to local Whisper and reads completed replies through the selected Edge voice. Your language model stays unchanged.</p>
               </div>}
 
+              <label className="flex items-start gap-2 rounded-lg border border-[var(--border-subtle)] p-3 text-xs text-[var(--text-muted)]">
+                <input type="checkbox" checked={availableToMembers} disabled={!providerConnectionId} onChange={e=>setAvailableToMembers(e.target.checked)} className="mt-0.5 shrink-0"/>
+                <span><strong className="text-[var(--text-primary)]">Available to members</strong><br/>Members can use this model profile for chat. They cannot manage its connection, credentials, or tools. Uncheck to stop sharing. {!providerConnectionId?'Select a named managed provider connection before sharing.':''}</span>
+              </label>
               {/* System Prompt */}
               <div>
                 <label className="block text-xs font-medium text-[var(--text-muted)] mb-1.5">

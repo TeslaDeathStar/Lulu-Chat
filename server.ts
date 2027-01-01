@@ -1,3 +1,5 @@
+import {getProviderRequest,providerAccessEnabled,redactManagedProviderSecrets} from './server/providerConnectionRegistry.ts';
+import {registerModelProviderRoutes} from './server/modelProviders.ts';
 import 'dotenv/config';
 import { registerCompanionRoutes } from './server/companion.ts';
 import express from 'express';
@@ -17,8 +19,8 @@ import {
 } from './server/auth.ts';
 import { builtinToolsManager, shutdownTrackedProcesses } from './server/builtinTools.ts';
 import { handleChatStream } from './server/chatStream.ts';
-import { getBoundProviderHeaders, safeFetch } from './server/egress.ts';
-import { extractUpstreamError, getAiClient, getLiveAiClient } from './server/geminiClient.ts';
+import { safeFetch } from './server/egress.ts';
+import { extractUpstreamError, getAiClient, getLiveAiClient,redactManagedProviderData,includeGeminiModel } from './server/geminiClient.ts';
 import { attachLiveProxy } from './server/liveProxy.ts';
 import { mcpBridge } from './server/mcpBridge.ts';
 import {isApprovedProviderOrigin} from './server/providerDestinations.ts';
@@ -86,6 +88,7 @@ async function startServer() {
   // --- Strict Authentication Gate for All Remaining /api/* Routes ---
   app.use('/api', requireAuthMiddleware);
   registerCompanionRoutes(app);
+  registerModelProviderRoutes(app);
 
   // Voice requests carry the exact signed-in account to reject stale tabs after account changes.
   app.use('/api',(req,res,next)=>{
@@ -214,6 +217,7 @@ async function startServer() {
 
   // --- Live Upstream Model Discovery ---
   app.get('/api/models', async (req, res) => {
+    res.set('Cache-Control','no-store');
     const profileId = typeof req.query.profileId === 'string' ? req.query.profileId.trim() : '';
     const actor=getRequestAuthSession(res)!;
     const profile = profileId ? store.getProfile(profileId,actor) : eligibleProfiles(store.listProfiles(actor),actor)[0];
@@ -224,8 +228,9 @@ async function startServer() {
     }
 
     if(!profileEligible(profile,actor)){res.status(403).json({error:GEMINI_ELIGIBILITY_ERROR});return;}
+    if(!providerAccessEnabled(profile,actor)){res.status(403).json({error:'Provider connection unavailable.'});return;}
     try {
-      if(profile.localServiceUrl&&!isApprovedProviderOrigin(profile.localServiceUrl)){res.status(403).json({error:'Provider destination is not approved by the server operator.'});return;}
+      if(!profile.providerConnectionId&&profile.localServiceUrl&&!isApprovedProviderOrigin(profile.localServiceUrl)){res.status(403).json({error:'Provider destination is not approved by the server operator.'});return;}
       if (profile.providerType === 'ollama') {
         const check = validateServiceUrl(profile.localServiceUrl);
         if (!check.valid || !check.normalized) {
@@ -236,22 +241,12 @@ async function startServer() {
           });
           return;
         }
-        const { response: upstream } = await safeFetch(
-          `${check.normalized}/api/tags`,
-          {
-            signal: AbortSignal.timeout(8000),
-          },
-          {
-            allowLoopback: true,
-            allowPrivate: true,
-            followRedirects: true,
-            maxRedirects: 5,
-            allowCrossOriginRedirect: false,
-          }
-        );
+        const endpoint=`${check.normalized}/api/tags`;
+        const request=getProviderRequest(profile,endpoint,actor);
+        const {response:upstream}=await safeFetch(endpoint,{headers:request.headers,signal:AbortSignal.timeout(8000)},request.policy);
         if (!upstream.ok) {
-          const text = await upstream.text().catch(() => '');
-          const clean = sanitizeUpstreamErrorText(text, upstream.status, upstream.statusText);
+          const text=request.managed?(await upstream.body?.cancel().catch(()=>{}),'Provider request failed.'):await upstream.text().catch(()=> '');
+          const clean=sanitizeUpstreamErrorText(redactManagedProviderSecrets(text),upstream.status,request.managed?undefined:upstream.statusText);
           res.status(upstream.status).json({
             error: `Ollama GET /api/tags failed — ${clean.message}`,
             rawExcerpt: clean.rawExcerpt,
@@ -279,7 +274,7 @@ async function startServer() {
             modifiedAt: m.modified_at,
           };
         });
-        res.json({ models, source: 'ollama', endpoint: `${check.normalized}/api/tags` });
+        res.json(redactManagedProviderData({ models, source: 'ollama', endpoint }));
         return;
       }
 
@@ -296,28 +291,11 @@ async function startServer() {
         const endpoint = check.normalized.endsWith('/v1')
           ? `${check.normalized}/models`
           : `${check.normalized}/v1/models`;
-        // Strict provider key binding: never leak OPENAI_API_KEY to arbitrary non-approved hosts
-        const headers: Record<string, string> = {
-          ...getBoundProviderHeaders('openai_compatible', endpoint),
-        };
-        const { response: upstream } = await safeFetch(
-          endpoint,
-          {
-            headers,
-            signal: AbortSignal.timeout(8000),
-          },
-          {
-            allowLoopback: true,
-            allowPrivate: true,
-            followRedirects: true,
-            maxRedirects: 5,
-            allowCrossOriginRedirect: false,
-            boundProvider: 'openai_compatible',
-          }
-        );
+        const request=getProviderRequest(profile,endpoint,actor);
+        const {response:upstream}=await safeFetch(endpoint,{headers:request.headers,signal:AbortSignal.timeout(8000)},request.policy);
         if (!upstream.ok) {
-          const text = await upstream.text().catch(() => '');
-          const clean = sanitizeUpstreamErrorText(text, upstream.status, upstream.statusText);
+          const text=request.managed?(await upstream.body?.cancel().catch(()=>{}),'Provider request failed.'):await upstream.text().catch(()=> '');
+          const clean=sanitizeUpstreamErrorText(redactManagedProviderSecrets(text),upstream.status,request.managed?undefined:upstream.statusText);
           res.status(upstream.status).json({
             error: `Upstream GET ${endpoint} failed — ${clean.message}`,
             rawExcerpt: clean.rawExcerpt,
@@ -335,15 +313,16 @@ async function startServer() {
             name: m.id!,
             details: m.owned_by ? `owner: ${m.owned_by}` : undefined,
           }));
-        res.json({ models, source: 'openai_compatible', endpoint });
+        res.json(redactManagedProviderData({ models, source: 'openai_compatible', endpoint }));
         return;
       }
 
       // Live Gemini API model listing
-      const client = profile.providerType === 'gemini_live' ? getLiveAiClient() : getAiClient();
+      const client = profile.providerType === 'gemini_live' ? getLiveAiClient(actor,profile) : getAiClient(actor,profile);
       const pager = await client.models.list({ config: { pageSize: 100 } });
       const models: UpstreamModelItem[] = [];
       for await (const m of pager) {
+        if(profile.providerConnectionId&&!includeGeminiModel(profile.providerType,m))continue;
         const rawName = m.name ?? '';
         const id = rawName.replace(/^models\//, '');
         if (!id) continue;
@@ -354,7 +333,7 @@ async function startServer() {
         });
         if (models.length >= 120) break;
       }
-      res.json({ models, source: profile.providerType });
+      res.json(redactManagedProviderData({ models, source: profile.providerType }));
     } catch (err) {
       const parsed = extractUpstreamError(err);
       res.status(parsed.status && parsed.status >= 400 && parsed.status < 600 ? parsed.status : 502).json({
@@ -399,10 +378,15 @@ async function startServer() {
   });
 
   // --- Live Gemini Voices Discovery ---
-  app.get('/api/voices', async (_req, res) => {
+  app.get('/api/voices', async (req, res) => {
+    res.set('Cache-Control','no-store');
     if(!isGeminiEligible(getRequestAuthSession(res))){res.status(403).json({error:GEMINI_ELIGIBILITY_ERROR});return;}
     try {
-      const liveAi = getLiveAiClient();
+      const actor=getRequestAuthSession(res);
+      const requestedId=req.query.profileId;
+      const profile=requestedId===undefined?{providerType:'gemini_live' as const,localServiceUrl:''}:typeof requestedId==='string'&&requestedId&&actor?store.getProfile(requestedId,actor):undefined;
+      if(!profile||profile.providerType!=='gemini_live'||!providerAccessEnabled(profile,actor)){res.status(403).json({error:'Selected Gemini Live profile unavailable.'});return;}
+      const liveAi = getLiveAiClient(actor,profile);
       const voicesApi = (liveAi as unknown as {
         voices?: {
           list: (opts: Record<string, unknown>) => Promise<{
@@ -434,7 +418,7 @@ async function startServer() {
           languageCode: v.language_code,
           description: v.description,
         }));
-      res.json({ voices });
+      res.json(redactManagedProviderData({ voices }));
     } catch (err) {
       const parsed = extractUpstreamError(err);
       res.status(parsed.status && parsed.status >= 400 && parsed.status < 600 ? parsed.status : 502).json({

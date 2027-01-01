@@ -1,3 +1,4 @@
+import {providerAccessEnabled,providerConnectionRevision,redactManagedProviderSecrets} from './providerConnectionRegistry.ts';
 import {eligibleProfiles,profileEligible,GEMINI_ELIGIBILITY_ERROR} from './providerEligibility.ts';
 import {isApprovedProviderOrigin} from './providerDestinations.ts';
 import {terminalWorkflowInstruction} from './terminalWorkflow.ts';
@@ -7,7 +8,6 @@ import {
   Modality,
   type FunctionDeclaration,
   type LiveServerMessage,
-  type Session,
   type Type,
 } from '@google/genai';
 import WebSocket, { WebSocketServer } from 'ws';
@@ -19,7 +19,7 @@ import {prepareBuiltinArguments,builtinArgumentError,describeVerifiedNetworkResu
 import {RECOVERY_FOLLOWUP,ToolWorkRecovery,mayAttemptAlternative,recoveryMessage} from './toolRecovery.ts';
 import {ToolOutcomeGuard,formatOutcome,type ToolState} from './toolOutcomeGuard.ts';
 import { createPinnedLookup, validateEgressUrl } from './egress.ts';
-import { extractUpstreamError, getLiveAiClient } from './geminiClient.ts';
+import { extractUpstreamError, getLiveAiClient,redactManagedProviderData,redactProviderFrameSequence,type LiveSession } from './geminiClient.ts';
 import { mcpBridge } from './mcpBridge.ts';
 import { sanitizeUpstreamErrorText } from './sanitize.ts';
 import {
@@ -34,7 +34,7 @@ import { store, validateServiceUrl } from './store.ts';
 
 function sendJson(ws: WebSocket, payload: Record<string, unknown>): void {
   if (ws.readyState === WebSocket.OPEN) {
-    ws.send(JSON.stringify(payload));
+    ws.send(JSON.stringify(payload.type==='audio'?payload:redactManagedProviderData(payload)));
   }
 }
 
@@ -273,8 +273,10 @@ export function attachLiveProxy(server: HttpServer,livePath='/ws/live',connectCl
 
     if(!profileEligible(profile,ownerSession)){sendJson(clientWs,{type:'error',status:403,code:'PROVIDER_NOT_ELIGIBLE',message:GEMINI_ELIGIBILITY_ERROR});clientWs.close(1008,'Provider not eligible');return;}
 
+    if(!providerAccessEnabled(profile,ownerSession)){sendJson(clientWs,{type:'error',status:403,code:'PROVIDER_UNAVAILABLE',message:'Provider connection unavailable.'});clientWs.close(1008,'Provider unavailable');return;}
+
     // If localServiceUrl is configured on this profile, attempt real live bridge proxy and surface exact upstream failure
-    if (profile.localServiceUrl && profile.localServiceUrl.trim()) {
+    if (!profile.providerConnectionId && profile.localServiceUrl && profile.localServiceUrl.trim()) {
       if(!isApprovedProviderOrigin(profile.localServiceUrl)){sendJson(clientWs,{type:'error',status:403,code:'EGRESS_BLOCKED',message:'Provider destination is not approved by the server operator.'});clientWs.close(1008,'Egress blocked');return;}
       await bridgeLocalLiveUrl(clientWs, profile.localServiceUrl.trim());
       return;
@@ -292,7 +294,11 @@ export function attachLiveProxy(server: HttpServer,livePath='/ws/live',connectCl
     }
 
     const abortController = new AbortController();
-    let liveSession: Session | null = null;
+    const profileIdentity=JSON.stringify(profile);
+    const connectionRevision=providerConnectionRevision(profile,ownerSession);
+    const connectionTimer=setInterval(()=>{const current=ownerSession?store.getProfile(profile.id,ownerSession):undefined;if(!current||JSON.stringify(current)!==profileIdentity||!providerAccessEnabled(current,ownerSession)||providerConnectionRevision(current,ownerSession)!==connectionRevision)clientWs.close(1008,'Provider configuration changed; reconnect Live.');},1000);
+    clientWs.once('close',()=>clearInterval(connectionTimer));
+    let liveSession: LiveSession | null = null;
 
     clientWs.on('close', () => {
       abortController.abort();
@@ -307,7 +313,7 @@ export function attachLiveProxy(server: HttpServer,livePath='/ws/live',connectCl
     });
 
     try {
-      const liveAi = connectClient();
+      const liveAi = connectClient(ownerSession,profile);
       if(ownerSession?.role==='admin')await mcpBridge.syncConfigs(store.listMcpServers());
     const mcpTools = ownerSession?.role==='admin'?[...builtinToolsManager.getTools(), ...mcpBridge.getConnectedTools()]:[];
 
@@ -351,16 +357,18 @@ export function attachLiveProxy(server: HttpServer,livePath='/ws/live',connectCl
           catch{recovery.halt();turnCompletePending=true;}
         }
         const final=turnGuard.finish();
-        for(const frame of final.frames)sendJson(clientWs,frame);
+        const frames=profile.providerConnectionId?redactProviderFrameSequence(final.frames,f=>typeof f.text==='string'?String(f.type):undefined,f=>typeof f.text==='string'?f.text:undefined,(f,text)=>({...f,text})):final.frames;
+        for(const frame of frames)sendJson(clientWs,frame);
         const remaining=final.notices.filter((_,i)=>i>=final.outcomes.length||!announced.has(final.outcomes[i].callId));
         if(remaining.length)sendJson(clientWs,{type:'output_transcript',text:remaining.join('\n')});
         announced.clear();
         sendJson(clientWs,{type:'turn_complete'});
         turnGuard=new ToolOutcomeGuard<Record<string,unknown>>();recovery=new ToolWorkRecovery();turnCompletePending=false;actionBlocked=false;
       };
-      const output=(frame:Record<string,unknown>)=>{if(mcpTools.length>0)turnGuard.buffer(frame);else sendJson(clientWs,frame);};
+      const output=(frame:Record<string,unknown>)=>{if(mcpTools.length>0||(profile.providerConnectionId&&typeof frame.text==='string'))turnGuard.buffer(frame);else sendJson(clientWs,frame);};
       const session = await liveAi.live.connect({
         model,
+        signal:abortController.signal,
         config: {
           responseModalities: [Modality.AUDIO],
           speechConfig: {
@@ -388,10 +396,8 @@ export function attachLiveProxy(server: HttpServer,livePath='/ws/live',connectCl
           onmessage: (message: LiveServerMessage) => {
             const sc = message.serverContent;
             if (sc?.inputTranscription?.text) {
-              sendJson(clientWs, {
-                type: 'input_transcript',
-                text: sc.inputTranscription.text,
-              });
+              const inputFrame={type:'input_transcript',text:sc.inputTranscription.text};
+              if(profile.providerConnectionId)turnGuard.buffer(inputFrame);else sendJson(clientWs,inputFrame);
             }
             if (sc?.outputTranscription?.text) {
               output({
@@ -422,6 +428,7 @@ export function attachLiveProxy(server: HttpServer,livePath='/ws/live',connectCl
             }
 
             const fnCalls = message.toolCall?.functionCalls ?? [];
+            if(redactManagedProviderSecrets(JSON.stringify(fnCalls))!==JSON.stringify(fnCalls)){sendJson(clientWs,{type:'error',message:'Provider credential output blocked.'});clientWs.close(1008,'Credential output blocked');return;}
             if (fnCalls.length > 0 && liveSession) {
               const guard=turnGuard;
               const batch=fnCalls.map(call=>({call,callId:call.id||crypto.randomUUID()}));

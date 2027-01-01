@@ -45,7 +45,7 @@ function summarizeNonJsonBody(status: number, statusText: string, text: string):
   return `${prefix}: ${trimmed.slice(0, 300)}`;
 }
 
-async function apiFetch(input: RequestInfo | URL, init: RequestInit = {}): Promise<Response> {
+export async function apiFetch(input: RequestInfo | URL, init: RequestInit = {}): Promise<Response> {
   const headers = new Headers(init.headers);
   headers.set('X-Requested-With', 'LuluChat');
   return fetch(input, {
@@ -278,8 +278,8 @@ export async function fetchUpstreamModels(profileId: string): Promise<{
   }>(res);
 }
 
-export async function fetchVoices(): Promise<VoiceItem[]> {
-  const res = await apiFetch('/api/voices');
+export async function fetchVoices(profileId?:string): Promise<VoiceItem[]> {
+  const res = await apiFetch('/api/voices'+(profileId?'?profileId='+encodeURIComponent(profileId):''));
   const data = await parseJsonOrThrow<{ voices: VoiceItem[] }>(res);
   return data.voices;
 }

@@ -1,6 +1,12 @@
-# Lulu Chat 0.1.0-beta.6 — verified portrait preferences source beta
+# Lulu Chat 0.1.0-beta.7 — named provider connections source beta
 
 This is a source-only beta. Original application code and software documentation are licensed under MIT, copyright Frank Lee. Artwork and third-party material have separate terms (ARTWORK.md and THIRD_PARTY_NOTICES.md). No binary installer, hosted service, or external-provider certification is included.
+
+## Beta.7 administrator provider setup
+
+- Named Gemini API, Gemini Live, official OpenAI, Ollama and OpenAI-compatible gateway connections use exact identity and origin with no automatic account fallback. Administrators can share an individual managed model profile with ordinary members. Native Gemini remains disabled unless the existing eligible-deployment policy explicitly permits it.
+- Server-side encrypted API credentials are connection-bound; no plaintext returned to browsers or included in release files. New endpoint approval is exact, DNS targets are pinned, redirects and prohibited addresses denied. Metadata tests list models only (no inference). Existing server-managed legacy credentials remain available to administrators; members only get explicitly shared managed profiles.
+- TypeScript, production Vite build, 13/13 tool persistence and 7/7 store ownership regression passed. Security suite 5/6; strict worker isolation test cannot run in this cloud environment and remains a release limitation. Real authenticated isolated API tests cover named credential storage, role/ownership, account cap, exact origin, sharing, revoked keys and restart, and actual legacy loopback Ollama metadata protocol. Browser component and actual SettingsView with synthetic route fixtures checked desktop and mobile. No paid or external provider calls; the isolated cloud lacks a permitted non-loopback LAN interface, so actual managed LAN transport is not certified. No private Dev assets, credentials, or settings are published.
 
 ## Beta.6 professional default and per-account portrait preference
 

@@ -1,3 +1,4 @@
+import {getProviderRequest,providerAccessEnabled,providerConnectionRevision,redactManagedProviderSecrets} from './providerConnectionRegistry.ts';
 import {eligibleProfiles,profileEligible,GEMINI_ELIGIBILITY_ERROR} from './providerEligibility.ts';
 import {isApprovedProviderOrigin} from './providerDestinations.ts';
 import {authManager} from './auth.ts';
@@ -18,8 +19,8 @@ import { builtinToolsManager, preflightBuiltinTool } from './builtinTools.ts';
 import {prepareBuiltinArguments,builtinArgumentError,describeVerifiedNetworkResult} from './toolArguments.ts';
 import {MAX_TOOL_ROUNDS,RECOVERY_FOLLOWUP,ToolWorkRecovery,mayAttemptAlternative,recoveryMessage} from './toolRecovery.ts';
 import {ToolOutcomeGuard} from './toolOutcomeGuard.ts';
-import { getBoundProviderHeaders, safeFetch } from './egress.ts';
-import { extractUpstreamError, getAiClient } from './geminiClient.ts';
+import { safeFetch } from './egress.ts';
+import { extractUpstreamError, getAiClient,redactManagedProviderData,redactProviderFrameSequence } from './geminiClient.ts';
 import { mcpBridge } from './mcpBridge.ts';
 import { sanitizeFilename, sanitizeUpstreamErrorText } from './sanitize.ts';
 import {
@@ -48,7 +49,7 @@ interface StreamRequestBody {
 function sendSse(res: Response, event: string, data: unknown): void {
   if (res.writableEnded || res.destroyed) return;
   res.write(`event: ${event}\n`);
-  res.write(`data: ${JSON.stringify(data)}\n\n`);
+  res.write(`data: ${JSON.stringify(redactManagedProviderData(data))}\n\n`);
 }
 
 function sanitizeJsonSchema(schema: Record<string, unknown> | undefined): Record<string, unknown> {
@@ -90,7 +91,7 @@ function attachmentToTextFallback(att: ChatAttachment): string {
 }
 
 type TextFrame={event:'token'|'thought';text:string};
-function finishTextGuard(res:Response,guard:ToolOutcomeGuard<TextFrame>):void{const final=guard.finish();for(const frame of final.frames)sendSse(res,frame.event,{text:frame.text});if(final.notices.length)sendSse(res,'token',{text:final.notices.join('\n')});}
+function finishTextGuard(res:Response,guard:ToolOutcomeGuard<TextFrame>,managed:boolean):void{const final=guard.finish();for(const frame of managed?redactProviderFrameSequence(final.frames,f=>f.event,f=>f.text,(f,text)=>({...f,text})):final.frames)sendSse(res,frame.event,{text:frame.text});if(final.notices.length)sendSse(res,'token',{text:final.notices.join('\n')});}
 
 async function runToolWithShield(opts: {
   res: Response;
@@ -410,7 +411,8 @@ async function streamGeminiApi(opts: {
   signal: AbortSignal;
 }): Promise<void> {
   const { res, profile, messages, webSearch, shieldTier, mcpTools, owner, signal } = opts;
-  const ai = opts.connectClient();
+  const ai = opts.connectClient(owner,profile);
+  const revision=providerConnectionRevision(profile,owner);
   const model = profile.model.trim() || 'gemini-helium';
 
   let allowWebSearch = webSearch;
@@ -516,6 +518,7 @@ async function streamGeminiApi(opts: {
 
   for (let turn = 0; turn < MAX_TURNS; turn++) {
     if (signal.aborted) return;
+    if(profile.providerConnectionId&&(!revision||providerConnectionRevision(profile,owner)!==revision))throw Error('Provider connection changed. Start a new request.');
 
     const payload: Record<string, unknown> = {
       model,
@@ -531,7 +534,7 @@ async function streamGeminiApi(opts: {
     }
 
     const stream = (await ai.interactions.create(
-      payload as Parameters<typeof ai.interactions.create>[0]
+      payload as Parameters<typeof ai.interactions.create>[0],signal
     )) as unknown as AsyncIterable<Record<string, unknown>>;
 
     let completedInteraction: Record<string, unknown> | null = null;
@@ -539,6 +542,7 @@ async function streamGeminiApi(opts: {
 
     for await (const event of stream) {
       if (signal.aborted) break;
+      if(profile.providerConnectionId&&providerConnectionRevision(profile,owner)!==revision)throw Error('Provider connection changed. Start a new request.');
 
       const eventType = String(event.event_type ?? '');
       if (eventType === 'step.delta') {
@@ -604,12 +608,13 @@ async function streamGeminiApi(opts: {
     }
 
     const functionCalls = steps.filter((s) => s.type === 'function_call');
+    if(redactManagedProviderSecrets(JSON.stringify(functionCalls))!==JSON.stringify(functionCalls))throw Error('Provider returned a credential-containing tool call. Execution was blocked.');
     if (functionCalls.length === 0) {
       if(turn+1<MAX_TURNS&&recovery.shouldRequestAlternative()){
         inputSteps.push(...steps,{type:'user_input',content:[{type:'text',text:RECOVERY_FOLLOWUP}]});
         continue;
       }
-      finishTextGuard(res,guard);
+      finishTextGuard(res,guard,!!profile.providerConnectionId);
       sendSse(res, 'done', {
         finishReason: 'stop',
         interactionId: typeof completedInteraction?.id === 'string' ? completedInteraction.id : undefined,
@@ -642,7 +647,7 @@ async function streamGeminiApi(opts: {
         recovery,
       });
       if(signal.aborted)return;
-      if(!outcome.ok&&!outcome.recoverable){finishTextGuard(res,guard);sendSse(res,'done',{finishReason:'tool_not_completed'});return;}
+      if(!outcome.ok&&!outcome.recoverable){finishTextGuard(res,guard,!!profile.providerConnectionId);sendSse(res,'done',{finishReason:'tool_not_completed'});return;}
 
       inputSteps.push({
         type: 'function_result',
@@ -657,7 +662,7 @@ async function streamGeminiApi(opts: {
     }
   }
 
-  finishTextGuard(res,guard);
+  finishTextGuard(res,guard,!!profile.providerConnectionId);
   sendSse(res, 'done', { finishReason: 'max_tool_turns' });
 }
 
@@ -671,6 +676,7 @@ async function streamOllama(opts: {
   signal: AbortSignal;
 }): Promise<void> {
   const { res, profile, messages, shieldTier, mcpTools, owner, signal } = opts;
+  const revision=providerConnectionRevision(profile,owner);
   const urlCheck = validateServiceUrl(profile.localServiceUrl);
   if (!urlCheck.valid || !urlCheck.normalized) {
     const err = new Error(
@@ -724,6 +730,7 @@ async function streamOllama(opts: {
   const recovery=new ToolWorkRecovery();
   for (let turn = 0; turn < MAX_TURNS; turn++) {
     if (signal.aborted) return;
+    if(profile.providerConnectionId&&(!revision||providerConnectionRevision(profile,owner)!==revision))throw Error('Provider connection changed. Start a new request.');
 
     const body: Record<string, unknown> = {
       model,
@@ -732,26 +739,13 @@ async function streamOllama(opts: {
     };
     if (tools.length > 0) body.tools = tools;
 
-    const { response: upstream } = await safeFetch(
-      `${urlCheck.normalized}/api/chat`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-        signal,
-      },
-      {
-        allowLoopback: true,
-        allowPrivate: true,
-        followRedirects: true,
-        maxRedirects: 5,
-        allowCrossOriginRedirect: false,
-      }
-    );
+    const endpoint=`${urlCheck.normalized}/api/chat`;
+    const request=getProviderRequest(profile,endpoint,owner);
+    const {response:upstream}=await safeFetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',...request.headers},body:JSON.stringify(body),signal},request.policy);
 
     if (!upstream.ok) {
-      const errText = await upstream.text().catch(() => '');
-      const clean = sanitizeUpstreamErrorText(errText, upstream.status, upstream.statusText);
+      const errText=request.managed?(await upstream.body?.cancel().catch(()=>{}),'Provider request failed.'):await upstream.text().catch(()=> '');
+      const clean=sanitizeUpstreamErrorText(redactManagedProviderSecrets(errText),upstream.status,request.managed?undefined:upstream.statusText);
       const err = new Error(`Ollama ${clean.message}`) as Error & {
         status?: number;
         rawExcerpt?: string;
@@ -779,6 +773,7 @@ async function streamOllama(opts: {
         await reader.cancel().catch(() => {});
         return;
       }
+      if(profile.providerConnectionId&&providerConnectionRevision(profile,owner)!==revision){await reader.cancel().catch(()=>{});throw Error('Provider connection changed. Start a new request.');}
       const { value, done } = await reader.read();
       if (done) break;
       buffer += decoder.decode(value, { stream: true });
@@ -826,13 +821,14 @@ async function streamOllama(opts: {
       }
     }
 
+    if(redactManagedProviderSecrets(JSON.stringify(collectedToolCalls))!==JSON.stringify(collectedToolCalls))throw Error('Provider returned a credential-containing tool call. Execution was blocked.');
     if (collectedToolCalls.length === 0) {
       if(turn+1<MAX_TURNS&&recovery.shouldRequestAlternative()){
         if(assistantText)ollamaMessages.push({role:'assistant',content:assistantText});
         ollamaMessages.push({role:'user',content:RECOVERY_FOLLOWUP});
         continue;
       }
-      finishTextGuard(res,guard);
+      finishTextGuard(res,guard,!!profile.providerConnectionId);
       sendSse(res, 'done', { finishReason: 'stop' });
       return;
     }
@@ -869,7 +865,7 @@ async function streamOllama(opts: {
         recovery,
       });
       if(signal.aborted)return;
-      if(!outcome.ok&&!outcome.recoverable){finishTextGuard(res,guard);sendSse(res,'done',{finishReason:'tool_not_completed'});return;}
+      if(!outcome.ok&&!outcome.recoverable){finishTextGuard(res,guard,!!profile.providerConnectionId);sendSse(res,'done',{finishReason:'tool_not_completed'});return;}
 
       ollamaMessages.push({
         role: 'tool',
@@ -882,7 +878,7 @@ async function streamOllama(opts: {
     }
   }
 
-  finishTextGuard(res,guard);
+  finishTextGuard(res,guard,!!profile.providerConnectionId);
   sendSse(res, 'done', { finishReason: 'max_tool_turns' });
 }
 
@@ -896,6 +892,7 @@ async function streamOpenAiCompatible(opts: {
   signal: AbortSignal;
 }): Promise<void> {
   const { res, profile, messages, shieldTier, mcpTools, owner, signal } = opts;
+  const revision=providerConnectionRevision(profile,owner);
   const urlCheck = validateServiceUrl(profile.localServiceUrl);
   if (!urlCheck.valid || !urlCheck.normalized) {
     const err = new Error(
@@ -954,17 +951,12 @@ async function streamOpenAiCompatible(opts: {
     },
   }));
 
-  // Strict provider key binding: OPENAI_API_KEY is ONLY attached when endpoint matches an approved bound origin
-  const headers: Record<string, string> = {
-    'Content-Type': 'application/json',
-    ...getBoundProviderHeaders('openai_compatible', endpoint),
-  };
-
   const MAX_TURNS = MAX_TOOL_ROUNDS;
   const guard=new ToolOutcomeGuard<TextFrame>();
   const recovery=new ToolWorkRecovery();
   for (let turn = 0; turn < MAX_TURNS; turn++) {
     if (signal.aborted) return;
+    if(profile.providerConnectionId&&(!revision||providerConnectionRevision(profile,owner)!==revision))throw Error('Provider connection changed. Start a new request.');
 
     const body: Record<string, unknown> = {
       model,
@@ -973,27 +965,12 @@ async function streamOpenAiCompatible(opts: {
     };
     if (tools.length > 0) body.tools = tools;
 
-    const { response: upstream } = await safeFetch(
-      endpoint,
-      {
-        method: 'POST',
-        headers,
-        body: JSON.stringify(body),
-        signal,
-      },
-      {
-        allowLoopback: true,
-        allowPrivate: true,
-        followRedirects: true,
-        maxRedirects: 5,
-        allowCrossOriginRedirect: false,
-        boundProvider: 'openai_compatible',
-      }
-    );
+    const request=getProviderRequest(profile,endpoint,owner);
+    const {response:upstream}=await safeFetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',...request.headers},body:JSON.stringify(body),signal},request.policy);
 
     if (!upstream.ok) {
-      const errText = await upstream.text().catch(() => '');
-      const clean = sanitizeUpstreamErrorText(errText, upstream.status, upstream.statusText);
+      const errText=request.managed?(await upstream.body?.cancel().catch(()=>{}),'Provider request failed.'):await upstream.text().catch(()=> '');
+      const clean=sanitizeUpstreamErrorText(redactManagedProviderSecrets(errText),upstream.status,request.managed?undefined:upstream.statusText);
       const err = new Error(`Upstream ${clean.message}`) as Error & {
         status?: number;
         rawExcerpt?: string;
@@ -1021,6 +998,7 @@ async function streamOpenAiCompatible(opts: {
         await reader.cancel().catch(() => {});
         return;
       }
+      if(profile.providerConnectionId&&providerConnectionRevision(profile,owner)!==revision){await reader.cancel().catch(()=>{});throw Error('Provider connection changed. Start a new request.');}
       const { value, done } = await reader.read();
       if (done) break;
       buffer += decoder.decode(value, { stream: true });
@@ -1072,13 +1050,14 @@ async function streamOpenAiCompatible(opts: {
     }
 
     const calls = Array.from(toolCallAccum.values()).filter((c) => c.name);
+    if(redactManagedProviderSecrets(JSON.stringify(calls))!==JSON.stringify(calls))throw Error('Provider returned a credential-containing tool call. Execution was blocked.');
     if (calls.length === 0) {
       if(turn+1<MAX_TURNS&&recovery.shouldRequestAlternative()){
         if(assistantText)oaiMessages.push({role:'assistant',content:assistantText});
         oaiMessages.push({role:'user',content:RECOVERY_FOLLOWUP});
         continue;
       }
-      finishTextGuard(res,guard);
+      finishTextGuard(res,guard,!!profile.providerConnectionId);
       sendSse(res, 'done', { finishReason: 'stop' });
       return;
     }
@@ -1114,7 +1093,7 @@ async function streamOpenAiCompatible(opts: {
         recovery,
       });
       if(signal.aborted)return;
-      if(!outcome.ok&&!outcome.recoverable){finishTextGuard(res,guard);sendSse(res,'done',{finishReason:'tool_not_completed'});return;}
+      if(!outcome.ok&&!outcome.recoverable){finishTextGuard(res,guard,!!profile.providerConnectionId);sendSse(res,'done',{finishReason:'tool_not_completed'});return;}
 
       oaiMessages.push({
         role: 'tool',
@@ -1128,7 +1107,7 @@ async function streamOpenAiCompatible(opts: {
     }
   }
 
-  finishTextGuard(res,guard);
+  finishTextGuard(res,guard,!!profile.providerConnectionId);
   sendSse(res, 'done', { finishReason: 'max_tool_turns' });
 }
 
@@ -1144,7 +1123,8 @@ export async function handleChatStream(req: Request, res: Response,connectGemini
   }
 
   if(!profileEligible(profile,owner)){res.status(403).json({error:GEMINI_ELIGIBILITY_ERROR});return;}
-  if(profile.localServiceUrl&&!isApprovedProviderOrigin(profile.localServiceUrl)){res.status(403).json({error:'Provider destination is not approved by the server operator.'});return;}
+  if(!providerAccessEnabled(profile,owner)){res.status(403).json({error:'Provider connection unavailable.'});return;}
+  if(!profile.providerConnectionId&&profile.localServiceUrl&&!isApprovedProviderOrigin(profile.localServiceUrl)){res.status(403).json({error:'Provider destination is not approved by the server operator.'});return;}
   const messages = Array.isArray(body.messages) ? body.messages : [];
   if (messages.length === 0) {
     res.status(400).json({ error: 'At least one message is required.' });
