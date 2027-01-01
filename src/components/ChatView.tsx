@@ -222,7 +222,7 @@ export function ChatView({
                 aria-hidden="true"
                 className="lulu-empty-portrait-halo"
               />
-              {showLivePortrait?<LuluEmblem size="lg" className="relative lulu-live-portrait" />:appearance.welcome==='standing'?<LuluWelcomePortrait />:<LuluEmblem size="lg" className="relative lulu-welcome-face" />}
+              {showLivePortrait?<LuluEmblem size="lg" livePortrait className="relative lulu-live-portrait" />:appearance.welcome==='standing'?<LuluWelcomePortrait />:<LuluEmblem size="lg" className="relative lulu-welcome-face" />}
             </div>
 
             <h1 className="text-[28px] font-semibold tracking-tight text-[var(--text-primary)]">
@@ -237,7 +237,7 @@ export function ChatView({
       ) : (
         /* Active conversation thread + bottom composer */
         <>
-          {showLivePortrait&&!supportLive&&<div className="lulu-live-portrait-strip flex shrink-0 justify-center py-2" aria-label="Lulu Live portrait"><LuluEmblem size="lg" className="lulu-live-portrait"/></div>}
+          {showLivePortrait&&!supportLive&&<div className="lulu-live-portrait-strip flex shrink-0 justify-center py-2" aria-label="Lulu Live portrait"><LuluEmblem size="lg" livePortrait className="lulu-live-portrait"/></div>}
           <div className={supportLive?'lulu-support-scene':'contents'} data-corner={supportLive?appearance.corner:undefined}>
             {supportLive&&<img src="/lulu-support-desk.png" alt="Lulu seated at the support desk" className="lulu-support-art" referrerPolicy="no-referrer"/>}
             <section className={supportLive?'lulu-support-hud':'contents'} aria-label={supportLive?'Live transcript':undefined} style={supportLive?{backgroundColor:'rgba('+HUD_TINTS[appearance.tint]+','+appearance.opacity/100+')',color:appearance.textColor,fontSize:appearance.fontSize}:undefined}>

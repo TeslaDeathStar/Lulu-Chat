@@ -1,13 +1,13 @@
-<p align="center"><img src="public/lulu-face.png" alt="Lulu Chat portrait" width="112"></p>
+<p align="center"><img src="public/lulu-logo.png" alt="Lulu Chat portrait" width="112"></p>
 <h1 align="center">Lulu Chat</h1>
 <p align="center"><strong>Your self-hosted AI chat workspace.</strong></p>
-<p align="center"><a href="LICENSE">MIT-licensed source</a> · v0.1.0-beta.4 · <a href="#isolated-local-installation">Installation</a></p>
+<p align="center"><a href="LICENSE">MIT-licensed source</a> · v0.1.0-beta.5 · <a href="#isolated-local-installation">Installation</a></p>
 
 Free, open-source self-hosted AI chat workspace by Frank Lee. This is a source-only beta. Original software is MIT-licensed; separately licensed dependencies and original Lulu artwork have separate terms. The application connects to administrator-configured model providers. It does not include a model subscription, compute service, OAuth credentials, or a public relay.
 
 ## Screenshots
 
-Actual captures of the v0.1.0-beta.4 build from isolated demo accounts; no personal images or account data. 
+Actual desktop/mobile welcome captures from the v0.1.0-beta.5 build and retained beta.4 feature captures, all from isolated demo accounts. Only the official app logo changed in beta.5; the existing optional standing and Live artwork remains unchanged. No personal images or account data.
 
 ### Workspace
 
