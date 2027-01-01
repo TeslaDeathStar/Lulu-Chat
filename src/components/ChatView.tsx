@@ -1,4 +1,4 @@
-import {CompanionDisplay} from './CompanionArtwork';
+import {CompanionDisplay,useCompanionGallery} from './CompanionArtwork';
 import {PRODUCT_NAME} from '../lib/rolePresentation';
 import {CapabilityLabel} from './CapabilityLabel';
 import { useEffect, useRef, useState } from 'react';
@@ -154,6 +154,9 @@ export function ChatView({
   const showEmpty = messages.length === 0;
   const showLivePortrait=localVoiceActive||liveState==='connecting'||liveState==='connected';
   const supportLive=showLivePortrait&&appearance.live==='desk';
+  const {gallery}=useCompanionGallery(companionOwnerId);
+  const portraitAsset=gallery?.assets.find(x=>x.id===gallery.portraitId&&!x.archivedAt);
+  const customPortrait=gallery&&portraitAsset?{owner:gallery.ownerId,asset:portraitAsset}:undefined;
 
   return (
     <div className="relative flex h-full flex-col overflow-hidden bg-[var(--bg-canvas)]">
@@ -193,16 +196,13 @@ export function ChatView({
             ) : liveState === 'connecting' ? (
               <div className="flex items-center gap-2 text-[var(--accent-text)]">
                 <Radio className="h-3.5 w-3.5 animate-pulse" />
-                <span>Connecting to WS /ws/live...</span>
+                <span>Connecting to Lulu Live…</span>
               </div>
             ) : (
               <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-300">
                 <span className="h-2 w-2 rounded-full bg-emerald-500 dark:bg-emerald-400 shrink-0" />
                 <span>
-                  Live session connected
-                  {liveMeta?.model ? ` · ${liveMeta.model}` : ''}
-                  {liveMeta?.voiceName ? ` · Voice: ${liveMeta.voiceName}` : ''}
-                  {liveMeta?.endpoint ? ` · ${liveMeta.endpoint}` : ''}
+                  Lulu Live connected
                 </span>
               </div>
             )}
@@ -222,7 +222,7 @@ export function ChatView({
                 aria-hidden="true"
                 className="lulu-empty-portrait-halo"
               />
-              {showLivePortrait?<LuluEmblem size="lg" livePortrait className="relative lulu-live-portrait" />:appearance.welcome==='standing'?<LuluWelcomePortrait />:<LuluEmblem size="lg" className="relative lulu-welcome-face" />}
+              {showLivePortrait?<LuluEmblem size="lg" livePortrait customPortrait={customPortrait} className="relative lulu-live-portrait" />:appearance.welcome==='standing'&&!customPortrait?<LuluWelcomePortrait />:<LuluEmblem size="lg" customPortrait={customPortrait} className="relative lulu-welcome-face" />}
             </div>
 
             <h1 className="text-[28px] font-semibold tracking-tight text-[var(--text-primary)]">
@@ -237,7 +237,7 @@ export function ChatView({
       ) : (
         /* Active conversation thread + bottom composer */
         <>
-          {showLivePortrait&&!supportLive&&<div className="lulu-live-portrait-strip flex shrink-0 justify-center py-2" aria-label="Lulu Live portrait"><LuluEmblem size="lg" livePortrait className="lulu-live-portrait"/></div>}
+          {showLivePortrait&&!supportLive&&<div className="lulu-live-portrait-strip flex shrink-0 justify-center py-2" aria-label="Lulu Live portrait"><LuluEmblem size="lg" livePortrait customPortrait={customPortrait} className="lulu-live-portrait"/></div>}
           <div className={supportLive?'lulu-support-scene':'contents'} data-corner={supportLive?appearance.corner:undefined}>
             {supportLive&&<img src="/lulu-support-desk.png" alt="Lulu seated at the support desk" className="lulu-support-art" referrerPolicy="no-referrer"/>}
             <section className={supportLive?'lulu-support-hud':'contents'} aria-label={supportLive?'Live transcript':undefined} style={supportLive?{backgroundColor:'rgba('+HUD_TINTS[appearance.tint]+','+appearance.opacity/100+')',color:appearance.textColor,fontSize:appearance.fontSize}:undefined}>

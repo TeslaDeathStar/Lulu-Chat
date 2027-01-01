@@ -1,8 +1,15 @@
-# Lulu Chat 0.1.0-beta.5 — verified logo-only source beta
+# Lulu Chat 0.1.0-beta.6 — verified portrait preferences source beta
 
 This is a source-only beta. Original application code and software documentation are licensed under MIT, copyright Frank Lee. Artwork and third-party material have separate terms (ARTWORK.md and THIRD_PARTY_NOTICES.md). No binary installer, hosted service, or external-provider certification is included.
 
-## Beta.5 official logo correction
+## Beta.6 professional default and per-account portrait preference
+
+- Default welcome and Classic Live use the exact professional branding PNG SHA256 `f554368111b84dbac4678e217717ec8c59d4964075f0ce8bd11eb5d6e5fd61b6`. Settings → Appearance → Companion supports independently selecting an imported, validated artwork as a personal portrait or restoring the default. Existing companion selection and explicit Support Desk and optional standing settings remain available. Archiving the selected portrait clears it; unavailable artwork falls back to the professional portrait. The connected/connecting status no longer displays provider model, voice, endpoint or WebSocket path; model configuration remains intact.
+- Real authenticated production-mode HTTP tests passed PNG/JPEG/WebP validation, metadata stripping, quota/input/rights/CSRF checks, cross-account denial, portrait selection and reset, archive/restore, restart persistence and logout. Real Chromium with the built app passed member Settings import/selection, central portrait and separate companion rendering, refresh persistence and second-account isolation.
+- Isolated Chromium component-browser QA at 1440×900 and 390×844 passed 16 states: exact default portrait, normal Live status without raw identifiers, active conversation, custom portrait in welcome and Classic Live, fallback on unavailable custom artwork. This is local fixture testing; no external provider, physical microphone or animated lip-sync was tested or added.
+- TypeScript and Vite build passed; dependency lock unchanged. No private alternate artwork, developer options, or credentials are included.
+
+## Beta.5 official logo correction (historical)
 
 - Exact owner-approved professional Lulu portrait PNG is the official app logo: `public/lulu-logo.png`, 2048×2048, 4,681,028 bytes, SHA256 `f554368111b84dbac4678e217717ec8c59d4964075f0ce8bd11eb5d6e5fd61b6`. New welcome, application branding, icon/manifest and README use this original unchanged. The existing Classic Live face crop, optional standing welcome and Support Desk art remain byte-identical to beta.4. No private alternate portrait, backend, dependency, provider, feature or animation change.
 - Fresh Bun 1.5.0 frozen dependency installation (278 packages), exact Sharp 0.35.6/libvips 8.18.8, TypeScript lint and Vite production build passed. Compact composer/React SSR test verified exact logo hash, dimensions, manifest/favicon and existing Classic Live markup; Live presentation preference regression passed. Existing real HTTP public release access regression passed admin/member, one-time bootstrap, forged origin/WebSocket denial, encrypted-header redaction/restart, missing-key fail-closed and logout.

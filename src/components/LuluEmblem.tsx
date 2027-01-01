@@ -1,13 +1,16 @@
+import type {CompanionAsset} from '../shared/companion';
+import {LuluCustomArtwork} from './CompanionArtwork';
 const emblemSrc = '/lulu-logo.png';
-const livePortraitSrc = '/lulu-face.png';
+const livePortraitSrc = emblemSrc;
 
 interface LuluEmblemProps {
   size?: 'xs' | 'sm' | 'md' | 'lg';
   className?: string;
   livePortrait?: boolean;
+  customPortrait?:{owner:string;asset:CompanionAsset};
 }
 
-export function LuluEmblem({ size = 'lg', className = '', livePortrait = false }: LuluEmblemProps) {
+export function LuluEmblem({ size = 'lg', className = '', livePortrait = false, customPortrait }: LuluEmblemProps) {
   const dims =
     size === 'xs'
       ? 'h-5 w-5'
@@ -28,12 +31,12 @@ export function LuluEmblem({ size = 'lg', className = '', livePortrait = false }
     <div
       className={`relative shrink-0 rounded-full overflow-hidden bg-[var(--bg-surface)] ${rimClass} ${dims} ${className}`}
     >
-      <img
+      {customPortrait?<LuluCustomArtwork key={customPortrait.owner+':'+customPortrait.asset.id} {...customPortrait} fallback={emblemSrc} alt={livePortrait?'Lulu face portrait':'Lulu Chat portrait'}/>:<img
         src={livePortrait ? livePortraitSrc : emblemSrc}
         alt={livePortrait ? 'Lulu face portrait' : 'Lulu Chat portrait'}
         referrerPolicy="no-referrer"
         className="h-full w-full rounded-full object-cover object-top"
-      />
+      />}
     </div>
   );
 }

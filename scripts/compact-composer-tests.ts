@@ -55,7 +55,7 @@ try{
  assert.match(gate,/src="\/lulu-logo\.png" alt="Lulu Chat portrait"/);
  const branding=(patch:Record<string,unknown>={})=>renderToStaticMarkup(React.createElement(ChatView,{canManageTools:false,onOpenSidebar:noop,messages:[],activeProfile:prof,shieldTier:'ask',connectedToolCount:null,builtinToolCount:null,pendingApprovalCount:null,liveState:'idle',liveMeta:null,liveError:null,onApproveTool:async()=>{},onOpenMcpSettings:noop,composer:null,...patch}));
  for(const active of [{liveState:'connecting'},{liveState:'connected'},{localVoiceActive:true}]){
-   const markup=branding(active);assert.match(markup,/src="\/lulu-face\.png" alt="Lulu face portrait"/);assert.doesNotMatch(markup,/Lulu standing portrait/);
+   const markup=branding(active);assert.match(markup,/src="\/lulu-logo\.png" alt="Lulu face portrait"/);assert.doesNotMatch(markup,/Lulu standing portrait/);
  }
  assert.match(branding({liveState:'failed'}),/Lulu Chat portrait/);
  const full=fs.readFileSync('public/lulu-original.png'),face=fs.readFileSync('public/lulu-face.png');

@@ -1,13 +1,13 @@
 <p align="center"><img src="public/lulu-logo.png" alt="Lulu Chat portrait" width="112"></p>
 <h1 align="center">Lulu Chat</h1>
 <p align="center"><strong>Your self-hosted AI chat workspace.</strong></p>
-<p align="center"><a href="LICENSE">MIT-licensed source</a> · v0.1.0-beta.5 · <a href="#isolated-local-installation">Installation</a></p>
+<p align="center"><a href="LICENSE">MIT-licensed source</a> · v0.1.0-beta.6 · <a href="#isolated-local-installation">Installation</a></p>
 
 Free, open-source self-hosted AI chat workspace by Frank Lee. This is a source-only beta. Original software is MIT-licensed; separately licensed dependencies and original Lulu artwork have separate terms. The application connects to administrator-configured model providers. It does not include a model subscription, compute service, OAuth credentials, or a public relay.
 
 ## Screenshots
 
-Actual desktop/mobile welcome captures from the v0.1.0-beta.5 build and retained beta.4 feature captures, all from isolated demo accounts. Only the official app logo changed in beta.5; the existing optional standing and Live artwork remains unchanged. No personal images or account data.
+Historical desktop/mobile welcome captures from beta.5 and feature captures from beta.4 are retained below, all from isolated demo accounts. Beta.6 uses the same official professional Lulu portrait for default welcome and Classic Live. No personal images or account data.
 
 ### Workspace
 
@@ -26,7 +26,7 @@ The standing example is an explicitly configured synthetic QA profile, not an en
 
 ### Classic Live and Support Desk
 
-Choose Classic or Support Desk from the Live view selector, or set the preference in Settings → Appearance → Lulu presentation. Both views use the existing authorized model session. The Support Desk displays the real conversation and tool timeline in a floating transcript; select the corner, tint, opacity, font size and color. Preferences are stored per account in this browser. Artwork is static; there is no lip-sync rig or public task/pin bulletin.
+Choose Classic or Support Desk from the Live view selector, or set the preference in Settings → Appearance → Lulu presentation. Both views use the existing authorized model session. Classic Live uses the same professional portrait as the default welcome; choose a personal image in Settings → Appearance → Companion → Use as Lulu portrait. The separate companion and optional Support Desk remain available. The Support Desk displays the real conversation and tool timeline in a floating transcript; select the corner, tint, opacity, font size and color. Preferences are stored per account in this browser. Artwork is static; there is no lip-sync rig or public task/pin bulletin.
 
 ![Lulu Support Desk with actual synthetic loopback transcript](docs/screenshots/lulu-support-desk.png)
 
@@ -37,7 +37,7 @@ Choose Classic or Support Desk from the Live view selector, or set the preferenc
 
 ![Lulu Chat active Live face portrait, using an isolated synthetic loopback WebSocket](docs/screenshots/lulu-live.png)
 
-This is an actual native Live browser session connected to a disposable synthetic loopback WebSocket demo, not a real remote model/provider. The face is a static crop of the same supplied artwork, not animated lip-sync. Both Live screenshots use an explicitly enabled synthetic local WebSocket fixture; no external provider or physical microphone was used.
+This historical beta.4 image shows an actual native Live browser session connected to a disposable synthetic loopback WebSocket demo, not a real remote model/provider. Beta.6 now displays the professional default portrait (or the user’s own selected portrait), not the historical face crop. Artwork is static, not animated lip-sync. Both Live screenshots use an explicitly enabled synthetic local WebSocket fixture; no external provider or physical microphone was used.
 </details>
 
 ### Tool execution and persistent history
@@ -60,7 +60,7 @@ The status swatches in Appearance are a design preview. The default app includes
 - Scoped MCP and native tools with approval and verified execution receipts, bounded recovery and alternate permitted tool attempts. The registry excludes unavailable strict process/SSH or PTY workers; ordinary members do not receive administrative tools.
 - Optional local Whisper transcription and Edge speech services when separately installed and configured; this package does not provision speech servers.
 - Optional Classic Live and Support Desk presentation with actual transcript and owner-scoped browser-local appearance settings; standing welcome remains optional.
-- Per-account static companion artwork import, archive/restore and selection. Users must own or be authorized to use their artwork. The supplied Lulu welcome and optional Support Desk artwork and face crop are static branding; no companion or pet is bundled. It is static; actual animated portrait is not included. See the original asset provenance record.
+- Per-account static companion artwork import, archive/restore and selection, including an independent welcome/Classic Live portrait setting and reset to default. Users must own or be authorized to use their artwork. The supplied Lulu welcome and optional Support Desk artwork and face crop are static branding; no companion or pet is bundled. It is static; actual animated portrait is not included. See the original asset provenance record.
 
 ## Isolated local installation
 
