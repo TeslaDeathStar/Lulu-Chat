@@ -430,3 +430,33 @@ html, body { margin: 0; width: 100%; overflow: hidden; }
 .lulu-live-portrait-strip .lulu-live-portrait { width: 88px; height: 88px; }
 @media (max-width: 639px) { .lulu-welcome-portrait { height: clamp(180px, 40dvh, 340px); } .lulu-live-portrait-strip .lulu-live-portrait { width: 64px; height: 64px; } }
 @media (max-height: 520px) { .lulu-welcome-portrait { height: clamp(120px, 31vh, 160px); } .lulu-live-portrait { width: 88px; height: 88px; } }
+
+/* A presentation-only live scene; the actual conversation, approval controls and composer remain live. */
+.lulu-support-scene { position: relative; isolation: isolate; display: flex; flex: 1; min-height: 0; overflow: hidden; background: #18141f; }
+.lulu-support-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center center; pointer-events: none; }
+.lulu-support-hud { position: absolute; z-index: 2; display: flex; flex-direction: column; border: 1px solid #a78bfa66; border-radius: 14px; width: min(420px, 44%); max-height: calc(100% - 24px); min-height: 100px; overflow: hidden; box-shadow: 0 0 24px #8b5cf633, 0 8px 24px #0008; backdrop-filter: blur(12px); }
+.lulu-support-scene[data-corner^="top"] .lulu-support-hud { top: 12px; }
+.lulu-support-scene[data-corner^="bottom"] .lulu-support-hud { bottom: 12px; }
+.lulu-support-scene[data-corner$="left"] .lulu-support-hud { left: 12px; }
+.lulu-support-scene[data-corner$="right"] .lulu-support-hud { right: 12px; }
+.lulu-hud-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding: 10px 12px; border-bottom: 1px solid #a78bfa44; background: #14101c80; color: #e9d5ff; font-size: 11px; letter-spacing: .06em; }
+.lulu-support-transcript { min-height: 0; flex: 1; overflow: auto; overflow-wrap: anywhere; padding: 12px; scrollbar-gutter: stable; }
+.lulu-support-transcript .lulu-prose, .lulu-support-transcript .lulu-prose p, .lulu-support-transcript .lulu-prose li { color: inherit; font-size: inherit; }
+.lulu-support-transcript .lulu-prose { line-height: 1.6; }
+.lulu-support-transcript .lulu-prose pre { max-width: 100%; overflow: auto; }
+.lulu-support-transcript .lulu-prose a { text-decoration: underline; }
+.lulu-support-transcript [aria-label="Lulu Live portrait"] { display: none; }
+@media (max-width: 767px) {
+  .lulu-support-hud { width: calc(100% - 16px); max-height: 48%; min-height: 90px; border-radius: 10px; }
+  .lulu-support-scene[data-corner^="top"] .lulu-support-hud { top: 8px; }
+  .lulu-support-scene[data-corner^="bottom"] .lulu-support-hud { bottom: 8px; }
+  .lulu-support-scene[data-corner$="left"] .lulu-support-hud { left: 8px; }
+  .lulu-support-scene[data-corner$="right"] .lulu-support-hud { right: 8px; }
+}
+
+.lulu-support-transcript .lulu-user-message-text { color: inherit; font-size: inherit; background: #10101877; border-color: #ffffff22; }
+
+/* The welcome portrait and seated stage remain centered independently of HUD position. */
+.lulu-welcome-face { width: 204px; height: 204px; }
+@media (max-width: 639px) { .lulu-welcome-face { width: 194px; height: 194px; } }
+@media (max-height: 520px) { .lulu-welcome-face { width: 120px; height: 120px; } }

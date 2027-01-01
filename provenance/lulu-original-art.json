@@ -21,5 +21,12 @@
     "retained_in": "v0.1.0-beta.2",
     "sha256": "9c17b24188eb07dc9e41faf78eee82d60a6ec88ba109d2d76bb5c668e901dde6"
   },
-  "excluded": "No other bundled art, user pictures, companions or pets."
+  "excluded": "No personal images, companion or pet assets.",
+  "support_desk": {
+    "release_path": "public/lulu-support-desk.png",
+    "sha256": "ca434fa90eff07789be1df0d5ed4383c265907fe3671bea3c860444f85dc931d",
+    "bytes": 1753168,
+    "size": "1254x1254",
+    "source": "Owner-supplied static seated Lulu Support Desk artwork, preserved byte-for-byte; no separate ownership/signature determination."
+  }
 }

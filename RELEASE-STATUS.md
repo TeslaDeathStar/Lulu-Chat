@@ -1,8 +1,15 @@
-# Lulu Chat 0.1.0-beta.3 — verified source beta
+# Lulu Chat 0.1.0-beta.4 — verified source beta
 
 This is a source-only beta. Original application code and software documentation are licensed under MIT, copyright Frank Lee. Artwork and third-party material have separate terms (ARTWORK.md and THIRD_PARTY_NOTICES.md). No binary installer, hosted service, or external-provider certification is included.
 
-## Beta.3 isolated source and independent browser checks
+## Beta.4 source and independent actual browser qualification
+
+- Optional Support Desk live scene renders existing authenticated chat transcript and tool approval controls, keeps classic mode and default circular welcome. Per-account browser-local corner, tint, opacity, font size/color persisted; no bundled pet. Seated artwork static, no lip-sync claim. No backend task or pin routes; no bulletin panel added.
+- Fresh frozen dependency installation, TypeScript, Vite production build and focused source/SSR preference and responsive regressions passed. All 26 backend TypeScript files and dependency lock byte-identical to beta.3.
+- Independent exact revised browser: 1440×900 desktop and 390×844 mobile default circular face 204/194 pixels, optional standing, centered seated scene independent of transcript corner, no horizontal overflow, compact controls. Real persisted appearance preferences verified account-scoped; movable corner, appearance changes and refresh; Classic/Support Desk switch and actual synthetic loopback WebSocket transcript preserved, End Live/reopen and normal history. Actual benign local file-read failure followed by distinct successful alternate and continued persisted chat. Member denied owner data/admin tools and default Gemini access. No remote provider or physical microphone test.
+- Earlier exact beta.4 candidate also passed actual companion import/select/render/refresh/second-member isolation (log SHA0185528d93105be6157bcd91dc7b2ea88228849f15409905e69474a1538d2509); final change was two visual-only source files, no companion or backend code. Eight revised authentic screenshot PNGs metadata-free. Exact final build JS SHA946f2f25400ae29408d7de30a81ed91658c19340b1e3e7b6e7eb51eb47eaf28e CSS b50ac32755fa97a6e0d05662e75376592b59f03e45dddfd1de84f92bf408c096.
+
+## Previously verified beta.3 source and independent browser checks
 
 - Fresh frozen dependencies, TypeScript and production Vite build passed. Focused SSR/pixel-exact crop, real active-Live presentation selection, responsive viewport and workspace restoration tests passed. No backend or dependency changes. All 26 backend TypeScript files, including server entrypoint, and dependency lock are byte-identical to beta.2.
 - Independent actual 1440×900 and 390×844 browser: full standing pose head-to-boots, mobile navigation/settings refresh, no overflow; exact face-only native Live view with real synthetic loopback WebSocket typed transcript saved and End Live/reopen. Normal chat retry/recovery and continued persisted history, member isolation, and optional companion import/render/refresh and second-member isolation passed. No physical microphone or remote model calls. Selected-model Live portrait path covered by source SSR, not a separate physical voice browser test. No bundled companion.

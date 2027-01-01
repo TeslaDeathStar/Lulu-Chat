@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {DEFAULT_LIVE_PRESENTATION,normalizeLivePresentation,readLivePresentation,saveLivePresentation} from '../src/lib/livePresentation';
+const data=new Map<string,string>();
+Object.assign(globalThis,{window:{localStorage:{getItem:(k:string)=>data.get(k)??null,setItem:(k:string,v:string)=>data.set(k,v)}}});
+assert.deepEqual(readLivePresentation('owner-A'),DEFAULT_LIVE_PRESENTATION);
+assert.deepEqual(readLivePresentation(),DEFAULT_LIVE_PRESENTATION);
+const customized={...DEFAULT_LIVE_PRESENTATION,welcome:'standing' as const,live:'desk' as const,corner:'top-left' as const,tint:'teal' as const,opacity:69,fontSize:19,textColor:'#00ff99'};
+saveLivePresentation('owner-A',customized);
+assert.deepEqual(readLivePresentation('owner-A'),customized);
+assert.deepEqual(readLivePresentation('owner-B'),DEFAULT_LIVE_PRESENTATION);
+assert.throws(()=>saveLivePresentation('',customized),/authenticated/);
+assert.deepEqual(normalizeLivePresentation({welcome:'invalid',live:'wrong',corner:'right',tint:'url(https://example.invalid)',opacity:200,fontSize:-2,textColor:'javascript:'}),{...DEFAULT_LIVE_PRESENTATION,opacity:100,fontSize:12});
+data.set('lulu.live-presentation.v1:owner-B','{broken');
+assert.deepEqual(readLivePresentation('owner-B'),DEFAULT_LIVE_PRESENTATION);
+assert.deepEqual(readLivePresentation('owner-A'),customized);
+console.log('PASS account-specific browser preference persistence, safe defaults and strict normalized visual options');

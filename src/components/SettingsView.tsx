@@ -1,4 +1,5 @@
 import {CompanionSettings} from './CompanionSettings';
+import {LivePresentationSettings} from './LivePresentationSettings';
 import {CapabilityLabel} from './CapabilityLabel';
 import {permittedSettingsTab,roleLabel} from '../lib/rolePresentation';
 import { useEffect, useState } from 'react';
@@ -142,7 +143,7 @@ function MemberSettingsView({companionOwnerId,initialTab='profiles',onTabChanged
   {tab==='profiles'&&<section aria-label="Available model profiles" className="space-y-3 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-4"><div className="flex items-center gap-2"><h2 className="text-sm font-semibold">Available model profiles</h2><CapabilityLabel level="user"/></div><p className="text-xs text-[var(--text-muted)]">Choose your model for chat. Service endpoints and model configuration are managed by your administrator.</p>
     {profiles.length===0?<p className="text-xs text-[var(--text-muted)]">No model profiles are configured for this account.</p>:profiles.map(p=><button key={p.id} type="button" aria-pressed={p.id===activeProfileId} onClick={()=>onProfilesChanged(profiles,p.id)} className={'flex w-full justify-between rounded-lg border p-2.5 text-left text-xs '+(p.id===activeProfileId?'border-[var(--accent-border)] bg-[var(--accent-soft)]':'border-[var(--border-subtle)] bg-[var(--bg-input)]')}><span>{p.name}</span><span className="text-[var(--text-muted)]">{p.id===activeProfileId?'Selected':'Select'}</span></button>)}
   </section>}
-  {tab==='appearance'&&<section aria-label="Personal appearance"><div className="mb-2"><CapabilityLabel level="user"/></div><AppearanceSettingsPanel surfaceMode={surfaceMode} resolvedSurface={resolvedSurface} accentSwatch={accentSwatch} onChangeSurfaceMode={onChangeSurfaceMode} onChangeAccentSwatch={onChangeAccentSwatch}/>{companionOwnerId&&<CompanionSettings key={companionOwnerId} owner={companionOwnerId}/>}</section>}
+  {tab==='appearance'&&<section aria-label="Personal appearance"><div className="mb-2"><CapabilityLabel level="user"/></div><AppearanceSettingsPanel surfaceMode={surfaceMode} resolvedSurface={resolvedSurface} accentSwatch={accentSwatch} onChangeSurfaceMode={onChangeSurfaceMode} onChangeAccentSwatch={onChangeAccentSwatch}/>{companionOwnerId&&<><LivePresentationSettings key={companionOwnerId+':live'} owner={companionOwnerId}/><CompanionSettings key={companionOwnerId} owner={companionOwnerId}/></>}</section>}
   <section className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-4"><div><h2 className="flex items-center gap-2 text-sm font-semibold">Your session <CapabilityLabel level="user"/></h2><p className="text-xs text-[var(--text-muted)]">Sign out of this account.</p></div><button type="button" onClick={onSignOut} className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-input)] px-3 py-2 text-xs">Sign out</button></section>
  </div></div>
 }
@@ -2042,7 +2043,7 @@ function AdminSettingsView({
             accentSwatch={accentSwatch}
             onChangeSurfaceMode={onChangeSurfaceMode}
             onChangeAccentSwatch={onChangeAccentSwatch}
-          />{companionOwnerId&&<CompanionSettings key={companionOwnerId} owner={companionOwnerId}/>}</>
+          />{companionOwnerId&&<><LivePresentationSettings key={companionOwnerId+':live'} owner={companionOwnerId}/><CompanionSettings key={companionOwnerId} owner={companionOwnerId}/></>}</>
         )}
       </div>
     </div>

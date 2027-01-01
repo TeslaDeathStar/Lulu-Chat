@@ -18,6 +18,7 @@ import {
 import type { ChatMessage, ModelProfile, ShieldTier } from '../shared/types';
 import type { LiveConnectionState } from '../lib/liveClient';
 import { LuluEmblem, LuluWelcomePortrait } from './LuluEmblem';
+import {HUD_TINTS,useLivePresentation,type HudCorner,type LivePresentation} from '../lib/livePresentation';
 import {fetchEdgeAudio} from '../lib/api';
 import { ToolTimeline } from './ToolTimeline';
 
@@ -143,15 +144,16 @@ export function ChatView({
   composer,
 }: ChatViewProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const {prefs:appearance,update:changePresentation,error:presentationError}=useLivePresentation(companionOwnerId);
 
   useEffect(() => {
     const el = scrollRef.current;
-    if (!el) return;
-    el.scrollTop = el.scrollHeight;
-  }, [messages]);
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [messages,appearance.live]);
 
   const showEmpty = messages.length === 0;
   const showLivePortrait=localVoiceActive||liveState==='connecting'||liveState==='connected';
+  const supportLive=showLivePortrait&&appearance.live==='desk';
 
   return (
     <div className="relative flex h-full flex-col overflow-hidden bg-[var(--bg-canvas)]">
@@ -208,7 +210,9 @@ export function ChatView({
         </div>
       )}
 
-      {showEmpty ? (
+      {showLivePortrait&&companionOwnerId&&<div className="relative z-10 flex shrink-0 items-center justify-end gap-2 border-b border-[var(--border-subtle)] px-3 py-1 text-xs"><label className="flex items-center gap-2">Live view<select aria-label="Live view" value={appearance.live} onChange={e=>changePresentation({live:e.target.value as LivePresentation})} className="rounded-md border border-[var(--border-default)] bg-[var(--bg-input)] px-2 py-1"><option value="classic">Classic</option><option value="desk">Support Desk</option></select></label></div>}
+      {presentationError&&<p role="alert" className="shrink-0 px-3 py-1 text-xs text-amber-500">{presentationError}</p>}
+      {showEmpty && !supportLive ? (
         /* Distinct Lulu Chat centered empty canvas with emblem-scoped rim halo (never tinting the full canvas) */
         <div className="lulu-chat-empty lulu-empty-ambient relative z-10 flex min-h-0 flex-1 flex-col items-center justify-center px-3 sm:px-6 pb-6 sm:pb-12">
           <div className="lulu-empty-wave" aria-hidden="true"><div/><div/></div>
@@ -218,7 +222,7 @@ export function ChatView({
                 aria-hidden="true"
                 className="lulu-empty-portrait-halo"
               />
-              {showLivePortrait?<LuluEmblem size="lg" className="relative lulu-live-portrait" />:<LuluWelcomePortrait />}
+              {showLivePortrait?<LuluEmblem size="lg" className="relative lulu-live-portrait" />:appearance.welcome==='standing'?<LuluWelcomePortrait />:<LuluEmblem size="lg" className="relative lulu-welcome-face" />}
             </div>
 
             <h1 className="text-[28px] font-semibold tracking-tight text-[var(--text-primary)]">
@@ -233,9 +237,14 @@ export function ChatView({
       ) : (
         /* Active conversation thread + bottom composer */
         <>
-          {showLivePortrait&&<div className="lulu-live-portrait-strip flex shrink-0 justify-center py-2" aria-label="Lulu Live portrait"><LuluEmblem size="lg" className="lulu-live-portrait"/></div>}
-          <div ref={scrollRef} className="relative z-10 flex-1 overflow-y-auto px-4 sm:px-6 pt-7 pb-10">
-            <div className="mx-auto max-w-3xl space-y-7">
+          {showLivePortrait&&!supportLive&&<div className="lulu-live-portrait-strip flex shrink-0 justify-center py-2" aria-label="Lulu Live portrait"><LuluEmblem size="lg" className="lulu-live-portrait"/></div>}
+          <div className={supportLive?'lulu-support-scene':'contents'} data-corner={supportLive?appearance.corner:undefined}>
+            {supportLive&&<img src="/lulu-support-desk.png" alt="Lulu seated at the support desk" className="lulu-support-art" referrerPolicy="no-referrer"/>}
+            <section className={supportLive?'lulu-support-hud':'contents'} aria-label={supportLive?'Live transcript':undefined} style={supportLive?{backgroundColor:'rgba('+HUD_TINTS[appearance.tint]+','+appearance.opacity/100+')',color:appearance.textColor,fontSize:appearance.fontSize}:undefined}>
+              {supportLive&&<div className="lulu-hud-header"><span className="font-semibold">LIVE TRANSCRIPT</span><label className="flex items-center gap-1 text-xs">Move<select aria-label="Move transcript" value={appearance.corner} onChange={e=>changePresentation({corner:e.target.value as HudCorner})} className="max-w-32 rounded-md border border-white/25 bg-black/70 px-1 py-1 text-white"><option value="bottom-right">Bottom right</option><option value="top-right">Top right</option><option value="bottom-left">Bottom left</option><option value="top-left">Top left</option></select></label></div>}
+              <div ref={scrollRef} className={supportLive?'lulu-support-transcript':'relative z-10 flex-1 overflow-y-auto px-4 sm:px-6 pt-7 pb-10'}>
+                {supportLive&&showEmpty&&<p className="text-sm opacity-80">No transcript yet. Speak or type to start the conversation.</p>}
+                <div className={supportLive?'space-y-4':'mx-auto max-w-3xl space-y-7'}>
               {messages.map((msg) => {
                 if (msg.role === 'user') {
                   return (
@@ -272,7 +281,7 @@ export function ChatView({
                         )}
 
                         {msg.content && (
-                          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-user-bubble)] px-4 py-2.5 text-[15px] leading-relaxed text-[var(--text-primary)] whitespace-pre-wrap break-words">
+                          <div className="lulu-user-message-text rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-user-bubble)] px-4 py-2.5 text-[15px] leading-relaxed text-[var(--text-primary)] whitespace-pre-wrap break-words">
                             {msg.content}
                           </div>
                         )}
@@ -397,7 +406,9 @@ export function ChatView({
                   </div>
                 );
               })}
-            </div>
+                </div>
+              </div>
+            </section>
           </div>
 
           <div className="lulu-chat-composer-dock relative z-10 shrink-0 px-4 sm:px-6 pb-5 pt-2 bg-gradient-to-t from-[var(--bg-canvas)] via-[var(--bg-canvas)]/90 to-transparent">

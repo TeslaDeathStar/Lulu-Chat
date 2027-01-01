@@ -1,27 +1,44 @@
 <p align="center"><img src="public/lulu-face.png" alt="Lulu Chat portrait" width="112"></p>
 <h1 align="center">Lulu Chat</h1>
 <p align="center"><strong>Your self-hosted AI chat workspace.</strong></p>
-<p align="center"><a href="LICENSE">MIT-licensed source</a> · v0.1.0-beta.3 · <a href="#isolated-local-installation">Installation</a></p>
+<p align="center"><a href="LICENSE">MIT-licensed source</a> · v0.1.0-beta.4 · <a href="#isolated-local-installation">Installation</a></p>
 
 Free, open-source self-hosted AI chat workspace by Frank Lee. This is a source-only beta. Original software is MIT-licensed; separately licensed dependencies and original Lulu artwork have separate terms. The application connects to administrator-configured model providers. It does not include a model subscription, compute service, OAuth credentials, or a public relay.
 
 ## Screenshots
 
-Actual captures of the v0.1.0-beta.2 build from an isolated demo account; no personal images or account data. 
+Actual captures of the v0.1.0-beta.4 build from isolated demo accounts; no personal images or account data. 
 
 ### Workspace
 
-![Lulu Chat desktop interface with standing Lulu character and compact composer](docs/screenshots/lulu-home.png)
+![Lulu Chat desktop interface with circular Lulu portrait and compact composer](docs/screenshots/lulu-home.png)
 
 <p align="center"><img src="docs/screenshots/lulu-home-mobile.png" width="320" alt="Lulu Chat responsive mobile workspace"></p>
 
-The actual isolated runtime has nine available tools. Inventory and Live availability depend on configuration and permissions.
+The default circular portrait is shown on desktop and mobile. The isolated local-only runtime has nine available tools; inventory and Live availability depend on configuration and permissions.
 
-### Live face view
+<details><summary>Optional standing welcome artwork</summary>
+
+![Standing Lulu welcome selected in Appearance](docs/screenshots/lulu-standing.png)
+
+The standing example is an explicitly configured synthetic QA profile, not an enabled default Gemini account.
+</details>
+
+### Classic Live and Support Desk
+
+Choose Classic or Support Desk from the Live view selector, or set the preference in Settings → Appearance → Lulu presentation. Both views use the existing authorized model session. The Support Desk displays the real conversation and tool timeline in a floating transcript; select the corner, tint, opacity, font size and color. Preferences are stored per account in this browser. Artwork is static; there is no lip-sync rig or public task/pin bulletin.
+
+![Lulu Support Desk with actual synthetic loopback transcript](docs/screenshots/lulu-support-desk.png)
+
+<p align="center"><img src="docs/screenshots/lulu-support-desk-mobile.png" width="320" alt="Mobile Support Desk with live transcript and composer"></p>
+
+<details><summary>Classic Live portrait</summary>
+
 
 ![Lulu Chat active Live face portrait, using an isolated synthetic loopback WebSocket](docs/screenshots/lulu-live.png)
 
-This is an actual native Live browser session connected to a disposable synthetic loopback WebSocket demo, not a real remote model/provider. The face is a static crop of the same supplied artwork, not animated lip-sync.
+This is an actual native Live browser session connected to a disposable synthetic loopback WebSocket demo, not a real remote model/provider. The face is a static crop of the same supplied artwork, not animated lip-sync. Both Live screenshots use an explicitly enabled synthetic local WebSocket fixture; no external provider or physical microphone was used.
+</details>
 
 ### Tool execution and persistent history
 
@@ -33,8 +50,6 @@ The first file read failed, the alternative read succeeded, and the next turn co
 
 ![Lulu Chat appearance settings and theme options](docs/screenshots/lulu-appearance.png)
 
-<p align="center"><img src="docs/screenshots/lulu-settings-mobile.png" width="320" alt="Mobile appearance settings"></p>
-
 The status swatches in Appearance are a design preview. The default app includes a static Lulu branding portrait; optional user-added companions are separate and no pet is bundled.
 
 ## What this beta contains
@@ -44,7 +59,8 @@ The status swatches in Appearance are a design preview. The default app includes
 - Gemini text and native Gemini Live support only on an eligible adult professional/business instance, explicitly enabled with a correctly configured supported model and API key; OpenAI-compatible chat with an approved endpoint. Gemini starts disabled for all accounts.
 - Scoped MCP and native tools with approval and verified execution receipts, bounded recovery and alternate permitted tool attempts. The registry excludes unavailable strict process/SSH or PTY workers; ordinary members do not receive administrative tools.
 - Optional local Whisper transcription and Edge speech services when separately installed and configured; this package does not provision speech servers.
-- Per-account static companion artwork import, archive/restore and selection. Users must own or be authorized to use their artwork. The owner-selected standing Lulu artwork and its exact face crop is the sole bundled artwork; no companion or pet is bundled. It is static; actual animated portrait is not included. See the original asset provenance record.
+- Optional Classic Live and Support Desk presentation with actual transcript and owner-scoped browser-local appearance settings; standing welcome remains optional.
+- Per-account static companion artwork import, archive/restore and selection. Users must own or be authorized to use their artwork. The supplied Lulu welcome and optional Support Desk artwork and face crop are static branding; no companion or pet is bundled. It is static; actual animated portrait is not included. See the original asset provenance record.
 
 ## Isolated local installation
 

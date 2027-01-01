@@ -51,12 +51,12 @@ try{
  const gate=renderToStaticMarkup(React.createElement(ChatView,{canManageTools:true,sidebarCollapsed:true,onOpenSidebar:noop,messages:[],activeProfile:prof,shieldTier:'approve_for_me',connectedToolCount:9,builtinToolCount:5,pendingApprovalCount:2,liveState:'idle',liveMeta:null,liveError:null,onApproveTool:async()=>{},onOpenMcpSettings:noop,composer:React.createElement(Composer,props)}));
  assert.doesNotMatch(gate,/One user\. One place\.|MCP tools active|Shield: Approve for me<\/span>/);
  assert.match(gate,/14 tools.*2 pending/);
- assert.match(gate,/src="\/lulu-original\.png" alt="Lulu standing portrait"/);
+ assert.match(gate,/src="\/lulu-face\.png" alt="Lulu face portrait"/);
  const branding=(patch:Record<string,unknown>={})=>renderToStaticMarkup(React.createElement(ChatView,{canManageTools:false,onOpenSidebar:noop,messages:[],activeProfile:prof,shieldTier:'ask',connectedToolCount:null,builtinToolCount:null,pendingApprovalCount:null,liveState:'idle',liveMeta:null,liveError:null,onApproveTool:async()=>{},onOpenMcpSettings:noop,composer:null,...patch}));
  for(const active of [{liveState:'connecting'},{liveState:'connected'},{localVoiceActive:true}]){
    const markup=branding(active);assert.match(markup,/src="\/lulu-face\.png" alt="Lulu face portrait"/);assert.doesNotMatch(markup,/Lulu standing portrait/);
  }
- assert.match(branding({liveState:'failed'}),/Lulu standing portrait/);
+ assert.match(branding({liveState:'failed'}),/Lulu face portrait/);
  const full=fs.readFileSync('public/lulu-original.png'),face=fs.readFileSync('public/lulu-face.png');
  const {default:sharp}=await import('sharp');
  const originalPixels=await sharp(full).extract({left:431,top:0,width:360,height:360}).raw().toBuffer();
