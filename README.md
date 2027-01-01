@@ -1,39 +1,35 @@
-<p align="center">
-  <img src="public/lulu-original.jpg" alt="Original Lulu Chat portrait" width="112">
-</p>
-
+<p align="center"><img src="public/lulu-original.jpg" alt="Lulu Chat portrait" width="112"></p>
 <h1 align="center">Lulu Chat</h1>
-
 <p align="center"><strong>Your self-hosted AI chat workspace.</strong></p>
-<p align="center">
-  <a href="LICENSE">MIT-licensed source</a> ·
-  <a href="https://github.com/TeslaDeathStar/Lulu-Chat/releases/tag/v0.1.0-beta.1">v0.1.0-beta.1</a> ·
-  <a href="#isolated-local-installation">Installation</a>
-</p>
+<p align="center"><a href="LICENSE">MIT-licensed source</a> · v0.1.0-beta.2 · <a href="#isolated-local-installation">Installation</a></p>
 
-Free, open-source self-hosted AI chat workspace by Frank Lee. This is the first source-only beta. Original software is MIT-licensed; separately licensed dependencies and original Lulu artwork have separate terms. The application connects to administrator-configured model providers. It does not include a model subscription, compute service, OAuth credentials, or a public relay.
+Free, open-source self-hosted AI chat workspace by Frank Lee. This is a source-only beta. Original software is MIT-licensed; separately licensed dependencies and original Lulu artwork have separate terms. The application connects to administrator-configured model providers. It does not include a model subscription, compute service, OAuth credentials, or a public relay.
 
 ## Screenshots
 
-These are actual captures from the released **v0.1.0-beta.1** build in an isolated demo account. No personal photos or account data are included.
+Actual captures of the v0.1.0-beta.2 build from an isolated demo account; no personal images or account data. 
 
-### Chat workspace
+### Workspace
 
-![Lulu Chat home screen with compact composer, profile selector, sidebar and real tool count](docs/screenshots/lulu-home.png)
+![Lulu Chat desktop interface with realistic portrait and compact composer](docs/screenshots/lulu-home.png)
 
-A clean workspace with profile selection, history, and a compact composer. The displayed count of nine tools is the actual isolated demo inventory; available tools depend on the configured runtime and permissions.
+<p align="center"><img src="docs/screenshots/lulu-home-mobile.png" width="320" alt="Lulu Chat responsive mobile workspace"></p>
 
-### Tool execution and conversation history
+The actual isolated runtime has nine available tools. Inventory and Live availability depend on configuration and permissions.
 
-![Lulu Chat normal conversation showing a completed file-read tool call](docs/screenshots/lulu-tool-chat.png)
+### Tool execution and persistent history
 
-A genuine file read in a disposable test workspace, using a deterministic local test-model transport. The completed receipt appears in the ordinary saved conversation; no live external model was called for the screenshot.
+![Lulu Chat completed real file read in a normal conversation](docs/screenshots/lulu-tool-chat.png)
+
+The file read was executed in a disposable local test workspace using a deterministic local test-model transport, not a remote model.
 
 ### Appearance and administrator settings
 
-![Lulu Chat settings featuring surface mode, accent swatches and semantic status preview](docs/screenshots/lulu-appearance.png)
+![Lulu Chat appearance settings and theme options](docs/screenshots/lulu-appearance.png)
 
-Choose the app's appearance and access administrator settings for profiles, MCP, and Shield. The semantic statuses in the Appearance panel are its built-in visual preview, not live execution events.
+<p align="center"><img src="docs/screenshots/lulu-settings-mobile.png" width="320" alt="Mobile appearance settings"></p>
+
+The status swatches in Appearance are a design preview. The default app includes a static Lulu branding portrait; optional user-added companions are separate and no pet is bundled.
 
 ## What this beta contains
 
@@ -42,7 +38,7 @@ Choose the app's appearance and access administrator settings for profiles, MCP,
 - Gemini text and native Gemini Live support only on an eligible adult professional/business instance, explicitly enabled with a correctly configured supported model and API key; OpenAI-compatible chat with an approved endpoint. Gemini starts disabled for all accounts.
 - Scoped MCP and native tools with approval and verified execution receipts, bounded recovery and alternate permitted tool attempts. The registry excludes unavailable strict process/SSH or PTY workers; ordinary members do not receive administrative tools.
 - Optional local Whisper transcription and Edge speech services when separately installed and configured; this package does not provision speech servers.
-- Per-account static companion artwork import, archive/restore and selection. Users must own or be authorized to use their artwork. The original owner-selected Lulu portrait is the sole bundled artwork. It is static; actual animated portrait is not included. See the original asset provenance record.
+- Per-account static companion artwork import, archive/restore and selection. Users must own or be authorized to use their artwork. The owner-selected lifelike Lulu portrait is the sole bundled artwork; no companion or pet is bundled. It is static; actual animated portrait is not included. See the original asset provenance record.
 
 ## Isolated local installation
 

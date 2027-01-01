@@ -1,4 +1,5 @@
 import {CapabilityLabel} from './CapabilityLabel';
+import {LuluEmblem} from './LuluEmblem';
 import { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
@@ -584,7 +585,7 @@ export function Composer({
                 aria-expanded={profileOpen}
                 className="lulu-composer-profile-button flex h-8 min-w-0 max-w-[142px] items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-chip)] px-2.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-chip-hover)] transition-colors"
               >
-                <AccentSparkDot className="h-3 w-3 text-[var(--accent-text)]" />
+                {activeProfile?.providerType==='gemini_live'?<LuluEmblem size="xs"/>:<AccentSparkDot className="h-3 w-3 text-[var(--accent-text)]" />}
                 <span id="lulu-current-profile-name" className="min-w-0 truncate">{activeProfile?.name || 'Select profile'}</span>
                 <ChevronDown className="h-3.5 w-3.5 text-[var(--text-subtle)] shrink-0" />
               </button>

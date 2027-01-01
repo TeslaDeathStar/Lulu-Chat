@@ -1,12 +1,12 @@
 {
-  "original_commit": "f61548fa31cd71866a71d0432367f8b000427701",
-  "original_path": "src/assets/images/lulu_chat_emblem_1798447397210.jpg",
+  "original_commit": "66d72cd4811faac13fae1cf76825be247f1cbc06",
+  "original_path": "src/assets/images/lulu_lifelike_emblem_1798449302097.jpg",
   "release_path": "public/lulu-original.jpg",
-  "git_blob_sha1": "0b1fbcd4da84f217f24dc6902253c7f1b34c6aff",
-  "sha256": "c22f2a5b675aacd9fc9c1da7c713e3d89a1953d50703869d77a486c768e50ebe",
-  "bytes": 389648,
+  "git_blob_sha1": "d26731ffbd82b913991c5fb5c854ee43b62fc60f",
+  "sha256": "9c17b24188eb07dc9e41faf78eee82d60a6ec88ba109d2d76bb5c668e901dde6",
+  "bytes": 528351,
   "size": "1024x1024",
-  "provenance": "Exact initial canonical JPEG retrieved read-only from original source commit. Embedded strings identify Google Generative AI creation, trainedAlgorithmicMedia, Google C2PA and SynthID. Not independent cryptographic validation; owner confirms intention to use original generated Lulu branding, not third-party artwork. Owner believes Gemini generated originally and ChatGPT reused. No independent third-party-rights clearance implied.",
+  "provenance": "Exact canonical lifelike Lulu JPEG first added in the recorded source commit; retained byte-for-byte. Embedded strings identify Google Generative AI creation, trainedAlgorithmicMedia, Google C2PA and SynthID. Not independent cryptographic validation; owner confirmed the intended fictional generated Lulu portrait matches current private app appearance. Owner believes Gemini generated Lulu originally and ChatGPT reused it. No independent third-party-rights clearance implied.",
   "official_terms": "https://ai.google.dev/gemini-api/terms",
-  "excluded": "Later canonical image not selected or included. No other bundled artwork or imported assets."
+  "excluded": "Earlier illustrated emblem retained in beta.1 only. No bundled pets, personal or imported artwork."
 }

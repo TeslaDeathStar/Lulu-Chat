@@ -71,7 +71,7 @@ export function applyAppearanceToDom(prefs: AppearancePrefs): ResolvedSurface {
 
   const metaTheme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.content = resolved === 'obsidian' ? '#0B0B0E' : '#F7F6F3';
+    metaTheme.content = resolved === 'obsidian' ? '#181818' : '#F7F6F3';
   }
 
   return resolved;

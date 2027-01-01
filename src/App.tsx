@@ -1,7 +1,7 @@
 import {ConversationWriter,type HistoryScope,type HistoryWriteState} from './lib/conversationWriter';
 import {PRODUCT_NAME,hasAdminRole,permittedSettingsTab} from './lib/rolePresentation';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AlertCircle, RefreshCw } from 'lucide-react';
+import { AlertCircle, PanelLeftOpen, RefreshCw } from 'lucide-react';
 import type {
   AuthStatus,
   ChatAttachment,
@@ -1241,6 +1241,7 @@ export default function App() {
         onSelectConversation={(id) => {
           if(id!==activeConversationIdRef.current){stopLocalVoice();if(liveState!=='idle')disconnectLive();}
           activeConversationIdRef.current=id;setActiveConversationId(id);
+          if(window.matchMedia('(max-width: 767px)').matches)setSidebarCollapsed(true);
           const found = conversations.find((c) => c.id === id);
           if (found?.profileId && profiles.some((p) => p.id === found.profileId)) {
             setActiveProfileId(found.profileId);
@@ -1282,6 +1283,7 @@ export default function App() {
             liveMeta={liveMeta}
             liveError={liveError}
             onApproveTool={handleApproveTool}
+            onOpenSidebar={()=>setSidebarCollapsed(false)}
             onOpenMcpSettings={() => {
               if(!canManageTools)return;
               setSettingsTab('mcp');
@@ -1291,7 +1293,8 @@ export default function App() {
           />
         )}
 
-        {activeNav === 'settings' && (
+        {activeNav === 'settings' && (<>
+          <header className="flex h-12 shrink-0 items-center gap-2 border-b border-[var(--border-subtle)] px-3 md:hidden"><button type="button" aria-label="Expand sidebar" onClick={()=>setSidebarCollapsed(false)} className="rounded-md p-1.5 hover:bg-[var(--bg-chip-hover)]"><PanelLeftOpen className="h-5 w-5" /></button><span className="text-sm font-medium">Settings</span></header>
           <SettingsView
             companionOwnerId={authStatus.userId}
             initialTab={permittedSettingsTab(settingsTab,authStatus.role)}
@@ -1322,7 +1325,7 @@ export default function App() {
             onChangeSurfaceMode={setSurfaceMode}
             onChangeAccentSwatch={setAccentSwatch}
           />
-        )}
+        </>)}
       </main>
     </div>
   );

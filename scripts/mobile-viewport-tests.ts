@@ -33,6 +33,9 @@ assert.doesNotMatch(app,/\bh-dvh\b|\bh-screen\b|\bw-screen\b/);assert.doesNotMat
 assert.match(css,/\.lulu-main-expanded-sidebar\s*\{[^}]*position:\s*absolute/);
 assert.match(read('src/components/Sidebar.tsx'),/lulu-main-expanded-sidebar/);
 assert.match(app,/aria-label="Dismiss sidebar"/);
+assert.match(css,/\.lulu-main-collapsed-sidebar\s*\{[^}]*display:\s*none/);
+assert.match(read('src/components/ChatView.tsx'),/aria-label="Expand sidebar"/);
+assert.match(app,/aria-label="Expand sidebar"/);
 assert.match(read('src/components/ChatView.tsx'),/lulu-chat-composer-dock/);
 assert.match(read('src/main.tsx'),/bindMobileViewport\(\)/);
 console.log('PASS viewport math (portrait, landscape, browser bar, keyboard, zoom, desktop), CSS safe-area/layout and responsive native sidebar contracts. Synthetic measurements, not physical iPhone layout verification.');

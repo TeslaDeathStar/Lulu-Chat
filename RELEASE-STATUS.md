@@ -1,8 +1,15 @@
-# Lulu Chat 0.1.0-beta.1 — verified source release
+# Lulu Chat 0.1.0-beta.2 — verified source beta
 
-This is a source-only first beta. Original application code and software documentation are licensed under MIT, copyright Frank Lee. Artwork and third-party material have separate terms (ARTWORK.md and THIRD_PARTY_NOTICES.md). No binary installer, hosted service, or external-provider certification is included.
+This is a source-only beta. Original application code and software documentation are licensed under MIT, copyright Frank Lee. Artwork and third-party material have separate terms (ARTWORK.md and THIRD_PARTY_NOTICES.md). No binary installer, hosted service, or external-provider certification is included.
 
-## Verified Linux/browser baseline
+## Beta.2 visual verification
+
+- Fresh frozen 278-package installation, TypeScript, Vite production build, React SSR compact composer, mobile viewport and workspace restoration tests passed. All 26 backend TypeScript files and the dependency lock match beta.1 byte-for-byte.
+- Independent isolated browser at 1440×900 and 390×844: exact lifelike portrait and themed surfaces, wide single-row composer and narrow full-width text row, no mobile overflow, header sidebar expand in chat and settings, restored settings route. Ordinary member protections and default Gemini denial remained active. A genuine local disposable file read produced a normal tool receipt; no remote model or private account was used.
+- Actual independent browser companion import/select/refresh and second-member isolation passed. Default gallery is empty, no bundled pet. On two attempts the test harness raced Appearance navigation; a local test-only readiness wait resolved it without changing application source.
+- Build assets: JS SHA256 258b7fb81b4cbcfaae4b95b71a0f15c60ace6c56eda4c2fef293ee17a2d60bea; CSS SHA256 2975064f11683ae5ec306573b578379bdb782e4276463419b1c3065d312fbde7. Updated screenshots are real isolated build captures. Physical phone testing and live external providers remain unverified.
+
+## Previously verified beta.1 Linux/browser baseline
 
 - Linux x86_64, Node 24.24.0, Bun 1.5.0. Fresh frozen dependency installation without lifecycle scripts, TypeScript and real Vite production build passed.
 - Actual isolated browser: first-run enrollment, owner/admin versus ordinary member settings and protected endpoints, original Lulu portrait served byte-for-byte; compact composer and 390px mobile viewport; settings refresh; companion image import, archive and isolated cross-account gallery.
@@ -20,9 +27,9 @@ Gemini starts disabled for all users. The server requires an explicitly eligible
 
 ## Provenance and release limitations
 
-- Exact original selected 1024x1024 Lulu JPEG, source Git blob 0b1fbcd4da84f217f24dc6902253c7f1b34c6aff, SHA256 c22f2a5b675aacd9fc9c1da7c713e3d89a1953d50703869d77a486c768e50ebe. Observed embedded Google Generative AI/C2PA/SynthID assertions, not independent cryptographic validation. Only this bundled artwork; no user-imported artwork/history/configuration.
+- Exact selected lifelike 1024x1024 Lulu JPEG, source Git blob d26731ffbd82b913991c5fb5c854ee43b62fc60f, SHA256 9c17b24188eb07dc9e41faf78eee82d60a6ec88ba109d2d76bb5c668e901dde6. Observed embedded Google Generative AI/C2PA/SynthID assertions, not independent cryptographic validation. Only this bundled artwork; no user-imported artwork/history/configuration.
 - Source-only dependency inventory and 283 packaged notice documents included. Seven installed package/version records lacked standalone packaged notices; exact known related esbuild parent references recorded. Optional platforms/native component obligations remain a binary-distribution gate. No third-party code binaries included.
 - Public source beta is not certified on macOS/Windows/mobile-native installers or arbitrary hosts. No unsupported worker, external provider, device or remote connection is advertised as verified.
 - Future release gates: independent vulnerability/advisory review, target OS installer/signing and complete native/optional notices, actual operator-approved provider and physical microphone/device tests, and strict SSH/stdio worker qualification. No security-compliance guarantee.
 
-Historical source/checksum manifests are preserved in provenance/. The independent browser qualification used the exact RC3 source archive; beta changes are license, attribution, version and truthful documentation only. No app behavior changes.
+Historical source/checksum manifests are preserved in provenance/. Beta.2 changes only artwork, visual surface tokens, responsive composer and sidebar navigation, theme metadata and documentation; backend and permission controls are unchanged. Beta.1 verification is historical, not proof of the updated visual behavior.

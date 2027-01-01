@@ -14,37 +14,33 @@
 
 :root,
 :root[data-surface="obsidian"] {
-  --bg-canvas: #0b0b0e;
-  --bg-sidebar: #101014;
-  --bg-sidebar-footer: #0e0e12;
-  --bg-surface: #131318;
-  --bg-surface-hover: rgba(255, 255, 255, 0.045);
-  --bg-surface-active: rgba(255, 255, 255, 0.085);
-  --bg-elevated: #15151c;
-  --bg-composer: rgba(20, 20, 27, 0.86);
-  --bg-input: #0b0b0e;
-  --bg-code: #0a0a0d;
-  --bg-card: #121216;
-  --bg-card-body: #0f0f13;
-  --bg-user-bubble: #1b1b22;
-  --bg-chip: rgba(255, 255, 255, 0.055);
-  --bg-chip-hover: rgba(255, 255, 255, 0.1);
-
-  --border-subtle: rgba(255, 255, 255, 0.07);
-  --border-default: rgba(255, 255, 255, 0.1);
-  --border-strong: rgba(255, 255, 255, 0.16);
-
+  --bg-canvas: #181818;
+  --bg-sidebar: #202020;
+  --bg-sidebar-footer: #202020;
+  --bg-surface: #282828;
+  --bg-surface-hover: #2c2c2c;
+  --bg-surface-active: #303030;
+  --bg-elevated: #2b2b2b;
+  --bg-composer: #282828;
+  --bg-input: #282828;
+  --bg-code: #202020;
+  --bg-card: #282828;
+  --bg-card-body: #202020;
+  --bg-user-bubble: #303030;
+  --bg-chip: #ffffff0e;
+  --bg-chip-hover: #ffffff1a;
+  --border-subtle: #383838;
+  --border-default: #404040;
+  --border-strong: #505050;
   --text-primary: #f4f4f5;
   --text-secondary: #d4d4d8;
-  --text-muted: #a1a1aa;
-  --text-subtle: #71717a;
-
-  --shadow-composer: 0 20px 56px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  --shadow-popover: 0 20px 50px rgba(0, 0, 0, 0.7);
-  --shadow-card: 0 18px 48px rgba(0, 0, 0, 0.48);
-
-  --scrollbar-thumb: rgba(255, 255, 255, 0.14);
-  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.24);
+  --text-muted: #b0b0b0;
+  --text-subtle: #9c9c9c;
+  --shadow-composer: 0 0 52px -10px var(--accent-glow), 0 0 22px -7px var(--accent-glow-soft), 0 20px 56px #000000a6, inset 0 1px 0 #ffffff0f;
+  --shadow-popover: 0 20px 50px #000000b3;
+  --shadow-card: 0 18px 48px #0000007a;
+  --scrollbar-thumb: #ffffff24;
+  --scrollbar-thumb-hover: #ffffff3d;
 }
 
 :root[data-surface="paper"] {
@@ -241,7 +237,7 @@ html, body { margin: 0; width: 100%; overflow: hidden; }
 
 @media (max-width: 767px) {
   .lulu-main-expanded-sidebar { position: absolute; inset-block: 0; inset-inline-start: 0; z-index: 40; width: min(260px, 90%); }
-  .lulu-main-collapsed-sidebar { width: 48px; }
+  .lulu-main-collapsed-sidebar { display: none; }
 }
 
 /* Subtle themed scrollbar */
@@ -382,11 +378,10 @@ html, body { margin: 0; width: 100%; overflow: hidden; }
   container-type: inline-size;
 }
 
-/* A single-line dock for short text, even on phones. On exceptionally narrow
-   containers or while Live adds controls, keep full-size reachable actions
-   and let text take a full row instead of collapsing it to zero width. */
+/* Single-line dock on wide containers; full-width text above compact controls on narrow containers. */
 .lulu-composer-text { min-width: 0; }
-.lulu-composer-input { overflow-wrap: anywhere; white-space: pre-wrap; }
+.lulu-composer-input { overflow-wrap: anywhere; white-space: pre-wrap; text-align: left; }
+.lulu-composer-input:placeholder-shown { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
 @container (max-width: 519px) {
   .lulu-composer-controls { gap: 3px; padding-inline: 6px; }
   .lulu-composer-tools { gap: 0; min-width: 0; }
@@ -396,10 +391,10 @@ html, body { margin: 0; width: 100%; overflow: hidden; }
   .lulu-composer-shield,.lulu-composer-profile { position: static; }
   .lulu-composer-menu { inset-inline: 8px; bottom: calc(100% + 4px); width: auto; max-height: min(50dvh,320px); overflow-y: auto; }
   .lulu-composer-input { font-size: 16px; }
-  .lulu-composer-controls[data-live-active="true"] { display: grid; grid-template-columns: minmax(0,1fr) auto; }
-  .lulu-composer-controls[data-live-active="true"] .lulu-composer-text { grid-column: 1 / -1; grid-row: 1; }
-  .lulu-composer-controls[data-live-active="true"] .lulu-composer-tools { flex-wrap: wrap; grid-column: 1; grid-row: 2; }
-  .lulu-composer-controls[data-live-active="true"] .lulu-composer-send { grid-column: 2; grid-row: 2; align-self: end; }
+   .lulu-composer-controls { display: grid; grid-template-columns: minmax(0,1fr) auto; }
+   .lulu-composer-controls .lulu-composer-text { grid-column: 1 / -1; grid-row: 1; padding-inline: 4px; }
+   .lulu-composer-controls .lulu-composer-tools { flex-wrap: wrap; grid-column: 1; grid-row: 2; }
+   .lulu-composer-controls .lulu-composer-send { grid-column: 2; grid-row: 2; align-self: end; }
 }
 @container (max-width: 309px) {
   .lulu-composer-controls { display: grid; grid-template-columns: minmax(0,1fr) auto; }
@@ -414,3 +409,17 @@ html, body { margin: 0; width: 100%; overflow: hidden; }
   }
 }
 
+
+/* Decorative home illumination is separate from the static mascot and user companion gallery. */
+.lulu-empty-ambient { isolation: isolate; }
+.lulu-empty-wave { pointer-events: none; z-index: -1; position: absolute; inset: 0; overflow: hidden; }
+.lulu-empty-wave > div { background: radial-gradient(ellipse at 43% 52%, var(--accent-glow-soft) 0%, transparent 66%); opacity: .19; transform-origin: 50%; border-radius: 48% 52% 62% 38%; width: 125%; height: 70%; animation: 24s ease-in-out infinite alternate lulu-ambient-wave; position: absolute; top: 12%; left: -15%; }
+.lulu-empty-wave > div + div { opacity: .13; background: radial-gradient(ellipse at 60% 35%, var(--accent-glow) 0%, transparent 65%); width: 115%; height: 56%; animation: 30s ease-in-out infinite alternate-reverse lulu-ambient-wave; top: 40%; left: 5%; }
+.lulu-empty-portrait-halo { pointer-events: none; background: radial-gradient(circle, transparent 32%, var(--accent-glow) 48%, var(--accent-glow-soft) 57%, transparent 74%); opacity: .52; transform-origin: 50%; border-radius: 50%; animation: 6s ease-in-out infinite lulu-portrait-breathe; position: absolute; inset: -18px; }
+@keyframes lulu-ambient-wave { from { transform: translate(0, 0) rotate(-8deg); } to { transform: translate(4%, -3%) rotate(9deg); } }
+@keyframes lulu-portrait-breathe { 0%, 100% { opacity: .42; transform: scale(.98); } 50% { opacity: .62; transform: scale(1.05); } }
+.lulu-empty-ambient:focus-within .lulu-empty-wave > div, .lulu-empty-ambient:focus-within .lulu-empty-portrait-halo { animation-play-state: paused; }
+:root[data-surface="paper"] .lulu-empty-wave { display: none; }
+:root:not([data-surface="paper"]) .lulu-composer-live:is([aria-label="Go Live"],[aria-label="Connecting to Live"]):not(:disabled) { background: color-mix(in srgb, var(--accent) 25%, var(--bg-composer)); border-color: var(--accent-ring); box-shadow: 0 0 16px var(--accent-glow-soft); }
+@media (max-width: 639px) { .lulu-empty-wave > div { opacity: .16; } .lulu-empty-wave > div + div { display: none; } }
+@media (prefers-reduced-motion: reduce) { .lulu-empty-wave > div, .lulu-empty-portrait-halo { animation: none; } }

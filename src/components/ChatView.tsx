@@ -11,6 +11,8 @@ import {
   ExternalLink,
   FileText,
   Radio,
+  PanelLeftOpen,
+  Sparkles,
   XCircle,
 } from 'lucide-react';
 import type { ChatMessage, ModelProfile, ShieldTier } from '../shared/types';
@@ -60,6 +62,7 @@ interface ChatViewProps {
   liveError: { status?: number; code?: string; message: string } | null;
   onApproveTool: (approvalId: string, decision: 'approve' | 'deny') => Promise<void>;
   onOpenMcpSettings: () => void;
+  onOpenSidebar: () => void;
   composer: React.ReactNode;
 }
 
@@ -134,6 +137,7 @@ export function ChatView({
   liveError,
   onApproveTool,
   onOpenMcpSettings,
+  onOpenSidebar,
   composer,
 }: ChatViewProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -151,13 +155,14 @@ export function ChatView({
       {/* Minimal distinct workspace bar */}
       <header className="relative z-10 flex h-12 shrink-0 items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/85 backdrop-blur-md px-3 sm:px-5">
         <div className="flex items-center gap-2.5 min-w-0">
-          <LuluEmblem size="xs" />{companionOwnerId&&<CompanionDisplay key={companionOwnerId} owner={companionOwnerId}/>}
+          <button type="button" aria-label="Expand sidebar" onClick={onOpenSidebar} className="shrink-0 rounded-md p-1.5 hover:bg-[var(--bg-chip-hover)] md:hidden"><PanelLeftOpen className="h-5 w-5" /></button>
+          <Sparkles className="h-4 w-4 shrink-0 text-[var(--accent-text)]" aria-hidden="true" />{companionOwnerId&&<CompanionDisplay key={companionOwnerId} owner={companionOwnerId}/>}
           <span className="min-w-0 truncate text-[13px] font-medium text-[var(--text-primary)]">
             {conversationTitle || PRODUCT_NAME}
           </span>
         </div>
 
-        {canManageTools&&<button type="button" onClick={onOpenMcpSettings} title="Configure Tools & MCP" aria-label="Configure Tools & MCP" className="flex shrink-0 items-center gap-2 text-xs text-[var(--text-muted)] hover:text-[var(--accent-text)]">
+        {canManageTools&&<button type="button" onClick={onOpenMcpSettings} title="Configure Tools & MCP" aria-label="Configure Tools & MCP" className="flex shrink-0 items-center gap-1.5 text-[10px] sm:gap-2 sm:text-xs text-[var(--text-muted)] hover:text-[var(--accent-text)]">
           <span>{builtinToolCount===null||connectedToolCount===null?'Tools unavailable':`${builtinToolCount+connectedToolCount} tools`}</span>
           <span className="text-[var(--text-subtle)]">·</span>
           <span>{pendingApprovalCount===null?'Approvals unknown':`${pendingApprovalCount} pending`}</span><CapabilityLabel level="admin"/>
@@ -202,12 +207,13 @@ export function ChatView({
 
       {showEmpty ? (
         /* Distinct Lulu Chat centered empty canvas with emblem-scoped rim halo (never tinting the full canvas) */
-        <div className="lulu-chat-empty relative z-10 flex min-h-0 flex-1 flex-col items-center justify-center px-3 sm:px-6 pb-8">
-          <div className="mb-10 flex flex-col items-center text-center max-w-lg">
+        <div className="lulu-chat-empty lulu-empty-ambient relative z-10 flex min-h-0 flex-1 flex-col items-center justify-center px-3 sm:px-6 pb-6 sm:pb-12">
+          <div className="lulu-empty-wave" aria-hidden="true"><div/><div/></div>
+          <div className="mb-6 sm:mb-10 flex shrink-0 flex-col items-center text-center max-w-lg">
             <div className="relative mb-6">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-4 rounded-full bg-[var(--accent-glow-soft)] blur-xl"
+                className="lulu-empty-portrait-halo"
               />
               <LuluEmblem size="lg" className="relative" />
             </div>

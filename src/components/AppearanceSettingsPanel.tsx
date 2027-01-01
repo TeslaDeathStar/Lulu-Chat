@@ -79,8 +79,8 @@ function SurfaceMiniPreview({ mode }: { mode: SurfaceMode }) {
     return (
       <div className="relative h-20 w-full overflow-hidden rounded-lg border border-[var(--border-default)] flex">
         {/* Left half: Obsidian */}
-        <div className="flex w-1/2 h-full bg-[#0b0b0e]">
-          <div className="w-5 h-full bg-[#101014] border-r border-white/10 p-1 space-y-1">
+        <div className="flex w-1/2 h-full bg-[#181818]">
+          <div className="w-5 h-full bg-[#202020] border-r border-white/10 p-1 space-y-1">
             <div className="h-1.5 w-3 rounded-sm bg-white/20" />
             <div className="h-1 w-2.5 rounded-sm bg-white/10" />
             <div className="h-1 w-3 rounded-sm bg-white/10" />
@@ -90,7 +90,7 @@ function SurfaceMiniPreview({ mode }: { mode: SurfaceMode }) {
               <div className="h-1.5 w-10 rounded-sm bg-white/25" />
               <div className="h-1 w-7 rounded-sm bg-white/10" />
             </div>
-            <div className="h-4 w-full rounded-md border border-white/10 bg-[#14141b]" />
+            <div className="h-4 w-full rounded-md border border-white/10 bg-[#282828]" />
           </div>
         </div>
         {/* Right half: Paper */}
@@ -114,14 +114,14 @@ function SurfaceMiniPreview({ mode }: { mode: SurfaceMode }) {
     <div
       className={`h-20 w-full overflow-hidden rounded-lg border flex ${
         isDark
-          ? 'bg-[#0b0b0e] border-white/10'
+          ? 'bg-[#181818] border-white/10'
           : 'bg-[#f7f6f3] border-zinc-900/12'
       }`}
     >
       <div
         className={`w-10 h-full border-r p-1.5 space-y-1.5 ${
           isDark
-            ? 'bg-[#101014] border-white/[0.08]'
+            ? 'bg-[#202020] border-white/[0.08]'
             : 'bg-[#efeee9] border-zinc-900/[0.08]'
         }`}
       >
@@ -147,7 +147,7 @@ function SurfaceMiniPreview({ mode }: { mode: SurfaceMode }) {
         <div
           className={`h-5 w-full rounded-md border px-1.5 flex items-center justify-between ${
             isDark
-              ? 'bg-[#14141b] border-white/12'
+              ? 'bg-[#282828] border-white/12'
               : 'bg-white border-zinc-900/12'
           }`}
         >
