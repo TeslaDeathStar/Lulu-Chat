@@ -1,12 +1,25 @@
 {
-  "original_commit": "66d72cd4811faac13fae1cf76825be247f1cbc06",
-  "original_path": "src/assets/images/lulu_lifelike_emblem_1798449302097.jpg",
-  "release_path": "public/lulu-original.jpg",
-  "git_blob_sha1": "d26731ffbd82b913991c5fb5c854ee43b62fc60f",
-  "sha256": "9c17b24188eb07dc9e41faf78eee82d60a6ec88ba109d2d76bb5c668e901dde6",
-  "bytes": 528351,
-  "size": "1024x1024",
-  "provenance": "Exact canonical lifelike Lulu JPEG first added in the recorded source commit; retained byte-for-byte. Embedded strings identify Google Generative AI creation, trainedAlgorithmicMedia, Google C2PA and SynthID. Not independent cryptographic validation; owner confirmed the intended fictional generated Lulu portrait matches current private app appearance. Owner believes Gemini generated Lulu originally and ChatGPT reused it. No independent third-party-rights clearance implied.",
-  "official_terms": "https://ai.google.dev/gemini-api/terms",
-  "excluded": "Earlier illustrated emblem retained in beta.1 only. No bundled pets, personal or imported artwork."
+  "release_path": "public/lulu-original.png",
+  "source": "Owner-supplied exact fictional Lulu standing portrait PNG, selected for all Lulu apps. Supplied file preserved byte-for-byte; no independent generation/signature or third-party-rights determination.",
+  "sha256": "80a0074d07b52db944b0552f9a6a85b58097dbd219559687f5703568e3a119a3",
+  "bytes": 480812,
+  "size": "1205x1305",
+  "crop": {
+    "release_path": "public/lulu-face.png",
+    "source_pixel_box": [
+      431,
+      0,
+      791,
+      360
+    ],
+    "size": "360x360",
+    "sha256": "55634af289d8304611f5dd54c603616665e16b3fd11c1074bf0295805c69aaa3",
+    "bytes": 143811,
+    "operation": "Lossless source-pixel crop for close-up and icons; no new artwork."
+  },
+  "previous_asset": {
+    "retained_in": "v0.1.0-beta.2",
+    "sha256": "9c17b24188eb07dc9e41faf78eee82d60a6ec88ba109d2d76bb5c668e901dde6"
+  },
+  "excluded": "No other bundled art, user pictures, companions or pets."
 }

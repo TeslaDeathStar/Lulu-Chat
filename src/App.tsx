@@ -1280,6 +1280,7 @@ export default function App() {
             builtinToolCount={builtinToolCount}
             pendingApprovalCount={pendingApprovalCount}
             liveState={liveState}
+            localVoiceActive={localVoicePhase!=='idle'}
             liveMeta={liveMeta}
             liveError={liveError}
             onApproveTool={handleApproveTool}

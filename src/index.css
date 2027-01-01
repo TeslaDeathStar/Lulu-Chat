@@ -423,3 +423,10 @@ html, body { margin: 0; width: 100%; overflow: hidden; }
 :root:not([data-surface="paper"]) .lulu-composer-live:is([aria-label="Go Live"],[aria-label="Connecting to Live"]):not(:disabled) { background: color-mix(in srgb, var(--accent) 25%, var(--bg-composer)); border-color: var(--accent-ring); box-shadow: 0 0 16px var(--accent-glow-soft); }
 @media (max-width: 639px) { .lulu-empty-wave > div { opacity: .16; } .lulu-empty-wave > div + div { display: none; } }
 @media (prefers-reduced-motion: reduce) { .lulu-empty-wave > div, .lulu-empty-portrait-halo { animation: none; } }
+
+/* Full original standing character on welcome; same source-pixel face crop during real Live. */
+.lulu-welcome-portrait { display: block; position: relative; width: auto; height: clamp(220px, 40vh, 360px); max-width: min(100%, 390px); object-fit: contain; filter: drop-shadow(0 0 18px var(--accent-glow-soft)); }
+.lulu-live-portrait { width: 128px; height: 128px; }
+.lulu-live-portrait-strip .lulu-live-portrait { width: 88px; height: 88px; }
+@media (max-width: 639px) { .lulu-welcome-portrait { height: clamp(180px, 40dvh, 340px); } .lulu-live-portrait-strip .lulu-live-portrait { width: 64px; height: 64px; } }
+@media (max-height: 520px) { .lulu-welcome-portrait { height: clamp(120px, 31vh, 160px); } .lulu-live-portrait { width: 88px; height: 88px; } }

@@ -1,8 +1,14 @@
-# Lulu Chat 0.1.0-beta.2 — verified source beta
+# Lulu Chat 0.1.0-beta.3 — verified source beta
 
 This is a source-only beta. Original application code and software documentation are licensed under MIT, copyright Frank Lee. Artwork and third-party material have separate terms (ARTWORK.md and THIRD_PARTY_NOTICES.md). No binary installer, hosted service, or external-provider certification is included.
 
-## Beta.2 visual verification
+## Beta.3 isolated source and independent browser checks
+
+- Fresh frozen dependencies, TypeScript and production Vite build passed. Focused SSR/pixel-exact crop, real active-Live presentation selection, responsive viewport and workspace restoration tests passed. No backend or dependency changes. All 26 backend TypeScript files, including server entrypoint, and dependency lock are byte-identical to beta.2.
+- Independent actual 1440×900 and 390×844 browser: full standing pose head-to-boots, mobile navigation/settings refresh, no overflow; exact face-only native Live view with real synthetic loopback WebSocket typed transcript saved and End Live/reopen. Normal chat retry/recovery and continued persisted history, member isolation, and optional companion import/render/refresh and second-member isolation passed. No physical microphone or remote model calls. Selected-model Live portrait path covered by source SSR, not a separate physical voice browser test. No bundled companion.
+- Independent test harness timing-only waits resolved navigation readiness races, with no product source changes. Logs SHA256 67f7c49b30e5a2db1623c7bdd31dc678ddd01307d810c32b8af7a0cb0dc60e06 (Live visual), 9b1ff99d9adfe65322960b0642c3897dc728423c660cd3c72ece10d08ad9dfe6 (companion). Six authentic screenshots are PNG metadata-free. Exact build JS SHA239e02102429a0147e89d35bf3f3d5e8d6c920ce04b2d268f2723aa7025a1005 CSS02b30e3f883f52d62509ac0682efebcc29b239d537baf1251816c85025b8bde3.
+
+## Previously verified beta.2 visuals
 
 - Fresh frozen 278-package installation, TypeScript, Vite production build, React SSR compact composer, mobile viewport and workspace restoration tests passed. All 26 backend TypeScript files and the dependency lock match beta.1 byte-for-byte.
 - Independent isolated browser at 1440×900 and 390×844: exact lifelike portrait and themed surfaces, wide single-row composer and narrow full-width text row, no mobile overflow, header sidebar expand in chat and settings, restored settings route. Ordinary member protections and default Gemini denial remained active. A genuine local disposable file read produced a normal tool receipt; no remote model or private account was used.
@@ -27,7 +33,7 @@ Gemini starts disabled for all users. The server requires an explicitly eligible
 
 ## Provenance and release limitations
 
-- Exact selected lifelike 1024x1024 Lulu JPEG, source Git blob d26731ffbd82b913991c5fb5c854ee43b62fc60f, SHA256 9c17b24188eb07dc9e41faf78eee82d60a6ec88ba109d2d76bb5c668e901dde6. Observed embedded Google Generative AI/C2PA/SynthID assertions, not independent cryptographic validation. Only this bundled artwork; no user-imported artwork/history/configuration.
+- Beta.3 original owner-supplied 1205×1305 standing Lulu PNG SHA256 80a0074d07b52db944b0552f9a6a85b58097dbd219559687f5703568e3a119a3 and exact face crop; see provenance record. No other bundled art, private account images, or pets. Beta.2 lifelike JPEG remains preserved in immutable beta.2 history.
 - Source-only dependency inventory and 283 packaged notice documents included. Seven installed package/version records lacked standalone packaged notices; exact known related esbuild parent references recorded. Optional platforms/native component obligations remain a binary-distribution gate. No third-party code binaries included.
 - Public source beta is not certified on macOS/Windows/mobile-native installers or arbitrary hosts. No unsupported worker, external provider, device or remote connection is advertised as verified.
 - Future release gates: independent vulnerability/advisory review, target OS installer/signing and complete native/optional notices, actual operator-approved provider and physical microphone/device tests, and strict SSH/stdio worker qualification. No security-compliance guarantee.

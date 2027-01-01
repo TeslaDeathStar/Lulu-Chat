@@ -1,4 +1,4 @@
-const emblemSrc = '/lulu-original.jpg';
+const emblemSrc = '/lulu-face.png';
 
 interface LuluEmblemProps {
   size?: 'xs' | 'sm' | 'md' | 'lg';
@@ -28,10 +28,15 @@ export function LuluEmblem({ size = 'lg', className = '' }: LuluEmblemProps) {
     >
       <img
         src={emblemSrc}
-        alt="Lulu Chat emblem"
+        alt="Lulu face portrait"
         referrerPolicy="no-referrer"
         className="h-full w-full rounded-full object-cover object-top"
       />
     </div>
   );
+}
+
+/** Default branding only; independent of the optional per-account companion. */
+export function LuluWelcomePortrait() {
+  return <img src="/lulu-original.png" alt="Lulu standing portrait" referrerPolicy="no-referrer" className="lulu-welcome-portrait" />;
 }

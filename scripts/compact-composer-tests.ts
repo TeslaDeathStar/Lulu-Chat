@@ -51,6 +51,21 @@ try{
  const gate=renderToStaticMarkup(React.createElement(ChatView,{canManageTools:true,sidebarCollapsed:true,onOpenSidebar:noop,messages:[],activeProfile:prof,shieldTier:'approve_for_me',connectedToolCount:9,builtinToolCount:5,pendingApprovalCount:2,liveState:'idle',liveMeta:null,liveError:null,onApproveTool:async()=>{},onOpenMcpSettings:noop,composer:React.createElement(Composer,props)}));
  assert.doesNotMatch(gate,/One user\. One place\.|MCP tools active|Shield: Approve for me<\/span>/);
  assert.match(gate,/14 tools.*2 pending/);
+ assert.match(gate,/src="\/lulu-original\.png" alt="Lulu standing portrait"/);
+ const branding=(patch:Record<string,unknown>={})=>renderToStaticMarkup(React.createElement(ChatView,{canManageTools:false,onOpenSidebar:noop,messages:[],activeProfile:prof,shieldTier:'ask',connectedToolCount:null,builtinToolCount:null,pendingApprovalCount:null,liveState:'idle',liveMeta:null,liveError:null,onApproveTool:async()=>{},onOpenMcpSettings:noop,composer:null,...patch}));
+ for(const active of [{liveState:'connecting'},{liveState:'connected'},{localVoiceActive:true}]){
+   const markup=branding(active);assert.match(markup,/src="\/lulu-face\.png" alt="Lulu face portrait"/);assert.doesNotMatch(markup,/Lulu standing portrait/);
+ }
+ assert.match(branding({liveState:'failed'}),/Lulu standing portrait/);
+ const full=fs.readFileSync('public/lulu-original.png'),face=fs.readFileSync('public/lulu-face.png');
+ const {default:sharp}=await import('sharp');
+ const originalPixels=await sharp(full).extract({left:431,top:0,width:360,height:360}).raw().toBuffer();
+ assert.deepEqual(await sharp(face).raw().toBuffer(),originalPixels,'face view uses exact pixels, no generated alteration');
+ const fullMeta=await sharp(full).metadata();assert.equal(fullMeta.width,1205);assert.equal(fullMeta.height,1305);
+ assert.equal((await sharp(face).metadata()).width,360);
+ const manifest=JSON.parse(fs.readFileSync('public/manifest.webmanifest','utf8'));
+ assert.equal(manifest.icons[0].src,'/lulu-face.png');assert.equal(manifest.icons[0].sizes,'360x360');
+
  const unknown=renderToStaticMarkup(React.createElement(ChatView,{canManageTools:true,sidebarCollapsed:true,onOpenSidebar:noop,messages:[],activeProfile:prof,shieldTier:'ask',connectedToolCount:null,builtinToolCount:null,pendingApprovalCount:null,liveState:'idle',liveMeta:null,liveError:null,onApproveTool:async()=>{},onOpenMcpSettings:noop,composer:null}));
  assert.match(unknown,/Tools unavailable.*Approvals unknown/);
  const switcher=renderToStaticMarkup(React.createElement(AppSwitcher,{activeId:'lulu',brand:React.createElement('span'),label:'Lulu Chat'}));assert.match(switcher,/aria-label="Switch app"/);

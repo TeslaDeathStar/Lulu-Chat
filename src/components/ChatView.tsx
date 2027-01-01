@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import type { ChatMessage, ModelProfile, ShieldTier } from '../shared/types';
 import type { LiveConnectionState } from '../lib/liveClient';
-import { LuluEmblem } from './LuluEmblem';
+import { LuluEmblem, LuluWelcomePortrait } from './LuluEmblem';
 import {fetchEdgeAudio} from '../lib/api';
 import { ToolTimeline } from './ToolTimeline';
 
@@ -58,6 +58,7 @@ interface ChatViewProps {
   builtinToolCount: number | null;
   pendingApprovalCount: number | null;
   liveState: LiveConnectionState;
+  localVoiceActive?: boolean;
   liveMeta: { model?: string; voiceName?: string; endpoint?: string } | null;
   liveError: { status?: number; code?: string; message: string } | null;
   onApproveTool: (approvalId: string, decision: 'approve' | 'deny') => Promise<void>;
@@ -133,6 +134,7 @@ export function ChatView({
   builtinToolCount,
   pendingApprovalCount,
   liveState,
+  localVoiceActive=false,
   liveMeta,
   liveError,
   onApproveTool,
@@ -149,6 +151,7 @@ export function ChatView({
   }, [messages]);
 
   const showEmpty = messages.length === 0;
+  const showLivePortrait=localVoiceActive||liveState==='connecting'||liveState==='connected';
 
   return (
     <div className="relative flex h-full flex-col overflow-hidden bg-[var(--bg-canvas)]">
@@ -210,12 +213,12 @@ export function ChatView({
         <div className="lulu-chat-empty lulu-empty-ambient relative z-10 flex min-h-0 flex-1 flex-col items-center justify-center px-3 sm:px-6 pb-6 sm:pb-12">
           <div className="lulu-empty-wave" aria-hidden="true"><div/><div/></div>
           <div className="mb-6 sm:mb-10 flex shrink-0 flex-col items-center text-center max-w-lg">
-            <div className="relative mb-6">
+            <div className="relative mb-4">
               <div
                 aria-hidden="true"
                 className="lulu-empty-portrait-halo"
               />
-              <LuluEmblem size="lg" className="relative" />
+              {showLivePortrait?<LuluEmblem size="lg" className="relative lulu-live-portrait" />:<LuluWelcomePortrait />}
             </div>
 
             <h1 className="text-[28px] font-semibold tracking-tight text-[var(--text-primary)]">
@@ -230,6 +233,7 @@ export function ChatView({
       ) : (
         /* Active conversation thread + bottom composer */
         <>
+          {showLivePortrait&&<div className="lulu-live-portrait-strip flex shrink-0 justify-center py-2" aria-label="Lulu Live portrait"><LuluEmblem size="lg" className="lulu-live-portrait"/></div>}
           <div ref={scrollRef} className="relative z-10 flex-1 overflow-y-auto px-4 sm:px-6 pt-7 pb-10">
             <div className="mx-auto max-w-3xl space-y-7">
               {messages.map((msg) => {
