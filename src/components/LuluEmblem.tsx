@@ -1,11 +1,13 @@
-const emblemSrc = '/lulu-face.png';
+const emblemSrc = '/lulu-logo.png';
+const livePortraitSrc = '/lulu-face.png';
 
 interface LuluEmblemProps {
   size?: 'xs' | 'sm' | 'md' | 'lg';
   className?: string;
+  livePortrait?: boolean;
 }
 
-export function LuluEmblem({ size = 'lg', className = '' }: LuluEmblemProps) {
+export function LuluEmblem({ size = 'lg', className = '', livePortrait = false }: LuluEmblemProps) {
   const dims =
     size === 'xs'
       ? 'h-5 w-5'
@@ -27,8 +29,8 @@ export function LuluEmblem({ size = 'lg', className = '' }: LuluEmblemProps) {
       className={`relative shrink-0 rounded-full overflow-hidden bg-[var(--bg-surface)] ${rimClass} ${dims} ${className}`}
     >
       <img
-        src={emblemSrc}
-        alt="Lulu face portrait"
+        src={livePortrait ? livePortraitSrc : emblemSrc}
+        alt={livePortrait ? 'Lulu face portrait' : 'Lulu Chat portrait'}
         referrerPolicy="no-referrer"
         className="h-full w-full rounded-full object-cover object-top"
       />

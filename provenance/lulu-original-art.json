@@ -1,6 +1,6 @@
 {
   "release_path": "public/lulu-original.png",
-  "source": "Owner-supplied exact fictional Lulu standing portrait PNG, selected for all Lulu apps. Supplied file preserved byte-for-byte; no independent generation/signature or third-party-rights determination.",
+  "source": "Owner-supplied exact fictional Lulu standing portrait PNG. Supplied file preserved byte-for-byte; no independent generation/signature or third-party-rights determination.",
   "sha256": "80a0074d07b52db944b0552f9a6a85b58097dbd219559687f5703568e3a119a3",
   "bytes": 480812,
   "size": "1205x1305",
@@ -15,7 +15,7 @@
     "size": "360x360",
     "sha256": "55634af289d8304611f5dd54c603616665e16b3fd11c1074bf0295805c69aaa3",
     "bytes": 143811,
-    "operation": "Lossless source-pixel crop for close-up and icons; no new artwork."
+    "operation": "Lossless source-pixel crop for Classic Live; no new artwork."
   },
   "previous_asset": {
     "retained_in": "v0.1.0-beta.2",
@@ -28,5 +28,12 @@
     "bytes": 1753168,
     "size": "1254x1254",
     "source": "Owner-supplied static seated Lulu Support Desk artwork, preserved byte-for-byte; no separate ownership/signature determination."
+  },
+  "official_logo": {
+    "release_path": "public/lulu-logo.png",
+    "source": "Owner-supplied exact professional mock-neck Lulu portrait PNG, expressly selected as the official logo. Preserved byte-for-byte.",
+    "sha256": "f554368111b84dbac4678e217717ec8c59d4964075f0ce8bd11eb5d6e5fd61b6",
+    "bytes": 4681028,
+    "size": "2048x2048"
   }
 }

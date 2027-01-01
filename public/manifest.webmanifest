@@ -8,8 +8,8 @@
   "theme_color": "#181818",
   "icons": [
     {
-      "src": "/lulu-face.png",
-      "sizes": "360x360",
+      "src": "/lulu-logo.png",
+      "sizes": "2048x2048",
       "type": "image/png",
       "purpose": "any"
     }

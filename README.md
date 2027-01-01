@@ -1,4 +1,4 @@
-<p align="center"><img src="public/lulu-face.png" alt="Lulu Chat portrait" width="112"></p>
+<p align="center"><img src="public/lulu-logo.png" alt="Lulu Chat portrait" width="112"></p>
 <h1 align="center">Lulu Chat</h1>
 <p align="center"><strong>Your self-hosted AI chat workspace.</strong></p>
 <p align="center"><a href="LICENSE">MIT-licensed source</a> · v0.1.0-beta.4 · <a href="#isolated-local-installation">Installation</a></p>
