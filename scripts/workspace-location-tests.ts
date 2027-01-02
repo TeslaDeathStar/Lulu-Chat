@@ -7,6 +7,7 @@ const anotherTab={getItem:()=>null,setItem:()=>{},removeItem:()=>{}};
 const loc:WorkspaceLocation={nav:'settings',settingsTab:'appearance',conversationId:'chat1',profileId:'profile2'};
 saveWorkspaceLocation('fixture-owner',loc,tab);
 assert.deepEqual(readWorkspaceLocation('FIXTURE-OWNER',tab),loc);
+saveWorkspaceLocation('fixture-owner',{...loc,settingsTab:'providers'},tab);assert.equal(readWorkspaceLocation('fixture-owner',tab).settingsTab,'providers');saveWorkspaceLocation('fixture-owner',loc,tab);
 assert.equal(readWorkspaceLocation('fixture-member',tab).nav,'chat');
 assert.equal(readWorkspaceLocation('fixture-owner',anotherTab).nav,'chat');
 const profiles=[{id:'profile1'},{id:'profile2'}] as ModelProfile[];

@@ -2,7 +2,8 @@ import {ModelProvidersPanel,ProviderConnectionPicker} from './ModelProvidersPane
 import {CompanionSettings} from './CompanionSettings';
 import {LivePresentationSettings} from './LivePresentationSettings';
 import {CapabilityLabel} from './CapabilityLabel';
-import {permittedSettingsTab,roleLabel} from '../lib/rolePresentation';
+import {settingsLabels,settingsDescriptions} from './SettingsNavigation';
+import {permittedSettingsTab} from '../lib/rolePresentation';
 import { useEffect, useState } from 'react';
 import {
   AlertCircle,
@@ -16,8 +17,6 @@ import {
   Globe,
   KeyRound,
   LogOut,
-  Palette,
-  Plug,
   Plus,
   RefreshCw,
   Search,
@@ -25,7 +24,6 @@ import {
   Shield,
   ShieldAlert,
   ShieldCheck,
-  SlidersHorizontal,
   Terminal,
   Trash2,
   UserPlus,
@@ -67,12 +65,13 @@ import {
   updateProfile,
 } from '../lib/api';
 import { AppearanceSettingsPanel } from './AppearanceSettingsPanel';
-import { LuluEmblem } from './LuluEmblem';
 
-export type SettingsTab = 'profiles' | 'mcp' | 'shield' | 'appearance';
+
+export type SettingsTab = 'profiles' | 'providers' | 'mcp' | 'shield' | 'appearance';
 
 interface SettingsViewProps {
   companionOwnerId?:string;
+  onOpenSettingsNavigation?:()=>void;
   initialTab?: SettingsTab;
   onTabChanged?: (tab:SettingsTab)=>void;
   profiles: ModelProfile[];
@@ -127,20 +126,14 @@ const PROVIDER_TYPES: Array<{ id: ProviderType; label: string; hint: string }> =
   },
 ];
 
+function SettingsPageToolbar({onOpen}:{onOpen?:()=>void}){return onOpen?<div className="lulu-settings-mobile-toolbar"><button id="open-settings-navigation" type="button" aria-label="Open settings navigation" aria-controls="settings-navigation" onClick={onOpen} className="rounded-lg flex items-center gap-2 px-2 py-2 text-sm hover:bg-[var(--bg-surface-hover)] focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)]"><ChevronDown className="h-4 w-4 rotate-90" aria-hidden="true"/>Settings</button></div>:null;}
+function SettingsPageHeading({tab,member=false}:{tab:SettingsTab;member?:boolean}){return <header className="lulu-settings-heading"><h1 id="settings-page-heading" tabIndex={-1} className="font-semibold tracking-tight focus:outline-none">{settingsLabels[tab]}</h1><p className="text-sm text-[var(--text-muted)]">{member&&tab==='profiles'?'Choose an available model profile for chat.':settingsDescriptions[tab]}</p></header>;}
 export function SettingsView(props:SettingsViewProps){
   return props.userRole==='admin'?<AdminSettingsView key={props.username??'admin'} {...props}/>:<MemberSettingsView key={props.username??'member'} {...props}/>;
 }
-function MemberSettingsView({companionOwnerId,initialTab='profiles',onTabChanged,profiles,activeProfileId,onProfilesChanged,username,userRole,onSignOut,surfaceMode,resolvedSurface,accentSwatch,onChangeSurfaceMode,onChangeAccentSwatch}:SettingsViewProps){
- const [tab,setTab]=useState<'profiles'|'appearance'>(()=>initialTab==='appearance'?'appearance':'profiles');
- useEffect(()=>{const safe=initialTab==='appearance'?'appearance':'profiles';setTab(safe);if(initialTab!==safe)onTabChanged?.(safe)},[initialTab,onTabChanged]);
- const select=(value:'profiles'|'appearance')=>{setTab(value);onTabChanged?.(value)};
- return <div className="h-full overflow-y-auto px-6 py-8"><div className="mx-auto max-w-5xl space-y-6">
-  <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-5"><div className="flex items-center gap-3"><LuluEmblem size="md"/><div><h1 className="text-xl font-semibold">Settings</h1><p className="text-xs text-[var(--text-muted)]">{username||'Account'} · {roleLabel(userRole)}</p></div></div>
-   <div className="flex gap-1 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-1">
-    <button type="button" aria-pressed={tab==='profiles'} onClick={()=>select('profiles')} className={'rounded-lg px-3 py-1.5 text-xs '+(tab==='profiles'?'bg-[var(--bg-surface-active)]':'text-[var(--text-muted)]')}>Models <CapabilityLabel level="user"/></button>
-    <button type="button" aria-pressed={tab==='appearance'} onClick={()=>select('appearance')} className={'rounded-lg px-3 py-1.5 text-xs '+(tab==='appearance'?'bg-[var(--bg-surface-active)]':'text-[var(--text-muted)]')}>Appearance <CapabilityLabel level="user"/></button>
-   </div>
-  </header>
+function MemberSettingsView({companionOwnerId,onOpenSettingsNavigation,initialTab='profiles',profiles,activeProfileId,onProfilesChanged,userRole,onSignOut,surfaceMode,resolvedSurface,accentSwatch,onChangeSurfaceMode,onChangeAccentSwatch}:SettingsViewProps){
+ const tab=permittedSettingsTab(initialTab,userRole);
+ return <div className="lulu-settings-scroll"><SettingsPageToolbar onOpen={onOpenSettingsNavigation}/><div className="lulu-settings-content"><SettingsPageHeading tab={tab} member/>
   {tab==='profiles'&&<section aria-label="Available model profiles" className="space-y-3 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-4"><div className="flex items-center gap-2"><h2 className="text-sm font-semibold">Available model profiles</h2><CapabilityLabel level="user"/></div><p className="text-xs text-[var(--text-muted)]">Choose your model for chat. Service endpoints and model configuration are managed by your administrator.</p>
     {profiles.length===0?<p className="text-xs text-[var(--text-muted)]">No model profiles are configured for this account.</p>:profiles.map(p=><button key={p.id} type="button" aria-pressed={p.id===activeProfileId} onClick={()=>onProfilesChanged(profiles,p.id)} className={'flex w-full justify-between rounded-lg border p-2.5 text-left text-xs '+(p.id===activeProfileId?'border-[var(--accent-border)] bg-[var(--accent-soft)]':'border-[var(--border-subtle)] bg-[var(--bg-input)]')}><span>{p.name}</span><span className="text-[var(--text-muted)]">{p.id===activeProfileId?'Selected':'Select'}</span></button>)}
   </section>}
@@ -149,8 +142,8 @@ function MemberSettingsView({companionOwnerId,initialTab='profiles',onTabChanged
  </div></div>
 }
 function AdminSettingsView({
+  onOpenSettingsNavigation,
   companionOwnerId,  initialTab = 'profiles',
-  onTabChanged,
   profiles,
   activeProfileId,
   onProfilesChanged,
@@ -171,7 +164,7 @@ function AdminSettingsView({
   onChangeAccentSwatch,
 }: SettingsViewProps) {
   const isAdmin = userRole === 'admin';
-  const [activeTab, setActiveTab] = useState<SettingsTab>(()=>permittedSettingsTab(initialTab,userRole));
+  const activeTab=permittedSettingsTab(initialTab,userRole);
   const [savingIdle, setSavingIdle] = useState(false);
   const [idleError, setIdleError] = useState<string | null>(null);
   const [confirmWipe, setConfirmWipe] = useState(false);
@@ -189,9 +182,6 @@ function AdminSettingsView({
   const [userFormError, setUserFormError] = useState<string | null>(null);
   const [userSaving, setUserSaving] = useState(false);
 
-  useEffect(() => {
-    setActiveTab(permittedSettingsTab(initialTab,userRole));
-  }, [initialTab,userRole]);
 
   const loadSecurityAdminData = async () => {
     setSecurityLoading(true);
@@ -600,13 +590,6 @@ function AdminSettingsView({
     );
   });
 
-  const tabs: Array<{ id: SettingsTab; label: string; icon: typeof SlidersHorizontal }> = [
-    { id: 'profiles', label: 'Model Profiles', icon: SlidersHorizontal },
-    { id: 'mcp', label: 'MCP Tool Connector', icon: Plug },
-    { id: 'shield', label: 'Shield & Security', icon: ShieldCheck },
-    { id: 'appearance', label: 'Appearance', icon: Palette },
-  ];
-
   const inputClass =
     'w-full rounded-lg border border-[var(--border-default)] bg-[var(--bg-input)] px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-subtle)] focus:border-[var(--accent-border)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-ring)]';
   const monoInputClass =
@@ -615,62 +598,14 @@ function AdminSettingsView({
     'w-full rounded-lg border border-[var(--border-default)] bg-[var(--bg-input)] px-3 py-2 text-xs font-mono text-[var(--text-primary)] placeholder:text-[var(--text-subtle)] disabled:opacity-50 focus:border-[var(--accent-border)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-ring)]';
 
   return (
-    <div className="h-full overflow-y-auto px-6 py-8">
-      <div className="mx-auto max-w-5xl space-y-7">
-        {/* Header + Segmented Section Navigation */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
-          <div className="flex items-center gap-3.5 min-w-0">
-            <LuluEmblem size="md" />
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-baseline gap-2">
-                <h1 className="text-xl font-semibold tracking-tight text-[var(--text-primary)]">
-                  Administrator Settings
-                </h1>
-                {username && (
-                  <span className="font-mono text-xs text-[var(--text-subtle)] truncate">
-                    {username}
-                  </span>
-                )}
-              </div>
-              <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-                Configure model profiles, live MCP tool servers, Shield policies, and surface appearance.
-              </p>
-            </div>
-          </div>
-
-          <div className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-1">
-            {tabs.map((tab) => {
-              const Icon = tab.icon;
-              const active = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => {setActiveTab(tab.id);onTabChanged?.(tab.id);}}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] ${
-                    active
-                      ? 'bg-[var(--bg-surface-active)] text-[var(--text-primary)]'
-                      : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-                  }`}
-                >
-                  <Icon
-                    className={`h-3.5 w-3.5 ${
-                      active ? 'text-[var(--accent-text)]' : 'text-[var(--text-subtle)]'
-                    }`}
-                  />
-                  <span>{tab.label}</span><CapabilityLabel level={tab.id==='appearance'?'user':'admin'}/>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {isAdmin&&activeTab==='profiles'&&<div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5"><ModelProvidersPanel onConnectionsChanged={()=>setProviderRevision(v=>v+1)}/></div>}
+    <div className="lulu-settings-scroll"><SettingsPageToolbar onOpen={onOpenSettingsNavigation}/>
+      <div className="lulu-settings-content"><SettingsPageHeading tab={activeTab}/>
+        {isAdmin&&activeTab==='providers'&&<div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5"><ModelProvidersPanel onConnectionsChanged={()=>setProviderRevision(v=>v+1)}/></div>}
         {/* TAB 1: MODEL PROFILES */}
         {isAdmin&&activeTab === 'profiles' && (
-          <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <section className="grid lulu-settings-profile-grid gap-6 items-start">
             {/* Left profile list */}
-            <div className="lg:col-span-4 space-y-2.5">
+            <div className="lulu-profile-list min-w-0 space-y-2.5">
               <div className="flex items-center justify-between">
                 <h2 className="text-sm font-semibold text-[var(--text-secondary)]">Profiles</h2>
                 <button
@@ -724,7 +659,7 @@ function AdminSettingsView({
             {/* Right profile editor */}
             <form
               onSubmit={(e) => void handleSaveProfile(e)}
-              className="lg:col-span-8 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 space-y-5"
+              className="lulu-profile-editor min-w-0 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 space-y-5"
             >
               <div className="flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3.5">
                 <div>
@@ -764,7 +699,7 @@ function AdminSettingsView({
               )}
 
               <ProviderConnectionPicker revision={providerRevision} providerType={providerType} endpoint={localServiceUrl} connectionId={providerConnectionId} disabled={saving} onSelect={(type,url,id,modelIds)=>{const changed=type!==providerType||url!==localServiceUrl||id!==providerConnectionId;setProviderType(type);setLocalServiceUrl(url);setProviderConnectionId(id);if(changed)setAvailableToMembers(false);if(changed){setModel('');setVoiceName('');setVoices([]);setVoicesError(null);}setUpstreamModels((modelIds??[]).map(id=>({id,name:id})));setModelsSource(modelIds?.length?'last connection test':null);setModelsError(null);}}/>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid lulu-settings-grid-two gap-4">
                 <div>
                   <label className="block text-xs font-medium text-[var(--text-muted)] mb-1.5">
                     Profile Name
@@ -1055,7 +990,7 @@ function AdminSettingsView({
                   </div>
                 )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid lulu-settings-grid-two gap-4">
                   <div>
                     <label className="block text-xs font-medium text-[var(--text-muted)] mb-1.5">
                       Server Name
@@ -1102,7 +1037,7 @@ function AdminSettingsView({
 
                 {mcpTransport === 'stdio' ? (
                   <div className="space-y-3">
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div className="grid lulu-settings-grid-three gap-4">
                       <div>
                         <label className="block text-xs font-medium text-[var(--text-muted)] mb-1.5">
                           Executable
@@ -1302,7 +1237,7 @@ function AdminSettingsView({
               </div>
 
               {mcpSnapshot.builtinRuntime && (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div className="grid lulu-settings-grid-three gap-3">
                   <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 space-y-1">
                     <div className="flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)]">
                       <FolderLock className="h-3.5 w-3.5 text-[var(--accent-text)] shrink-0" />
@@ -1398,7 +1333,7 @@ function AdminSettingsView({
                   />
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid lulu-settings-grid-two gap-4">
                   <div>
                     <label className="block text-xs font-medium text-[var(--text-muted)] mb-1.5">
                       net_check &amp; http_request Host / CIDR Allowlist
@@ -1628,7 +1563,7 @@ function AdminSettingsView({
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+              <div className="grid lulu-settings-grid-three gap-3.5">
                 {(
                   [
                     {
@@ -1777,7 +1712,7 @@ function AdminSettingsView({
                   )}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <div className="flex flex-wrap items-center gap-2 max-w-full min-w-0">
                   <button
                     type="button"
                     onClick={onSignOut}
@@ -1789,7 +1724,7 @@ function AdminSettingsView({
                   <button
                     type="button"
                     onClick={() => setConfirmWipe((v) => !v)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-red-500/35 bg-red-500/10 px-3 py-1.5 text-xs font-medium text-red-700 dark:text-red-200 hover:bg-red-500/20 transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-red-500/35 bg-red-500/10 px-3 py-1.5 text-xs font-medium text-red-700 dark:text-red-200 hover:bg-red-500/20 transition-colors max-w-full whitespace-normal flex-wrap"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     Clear own history &amp; sign out <CapabilityLabel level="admin"/>
@@ -1870,7 +1805,7 @@ function AdminSettingsView({
                     onSubmit={(e) => void handleCreateUser(e)}
                     className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] p-4 space-y-3"
                   >
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="grid lulu-settings-grid-two gap-3">
                       <div>
                         <label className="block text-xs font-medium text-[var(--text-muted)] mb-1">
                           Username or Email
@@ -2005,7 +1940,7 @@ function AdminSettingsView({
                   auditEntries.map((ev) => (
                     <div key={ev.id} className="px-3.5 py-2 text-xs space-y-0.5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex items-center gap-1.5 font-mono">
+                        <div className="flex flex-wrap min-w-0 max-w-full items-center gap-1.5 font-mono break-all">
                           <span className="font-medium text-[var(--text-primary)]">
                             {ev.actorUsername}
                           </span>

@@ -1,7 +1,7 @@
 import type {SettingsTab} from '../components/SettingsView';
 import type {Conversation,ModelProfile} from '../shared/types';
 type StorageLike=Pick<Storage,'getItem'|'setItem'|'removeItem'>;
-const tabs=new Set<SettingsTab>(['profiles','mcp','shield','appearance']);
+const tabs=new Set<SettingsTab>(['profiles','providers','mcp','shield','appearance']);
 export interface WorkspaceLocation{nav:'chat'|'settings';settingsTab:SettingsTab;conversationId:string|null;profileId:string|null}
 const key=(account:string)=>'lulu.workspace.location.v1:'+encodeURIComponent(account.trim().toLowerCase());
 const id=(value:unknown):string|null=>typeof value==='string'&&value.length>0&&value.length<=200&&!value.startsWith('temporary-')?value:null;

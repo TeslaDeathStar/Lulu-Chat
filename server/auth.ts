@@ -911,6 +911,7 @@ export function verifyCsrfMiddleware(req:Request,res:Response,next:NextFunction)
 
 export function requireAuthMiddleware(req: Request, res: Response, next: NextFunction): void {
   if (!authManager.isInitialized()) {
+    res.setHeader('X-Lulu-Auth-Block','AUTH_NOT_INITIALIZED');
     res.status(403).json({
       error: 'First-time enrollment is required before accessing this endpoint.',
       code: 'AUTH_NOT_INITIALIZED',
@@ -923,6 +924,7 @@ export function requireAuthMiddleware(req: Request, res: Response, next: NextFun
     if (check.idleLocked) {
       clearSessionCookie(res, req);
     }
+    res.setHeader('X-Lulu-Auth-Block',check.idleLocked?'SESSION_IDLE_EXPIRED':'AUTH_REQUIRED');
     res.status(401).json({
       error: check.idleLocked
         ? 'Session locked due to inactivity. Please sign in again.'

@@ -5,8 +5,8 @@ export function deploymentProductName(variant:unknown):'Lulu Chat'|'Lulu Chat De
 export const PRODUCT_NAME=deploymentProductName(buildEnv?.VITE_LULU_DEPLOYMENT_VARIANT);
 export function hasAdminRole(status:Pick<AuthStatus,'authenticated'|'role'>|null|undefined):boolean{return status?.authenticated===true&&status.role==='admin';}
 export function roleLabel(role:UserRole|undefined):string{return role==='admin'?'Administrator':role==='member'?'Member':'Account';}
-type SettingsTab='profiles'|'mcp'|'shield'|'appearance';
+type SettingsTab='profiles'|'providers'|'mcp'|'shield'|'appearance';
 export function permittedSettingsTab(tab:unknown,role:UserRole|undefined):SettingsTab{
  if(tab==='profiles'||tab==='appearance')return tab;
- return role==='admin'&&(tab==='mcp'||tab==='shield')?tab:'profiles';
+ return role==='admin'&&(tab==='providers'||tab==='mcp'||tab==='shield')?tab:'profiles';
 }

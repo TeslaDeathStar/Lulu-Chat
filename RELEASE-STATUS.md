@@ -1,6 +1,13 @@
-# Lulu Chat 0.1.0-beta.7 — named provider connections source beta
+# Lulu Chat 0.1.0-beta.8 — settings navigation and session error correction
 
 This is a source-only beta. Original application code and software documentation are licensed under MIT, copyright Frank Lee. Artwork and third-party material have separate terms (ARTWORK.md and THIRD_PARTY_NOTICES.md). No binary installer, hosted service, or external-provider certification is included.
+
+## Beta.8 settings navigation and session error correction
+
+- Settings now uses a dedicated persistent left navigation on desktop and split windows. Search, Back to app, and role-scoped categories remain available when switching settings. At narrow touch sizes the full-width navigation and content are separate panes with accessible focus restoration. Provider connections have their own administrator-only category; members retain personal model selection and appearance only. Existing controls, provider limits, roles, credentials, and professional default portrait are unchanged.
+- Fixed a false sign-out: missing upstream Gemini credentials or an upstream 401 now display a provider error without invalidating the actual Lulu session. The app marks genuine authentication middleware responses; actual sign-out, idle expiry, and first-time enrollment continue to require authentication. This does not grant new provider access.
+- Combined production-build Chromium and real disposable account enrollment passed at 1440, 768, 640, 520 and mobile 390px: settings navigation, independent scrolling/search, route restoration, chat return, member access restriction, missing model/voice credential error and genuine logout. Existing public HTTP role/security and provider integration, React composer, mobile safe-area, Live appearance preferences, and Companion HTTP/account-isolation regressions passed. Exact provider credentials were synthetic; no paid external inference, installed Home Assistant, private data, or physical device was used. Actual managed LAN transport remains unqualified in the isolated lab. Existing strict worker runtime limitation remains unchanged.
+- Source-only beta; existing dependency lock and professional artwork unchanged. Public screenshots use the actual built application with disposable local accounts, not private deployment data.
 
 ## Beta.7 administrator provider setup
 

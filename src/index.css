@@ -460,3 +460,52 @@ html, body { margin: 0; width: 100%; overflow: hidden; }
 .lulu-welcome-face { width: 204px; height: 204px; }
 @media (max-width: 639px) { .lulu-welcome-face { width: 194px; height: 194px; } }
 @media (max-height: 520px) { .lulu-welcome-face { width: 120px; height: 120px; } }
+
+/* Settings is an independent workspace, not the chat's overlay drawer.
+   A narrow desktop window still gets two panes; a phone gets one page at a time. */
+.lulu-settings-shell { background: var(--bg-sidebar); }
+.lulu-settings-nav {
+  display: none;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  flex: 0 0 auto;
+  flex-direction: column;
+  overflow: hidden;
+}
+.lulu-settings-nav[data-mobile-open="true"] { display: flex; }
+.lulu-settings-main[data-settings-nav-open="true"] { display: none; }
+.lulu-settings-nav-fixed { flex: 0 0 auto; padding: 16px 12px 12px; background: var(--bg-sidebar); }
+.lulu-settings-nav-back { min-height: 38px; padding: 7px 9px; }
+.lulu-settings-nav-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 0 10px 18px; scrollbar-gutter: stable; }
+.lulu-settings-nav-scroll > div + div { margin-top: 18px; }
+.lulu-settings-nav-label { margin: 0 8px 5px; color: var(--text-muted); font-size: 12px; font-weight: 500; line-height: 1.5; }
+.lulu-settings-nav-item { min-height: 34px; padding: 7px 8px; }
+.lulu-settings-mobile-close { display: inline-flex; }
+.lulu-settings-scroll { flex: 1 1 auto; min-height: 0; height: 100%; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; background: var(--bg-canvas); }
+.lulu-settings-mobile-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; position: sticky; top: 0; z-index: 15; background: var(--bg-canvas); border-bottom: 1px solid var(--border-subtle); padding: 5px 12px; }
+.lulu-settings-content { width: 100%; max-width: 1060px; margin-inline: auto; padding: 22px 16px 36px; min-width: 0; }
+.lulu-settings-content > * + * { margin-top: 24px; }
+.lulu-settings-heading { margin-bottom: 28px; }
+.lulu-settings-heading h1 { font-size: 24px; line-height: 1.25; margin-bottom: 6px; }
+.lulu-settings-section-heading { font-size: 14px; font-weight: 600; color: var(--text-primary); border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px; }
+@media (min-width: 640px), (min-width: 480px) and (pointer: fine) {
+  .lulu-settings-nav { display: flex; width: clamp(172px, 29vw, 234px); height: 100%; }
+  .lulu-settings-main, .lulu-settings-main[data-settings-nav-open="true"] {
+    display: flex;
+    min-width: 0;
+    border: 1px solid var(--border-subtle);
+    border-right: 0;
+    border-radius: 15px 0 0 15px;
+    overflow: hidden;
+  }
+  .lulu-settings-mobile-toolbar, .lulu-settings-mobile-close { display: none; }
+  .lulu-settings-content { padding: 28px clamp(14px, 2vw, 30px) 36px; }
+  .lulu-settings-heading h1 { font-size: 26px; }
+}
+
+.lulu-settings-content { container-type: inline-size; }
+.lulu-settings-grid-two,.lulu-settings-grid-three,.lulu-settings-profile-grid { grid-template-columns: minmax(0,1fr); }
+@container (min-width: 480px) { .lulu-settings-grid-two { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@container (min-width: 700px) { .lulu-settings-grid-three { grid-template-columns: repeat(3,minmax(0,1fr)); } .lulu-settings-profile-grid { grid-template-columns: minmax(0,1fr) minmax(0,2fr); } }
+.lulu-settings-content input,.lulu-settings-content select,.lulu-settings-content textarea { min-width: 0; max-width: 100%; }

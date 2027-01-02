@@ -80,9 +80,13 @@ function notifyIfAuthBlocked(
   code: string | undefined,
   suppressAuthRedirect: boolean
 ): void {
-  if (suppressAuthRedirect || !unauthorizedHandler) return;
-  if (res.status === 401) {
-    unauthorizedHandler(code === 'SESSION_IDLE_EXPIRED' ? 'idle' : 'unauthenticated');
+  // Only Lulu's own authentication middleware may invalidate the workspace.
+  // Upstream model/provider errors may also use HTTP 401 and arbitrary error codes.
+  if (suppressAuthRedirect || !unauthorizedHandler || !code || res.headers.get('X-Lulu-Auth-Block') !== code) return;
+  if (res.status === 401 && code === 'SESSION_IDLE_EXPIRED') {
+    unauthorizedHandler('idle');
+  } else if (res.status === 401 && code === 'AUTH_REQUIRED') {
+    unauthorizedHandler('unauthenticated');
   } else if (res.status === 403 && code === 'AUTH_NOT_INITIALIZED') {
     unauthorizedHandler('not_initialized');
   }

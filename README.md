@@ -1,13 +1,13 @@
 <p align="center"><img src="public/lulu-logo.png" alt="Lulu Chat portrait" width="112"></p>
 <h1 align="center">Lulu Chat</h1>
 <p align="center"><strong>Your self-hosted AI chat workspace.</strong></p>
-<p align="center"><a href="LICENSE">MIT-licensed source</a> · v0.1.0-beta.7 · <a href="#isolated-local-installation">Installation</a></p>
+<p align="center"><a href="LICENSE">MIT-licensed source</a> · v0.1.0-beta.8 · <a href="#isolated-local-installation">Installation</a></p>
 
 Free, open-source self-hosted AI chat workspace by Frank Lee. This is a source-only beta. Original software is MIT-licensed; separately licensed dependencies and original Lulu artwork have separate terms. The application connects to administrator-configured model providers. It does not include a model subscription, compute service, OAuth credentials, or a public relay.
 
 ## Screenshots
 
-Historical desktop/mobile welcome captures from beta.5 and feature captures from beta.4 are retained below, all from isolated demo accounts. Beta.6 uses the same official professional Lulu portrait for default welcome and Classic Live. No personal images or account data.
+Beta.8 settings captures and historical beta.5 welcome and beta.4 feature captures are shown below, all from isolated demo accounts. Beta.6 uses the same official professional Lulu portrait for default welcome and Classic Live. No personal images or account data.
 
 ### Workspace
 
@@ -50,13 +50,19 @@ The first file read failed, the alternative read succeeded, and the next turn co
 
 ![Lulu Chat appearance settings and theme options](docs/screenshots/lulu-appearance.png)
 
+![Administrator-only named provider connections with persistent settings navigation](docs/screenshots/lulu-settings-providers.png)
+
+<p align="center"><img src="docs/screenshots/lulu-settings-split.png" width="420" alt="Persistent settings navigation in a split desktop window"> <img src="docs/screenshots/lulu-settings-mobile.png" width="260" alt="Mobile settings navigation"></p>
+
+Beta.8 settings navigation remains open when switching sections on desktop, including split windows. Mobile uses a separate full-width navigation panel. Administrators manage provider connections; ordinary members see only their permitted settings. The screenshots use disposable demonstration accounts and local test metadata; no real account credentials are shown.
+
 The status swatches in Appearance are a design preview. The default app includes a static Lulu branding portrait; optional user-added companions are separate and no pet is bundled.
 
 ## What this beta contains
 
-- Browser chat with persistent, per-account history, profile selection, and settings that restore on refresh.
+- Browser chat with persistent, per-account history, profile selection, and settings that restore on refresh. Dedicated searchable settings navigation remains open on desktop and split windows; mobile has accessible separate panes. Provider credential errors remain in the current workspace rather than causing a false sign-out.
 - Password enrollment, administrator/member roles, owner-scoped records, and separate administrator settings.
-- Administrator-only Settings → Models → Model Providers & Gateways provides named connections, individually stored API credentials, exact custom endpoint approval, metadata-only connection tests and model selection. Administrators can explicitly expose profiles to members; shared profiles use the exact named connection, never automatic fallback to another account. Up to two named official Gemini and two named official OpenAI connections per administrator; multiple Ollama and compatible gateways. No ChatGPT account OAuth integration is included.
+- Administrator-only Settings → Model Providers & Gateways provides named connections, individually stored API credentials, exact custom endpoint approval, metadata-only connection tests and model selection. Administrators can explicitly expose profiles to members; shared profiles use the exact named connection, never automatic fallback to another account. Up to two named official Gemini and two named official OpenAI connections per administrator; multiple Ollama and compatible gateways. No ChatGPT account OAuth integration is included.
 - Gemini text and native Gemini Live support only on an eligible adult professional/business instance, explicitly enabled with a correctly configured supported model and API key; OpenAI-compatible chat with an approved endpoint. Gemini starts disabled for all accounts.
 - Scoped MCP and native tools with approval and verified execution receipts, bounded recovery and alternate permitted tool attempts. The registry excludes unavailable strict process/SSH or PTY workers; ordinary members do not receive administrative tools.
 - Optional local Whisper transcription and Edge speech services when separately installed and configured; this package does not provision speech servers.

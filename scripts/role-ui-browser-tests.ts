@@ -16,10 +16,10 @@ for(const variant of ['public','dev']){
 }
 const app=express();const requests:{role:string;path:string;method:string}[]=[];const profile={id:'profile-gemini-helium',name:'Synthetic chat model',systemPrompt:'QA only',providerType:'gemini_api',model:'fixture-model',voiceName:'',localServiceUrl:'',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
 const roleOf=(cookie:string|undefined)=>cookie?.includes('qa-role=admin')?'admin':'member';
-app.get('/fixture',(req,res)=>{const role=req.query.role==='admin'?'admin':'member';const tab=req.query.tab==='shield'?'shield':req.query.tab==='appearance'?'appearance':'mcp';const variant=req.query.variant==='dev'?'dev':'public';res.setHeader('Set-Cookie','qa-role='+role+'; Path=/; HttpOnly; SameSite=Strict');const seed=JSON.stringify({nav:'settings',settingsTab:tab,conversationId:null,profileId:profile.id});
+app.get('/fixture',(req,res)=>{const role=req.query.role==='admin'?'admin':'member';const tab=req.query.tab==='shield'?'shield':req.query.tab==='appearance'?'appearance':req.query.tab==='providers'?'providers':'mcp';const variant=req.query.variant==='dev'?'dev':'public';res.setHeader('Set-Cookie','qa-role='+role+'; Path=/; HttpOnly; SameSite=Strict');const seed=JSON.stringify({nav:'settings',settingsTab:tab,conversationId:null,profileId:profile.id});
  res.type('html').send('<html><body><div id="root"></div><script>sessionStorage.setItem("lulu.workspace.location.v1:synthetic-'+role+'",'+JSON.stringify(seed)+')</script><script src="/'+variant+'.js"></script></body></html>')});
 app.get('/:variant.js',(req,res)=>{const b=bundles.get(req.params.variant);if(!b)return res.status(404).end();res.type('js').send(b)});
-app.use('/api',(req,res,next)=>{const role=roleOf(req.headers.cookie);requests.push({role,path:req.path,method:req.method});if(role==='member'&&(/^\/(?:tools|mcp|auth\/(?:audit|users|settings|wipe))\b/.test(req.path)))return res.status(403).json({error:'Forbidden fixture endpoint'});next()});
+app.use('/api',(req,res,next)=>{const role=roleOf(req.headers.cookie);requests.push({role,path:req.path,method:req.method});if(role==='member'&&(/^\/(?:tools|mcp|model-providers|auth\/(?:audit|users|settings|wipe))\b/.test(req.path)))return res.status(403).json({error:'Forbidden fixture endpoint'});next()});
 app.get('/api/auth/status',(req,res)=>{const role=roleOf(req.headers.cookie);res.json({initialized:true,authenticated:true,username:'synthetic-'+role,userId:'synthetic-'+role,role,idleTimeoutMinutes:0})});
 app.get('/api/profiles',(_req,res)=>res.json({profiles:[profile]}));app.get('/api/conversations',(_req,res)=>res.json({conversations:[]}));
 app.get('/api/tools',(_req,res)=>res.json({servers:[],tools:[],builtinTools:[],pendingApprovals:[],builtinConfig:{sandboxRoot:'',netAllowlist:[],sshAllowlist:[]}}));app.get('/api/mcp/servers',(_req,res)=>res.json({servers:[]}));
@@ -42,13 +42,14 @@ const clickContaining=(label:string)=>evaluate(`(()=>{const e=Array.from(documen
 const navigate=async(query:string)=>{await cdp('Page.navigate',{url:origin+'/fixture?'+query});await wait(async()=>((await evaluate<string>('location.search'))==='?'+query?true:undefined));};
 test('member direct restored MCP and Shield settings clamp to ordinary settings; no admin API/control, chat composer remains',async()=>{
  await seen('Available model profiles');assert.match(await text(),/Member/);assert.equal(await evaluate<number>("document.querySelectorAll('[data-minimum-capability=admin]').length"),0);assert.equal(await evaluate<number>("document.querySelectorAll('[data-minimum-capability=user]').length")>0,true);
- assert.ok(!(await text()).includes('MCP Tool Connector'));assert.ok(!(await text()).includes('Shield & Security'));assert.ok(!(await text()).includes('Clear & exit'));
+ assert.ok(!(await text()).includes('MCP Tool Connector'));assert.ok(!(await text()).includes('Model Providers & Gateways'));assert.ok(!(await text()).includes('Shield & Security'));assert.ok(!(await text()).includes('Clear & exit'));
  await clickContaining('Appearance');await seen('Appearance');
- await clickText('Chat');await wait(async()=>await evaluate("!!document.querySelector('textarea.lulu-composer-input')")?true:undefined);
+ await clickText('Back to app');await wait(async()=>await evaluate("!!document.querySelector('textarea.lulu-composer-input')")?true:undefined);
  assert.equal(await evaluate("!!document.querySelector('[aria-label=\"Configure Tools & MCP\"]')"),false);
  assert.equal(await evaluate("!!document.querySelector('[aria-label^=\"Shield security policy\"]')"),false);
- await navigate('role=member&tab=shield');await seen('Available model profiles');assert.equal(await evaluate<number>("document.querySelectorAll('[data-minimum-capability=admin]').length"),0);
- const bad=requests.filter(x=>x.role==='member'&&/^\/(?:tools|mcp|auth\/(?:audit|users|settings|wipe))\b/.test(x.path));assert.deepEqual(bad,[]);
+ await navigate('role=member&tab=shield');await seen('Available model profiles');
+ await navigate('role=member&tab=providers');await seen('Available model profiles');assert.equal(await evaluate<number>("document.querySelectorAll('[data-minimum-capability=admin]').length"),0);
+ const bad=requests.filter(x=>x.role==='member'&&/^\/(?:tools|mcp|model-providers|auth\/(?:audit|users|settings|wipe))\b/.test(x.path));assert.deepEqual(bad,[]);
 });
 test('admin direct restored MCP settings retains authorized controls with amber/green labels; Dev name grants no extra role',async()=>{
  await navigate('role=admin&tab=mcp');await seen('MCP Tool Connector');await seen('Administrator');

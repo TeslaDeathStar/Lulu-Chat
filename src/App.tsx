@@ -1,7 +1,7 @@
 import {ConversationWriter,type HistoryScope,type HistoryWriteState} from './lib/conversationWriter';
 import {PRODUCT_NAME,hasAdminRole,permittedSettingsTab} from './lib/rolePresentation';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AlertCircle, PanelLeftOpen, RefreshCw } from 'lucide-react';
+import { AlertCircle, RefreshCw } from 'lucide-react';
 import type {
   AuthStatus,
   ChatAttachment,
@@ -39,6 +39,7 @@ import { Composer } from './components/Composer';
 import { LuluEmblem } from './components/LuluEmblem';
 import {readWorkspaceLocation,saveWorkspaceLocation,resolveWorkspaceLocation,clearWorkspaceLocation} from './lib/workspaceLocation';
 import { SettingsView, type SettingsTab } from './components/SettingsView';
+import {SettingsNavigation,settingsNavigationDesktopQuery} from './components/SettingsNavigation';
 import { Sidebar, type NavSection } from './components/Sidebar';
 
 const MAX_CLIENT_STREAM_TAIL = 64 * 1024;
@@ -119,6 +120,7 @@ export default function App() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(()=>typeof window!=='undefined'&&window.matchMedia('(max-width: 767px)').matches);
   const [activeNav, setActiveNav] = useState<NavSection>('chat');
   const [settingsTab, setSettingsTab] = useState<SettingsTab>('profiles');
+  const [settingsNavOpen,setSettingsNavOpen]=useState(false);
   const [workspaceReadyAccount,setWorkspaceReadyAccount]=useState<string|null>(null);
   const activeAccountRef=useRef<string|undefined>(undefined);
   if(authStatus?.authenticated)activeAccountRef.current=authStatus.username;
@@ -238,6 +240,7 @@ export default function App() {
     activeAccountRef.current=undefined;activeOwnerRef.current=undefined;writer.reset(null);setHistoryActionError(null);
     setWorkspaceReadyAccount(null);
     setSettingsTab('profiles');
+    setSettingsNavOpen(false);
     abortRef.current?.abort();
     abortRef.current = null;
     setIsStreaming(false);
@@ -1200,7 +1203,7 @@ export default function App() {
       onSelectProfile={handleSelectProfile}
       onOpenSettings={() => {
         setSettingsTab('profiles');
-        setActiveNav('settings');
+        setSettingsNavOpen(false);setActiveNav('settings');
       }}
       webSearch={webSearch}
       onToggleWebSearch={() => setWebSearch((v) => !v)}
@@ -1226,14 +1229,14 @@ export default function App() {
   );
 
   return (
-    <div className="relative flex h-full w-full overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)]">
-      {!sidebarCollapsed&&<button type="button" aria-label="Dismiss sidebar" onClick={()=>setSidebarCollapsed(true)} className="absolute inset-0 z-30 bg-black/45 md:hidden"/>}
-      <Sidebar
+    <div className={`relative flex h-full w-full overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)] ${activeNav==='settings'?'lulu-settings-shell':''}`}>
+      {activeNav!=='settings'&&!sidebarCollapsed&&<button type="button" aria-label="Dismiss sidebar" onClick={()=>setSidebarCollapsed(true)} className="absolute inset-0 z-30 bg-black/45 md:hidden"/>}
+      {activeNav==='settings'?<SettingsNavigation role={authStatus.role} username={authStatus.username} selected={permittedSettingsTab(settingsTab,authStatus.role)} mobileOpen={settingsNavOpen} onSelect={tab=>{setSettingsTab(permittedSettingsTab(tab,authStatus.role));setSettingsNavOpen(false);if(!window.matchMedia(settingsNavigationDesktopQuery).matches)requestAnimationFrame(()=>document.getElementById('settings-page-heading')?.focus());}} onBack={()=>{setActiveNav('chat');setSettingsNavOpen(false);}} onClose={()=>{setSettingsNavOpen(false);requestAnimationFrame(()=>document.getElementById('open-settings-navigation')?.focus());}}/>:<Sidebar
         collapsed={sidebarCollapsed}
         onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
         activeNav={activeNav}
         onSelectNav={(nav) => {
-          setActiveNav(nav);
+          setActiveNav(nav);setSettingsNavOpen(false);
           if(window.matchMedia('(max-width: 767px)').matches)setSidebarCollapsed(true);
         }}
         conversations={conversations}
@@ -1254,9 +1257,9 @@ export default function App() {
         userRole={authStatus.role}
         onSignOut={() => void handleSignOut()}
         onWipeAndSignOut={handleWipeAndSignOut}
-      />
+      />}
 
-      <main className="relative flex flex-1 flex-col min-w-0 bg-[var(--bg-canvas)]">
+      <main data-settings-nav-open={activeNav==='settings'?settingsNavOpen:undefined} className={`relative flex flex-1 flex-col min-w-0 bg-[var(--bg-canvas)] ${activeNav==='settings'?'lulu-settings-main':''}`}>
         {(historyWriteState.error||historyActionError)&&<div role="alert" className="shrink-0 flex items-center gap-2 border-b border-amber-500/35 bg-amber-500/10 px-4 py-2 text-xs">
           <AlertCircle className="h-4 w-4 shrink-0"/><span>{historyWriteState.error?'Chat history not saved: '+historyWriteState.error:historyActionError}</span>
           {historyWriteState.unsaved>0&&<button type="button" disabled={historyWriteState.pending>0} onClick={()=>void retryHistory()} className="ml-auto rounded-md border px-2 py-1">Retry saving</button>}
@@ -1288,15 +1291,15 @@ export default function App() {
             onOpenMcpSettings={() => {
               if(!canManageTools)return;
               setSettingsTab('mcp');
-              setActiveNav('settings');
+              setSettingsNavOpen(false);setActiveNav('settings');
             }}
             composer={composerElement}
           />
         )}
 
         {activeNav === 'settings' && (<>
-          <header className="flex h-12 shrink-0 items-center gap-2 border-b border-[var(--border-subtle)] px-3 md:hidden"><button type="button" aria-label="Expand sidebar" onClick={()=>setSidebarCollapsed(false)} className="rounded-md p-1.5 hover:bg-[var(--bg-chip-hover)]"><PanelLeftOpen className="h-5 w-5" /></button><span className="text-sm font-medium">Settings</span></header>
           <SettingsView
+            onOpenSettingsNavigation={()=>setSettingsNavOpen(true)}
             companionOwnerId={authStatus.userId}
             initialTab={permittedSettingsTab(settingsTab,authStatus.role)}
             onTabChanged={tab=>setSettingsTab(permittedSettingsTab(tab,authStatus.role))}
